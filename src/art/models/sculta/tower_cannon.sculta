@@ -1,0 +1,98 @@
+# Cairnfall WC3/WotLK Hero Fort - Slag-Bombard (Core Heavy Siege Mortar)
+# Wave 2 Polish: Full vcolor AO, deep crimson-to-ember recessed bore (zero lemon pancake!), spoked wheels, iron bands
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Crenellated octagonal ash-stone anchor pad w/ rich bottom->top AO
+pad = extrude2d(poly(8, 0.46, 22.5), 0.0, 0.14)
+  | bevel("top_rim", 0.018, segs=1)
+  | mat("ash_stone", color=(0.50, 0.48, 0.44), metallic=0.05, roughness=0.84)
+  | vcolor(low=(0.46, 0.44, 0.42), high=(1.10, 1.06, 1.00), axis=z, ao=0.62, multiply=true)
+
+turntable = revolve([(0.0, 0.14), (0.37, 0.14), (0.35, 0.18), (0.31, 0.19), (0.0, 0.19)], segs=20)
+  | mat("cast_iron", color=(0.30, 0.28, 0.29), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.52, 0.50, 0.52), high=(1.10, 1.06, 1.02), axis=z, ao=0.66, multiply=true)
+
+# Heavy stepped charred-heartwood carriage cheeks w/ bolted iron straps
+cheek_l = box(0.56, 0.105, 0.31)
+  | bevel("all", 0.016, segs=1)
+  | mat("heartwood", color=(0.39, 0.27, 0.19), metallic=0.06, roughness=0.80)
+  | vcolor(low=(0.48, 0.44, 0.40), high=(1.10, 1.04, 0.96), axis=z, ao=0.62, multiply=true)
+  | move(-0.02, 0.20, 0.335)
+
+cheek_r = box(0.56, 0.105, 0.31)
+  | bevel("all", 0.016, segs=1)
+  | mat("heartwood", color=(0.39, 0.27, 0.19), metallic=0.06, roughness=0.80)
+  | vcolor(low=(0.48, 0.44, 0.40), high=(1.10, 1.04, 0.96), axis=z, ao=0.62, multiply=true)
+  | move(-0.02, -0.20, 0.335)
+
+recoil = box(0.24, 0.34, 0.18)
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("heartwood", color=(0.34, 0.24, 0.17), metallic=0.06, roughness=0.82)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.08, 1.02, 0.96), axis=z, ao=0.64, multiply=true)
+  | move(-0.18, 0, 0.26)
+
+# Two real spoked siege wheels (extrude2d holes) w/ forged iron tires & brass hubs
+def wheel_hole(a0, a1, r_in, r_out) = [
+    (r_in*cos(a0*pi/180), r_in*sin(a0*pi/180)),
+    (r_out*cos(a0*pi/180), r_out*sin(a0*pi/180)),
+    (r_out*cos((a0+a1)*0.5*pi/180), r_out*sin((a0+a1)*0.5*pi/180)),
+    (r_out*cos(a1*pi/180), r_out*sin(a1*pi/180)),
+    (r_in*cos(a1*pi/180), r_in*sin(a1*pi/180)),
+  ]
+
+_wh_outer = poly(16, 0.178)
+_wh_holes = [wheel_hole(12, 78, 0.055, 0.142), wheel_hole(102, 168, 0.055, 0.142), wheel_hole(192, 258, 0.055, 0.142), wheel_hole(282, 348, 0.055, 0.142)]
+
+wheel_l = extrude2d(_wh_outer, -0.028, 0.028, holes=_wh_holes)
+  | mat("heartwood", color=(0.42, 0.29, 0.20), metallic=0.06, roughness=0.78)
+  | vcolor(low=(0.52, 0.48, 0.44), high=(1.08, 1.04, 0.96), axis=z, ao=0.66, multiply=true)
+  | rot(90, 0, 0) | move(0.08, 0.298, 0.305)
+
+wheel_r = extrude2d(_wh_outer, -0.028, 0.028, holes=_wh_holes)
+  | mat("heartwood", color=(0.42, 0.29, 0.20), metallic=0.06, roughness=0.78)
+  | vcolor(low=(0.52, 0.48, 0.44), high=(1.08, 1.04, 0.96), axis=z, ao=0.66, multiply=true)
+  | rot(90, 0, 0) | move(0.08, -0.298, 0.305)
+
+tire_l = torus(0.178, 0.024, segs=20, rings=8) | mat("cast_iron", color=(0.30, 0.28, 0.29), metallic=0.86, roughness=0.30) | vcolor(low=(0.54,0.52,0.56), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(90, 0, 0) | move(0.08, 0.298, 0.305)
+tire_r = torus(0.178, 0.024, segs=20, rings=8) | mat("cast_iron", color=(0.30, 0.28, 0.29), metallic=0.86, roughness=0.30) | vcolor(low=(0.54,0.52,0.56), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(90, 0, 0) | move(0.08, -0.298, 0.305)
+
+hub_l = cyl(0.050, 0.080, segs=10, axis="y") | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(0.08, 0.312, 0.305)
+hub_r = cyl(0.050, 0.080, segs=10, axis="y") | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(0.08, -0.312, 0.305)
+
+trunnion = cyl(0.048, 0.57, segs=12, axis="y")
+  | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.10, 1.04, 0.98), axis=z, ao=0.66, multiply=true)
+  | move(0.04, 0, 0.45)
+
+# Lathe-revolved cast-iron bombard barrel w/ deep hollowed scorched throat
+barrel = revolve([
+    (0.0, 0.0), (0.095, 0.0), (0.118, 0.04), (0.085, 0.09),
+    (0.218, 0.14), (0.246, 0.22), (0.228, 0.30), (0.214, 0.44),
+    (0.236, 0.54), (0.212, 0.64), (0.256, 0.72), (0.250, 0.79),
+    (0.165, 0.79), (0.140, 0.52), (0.0, 0.52)
+  ], segs=22)
+  | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.86, roughness=0.28)
+  | vcolor(low=(0.48, 0.46, 0.50), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+  | rot(0, 52, 0) | move(-0.26, 0, 0.30)
+
+muzzle_brass = torus(0.224, 0.022, segs=22, rings=8) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | rot(0, 52, 0) | move(0.35, 0, 0.775)
+mid_band = torus(0.228, 0.020, segs=22, rings=8) | mat("weathered_brass", color=(0.76, 0.58, 0.26), metallic=0.86, roughness=0.26) | rot(0, 52, 0) | move(0.08, 0, 0.565)
+rear_band = torus(0.244, 0.018, segs=22, rings=8) | mat("weathered_brass", color=(0.72, 0.54, 0.24), metallic=0.86, roughness=0.28) | rot(0, 52, 0) | move(-0.08, 0, 0.44)
+
+# Deep recessed crimson-to-ember molten slag chamber (NOT a flat yellow pancake sticker!)
+bore_scorch = torus(0.148, 0.024, segs=18, rings=6)
+  | mat("slag_rim", color=(0.68, 0.16, 0.10), metallic=0.18, roughness=0.24, emissive=(0.72, 0.14, 0.08))
+  | rot(0, 52, 0) | move(0.26, 0, 0.705)
+
+bore_glow = revolve([(0.0, 0.53), (0.140, 0.53), (0.132, 0.60), (0.068, 0.63), (0.0, 0.64)], segs=14)
+  | mat("slag_ember", color=(0.94, 0.38, 0.10), metallic=0.08, roughness=0.12, emissive=(0.96, 0.36, 0.08))
+  | vcolor(low=(0.64, 0.36, 0.28), high=(1.12, 0.96, 0.80), axis=z, ao=0.66, multiply=true)
+  | rot(0, 52, 0) | move(-0.26, 0, 0.30)
+
+# Stacked spare iron & molten slag shot pyramid beside carriage
+shot_1 = sphere(0.072, segs=10, rings=7) | mat("cast_iron", color=(0.28, 0.26, 0.28), metallic=0.84, roughness=0.34) | vcolor(low=(0.54,0.52,0.56), high=(1.08,1.06,1.02), axis=z, ao=0.68, multiply=true) | move(-0.24, 0.28, 0.21)
+shot_2 = sphere(0.068, segs=10, rings=7) | mat("slag_ember", color=(0.88, 0.36, 0.12), metallic=0.24, roughness=0.20, emissive=(0.88, 0.30, 0.08)) | vcolor(low=(0.62,0.44,0.36), high=(1.12,0.96,0.82), axis=z, ao=0.68, multiply=true) | move(-0.32, 0.16, 0.205)
+shot_3 = sphere(0.066, segs=10, rings=7) | mat("cast_iron", color=(0.28, 0.26, 0.28), metallic=0.84, roughness=0.34) | vcolor(low=(0.54,0.52,0.56), high=(1.08,1.06,1.02), axis=z, ao=0.68, multiply=true) | move(-0.27, 0.21, 0.31)

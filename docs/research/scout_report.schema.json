@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CairnfallResearchScoutReport",
+  "description": "Strict schema for cheap, read-only Research Arm scout outputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["topic", "role", "status", "findings", "ideas_to_steal", "open_gaps"],
+  "properties": {
+    "topic": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise research question assigned to the scout."
+    },
+    "role": {
+      "type": "string",
+      "pattern": "^research-[a-z0-9-]+$",
+      "description": "Read-only scout role ID from org/hierarchy.json."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "partial", "not_run"],
+      "description": "Use not_run when a scout timed out, errored, or lacked required access."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "source", "confidence", "actionable_takeaway"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "actionable_takeaway": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ideas_to_steal": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

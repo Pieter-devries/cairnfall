@@ -1,0 +1,100 @@
+# Act III - Siphon Broodmother (V10 P0: Ethereal wide domed jellyfish + dense purple/cyan
+# polyp cluster + 10 flowing S-curved ribbon tentacles! ZERO bowling-ball lobes/wire legs!)
+# Faces +X, Z-up, hovering cleanly above z=0 (z~0.06..1.24).
+units("m")
+
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+def dome_ring(r, z, n=20, amp=0.0, phase=0.0) = [
+  ((r + amp * sin(k * 6 * 2 * pi / n + phase)) * cos(k * 2 * pi / n),
+   (r + amp * sin(k * 6 * 2 * pi / n + phase)) * sin(k * 2 * pi / n))
+  for k in range(n)
+]
+
+# Wide graceful main translucent cyan-teal jellyfish bell dome + collar (SAME local frame!)
+_bh = loft([
+  (0.00, dome_ring(0.44, 0.00, 20, 0.022, 0.0)),
+  (0.10, dome_ring(0.42, 0.10, 20, 0.018, 0.0)),
+  (0.24, dome_ring(0.33, 0.24, 20, 0.010, 0.0)),
+  (0.36, dome_ring(0.18, 0.36, 20, 0.004, 0.0)),
+  (0.43, dome_ring(0.05, 0.43, 20, 0.0, 0.0))
+])
+bell_hero = _bh | rot(0, 10, 0) | move(0.02, 0.0, 0.76)
+  | smooth(55, weighted=true)
+  | mat("jelly_bell", color=(0.30, 0.82, 0.88), metallic=0.12, roughness=0.22, emissive=(0.18, 0.56, 0.64))
+  | vcolor(low=(0.62, 0.86, 0.94), high=(1.18, 1.22, 1.24), axis=z, ao=0.56, multiply=true)
+
+collar_main = torus(0.43, 0.036, segs=22, rings=6)
+  | rot(0, 10, 0) | move(0.02, 0.0, 0.76)
+  | smooth(42, weighted=true)
+  | mat("antique_bronze", color=(0.66, 0.52, 0.30), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.62, 0.54, 0.46), high=(1.14, 1.06, 0.96), axis=z, ao=0.70, multiply=true)
+
+# Two low overlapping nested side bells + tightly clasped bronze collars (SAME local frame!)
+_sub = loft([
+  (0.00, dome_ring(0.25, 0.00, 16, 0.012, 0.5)),
+  (0.10, dome_ring(0.22, 0.10, 16, 0.008, 0.5)),
+  (0.22, dome_ring(0.14, 0.22, 16, 0.004, 0.5)),
+  (0.29, dome_ring(0.04, 0.29, 16, 0.0, 0.5))
+])
+_sub_col = torus(0.245, 0.028, segs=16, rings=6)
+
+bell_side_l = _sub | rot(-18, 14, 0) | move(0.04, 0.32, 0.72)
+  | smooth(55, weighted=true) | mat("jelly_bell", color=(0.34, 0.84, 0.90), metallic=0.12, roughness=0.22, emissive=(0.20, 0.58, 0.66))
+  | vcolor(low=(0.64, 0.88, 0.94), high=(1.18, 1.22, 1.24), axis=z, ao=0.56, multiply=true)
+bell_side_r = _sub | rot(18, 14, 0) | move(0.04, -0.32, 0.72)
+  | smooth(55, weighted=true) | mat("jelly_bell", color=(0.34, 0.84, 0.90), metallic=0.12, roughness=0.22, emissive=(0.20, 0.58, 0.66))
+  | vcolor(low=(0.64, 0.88, 0.94), high=(1.18, 1.22, 1.24), axis=z, ao=0.56, multiply=true)
+
+collar_side_l = _sub_col | rot(-18, 14, 0) | move(0.04, 0.32, 0.72)
+  | smooth(42, weighted=true) | mat("antique_bronze", color=(0.66, 0.52, 0.30), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.62, 0.54, 0.46), high=(1.14, 1.06, 0.96), axis=z, ao=0.70, multiply=true)
+collar_side_r = _sub_col | rot(18, 14, 0) | move(0.04, -0.32, 0.72)
+  | smooth(42, weighted=true) | mat("antique_bronze", color=(0.66, 0.52, 0.30), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.62, 0.54, 0.46), high=(1.14, 1.06, 0.96), axis=z, ao=0.70, multiply=true)
+
+# Dense overflowing cyan-teal upper & purple-violet lower polyp berry cluster!
+def poly_t(r, px, py, pz) = sphere(r, segs=9, rings=6) | move(px, py, pz) | smooth(52, weighted=true) | mat("polyp_cyan", color=(0.24, 0.78, 0.88), metallic=0.10, roughness=0.26, emissive=(0.16, 0.52, 0.62)) | vcolor(low=(0.64, 0.82, 0.90), high=(1.16, 1.20, 1.22), axis=z, ao=0.62, multiply=true)
+def poly_v(r, px, py, pz) = sphere(r, segs=9, rings=6) | move(px, py, pz) | smooth(52, weighted=true) | mat("polyp_violet", color=(0.54, 0.34, 0.84), metallic=0.10, roughness=0.26, emissive=(0.30, 0.16, 0.58)) | vcolor(low=(0.64, 0.56, 0.80), high=(1.16, 1.08, 1.22), axis=z, ao=0.62, multiply=true)
+
+p1 = poly_t(0.14, 0.14, 0.00, 0.68)
+p2 = poly_t(0.12, 0.18, 0.18, 0.66)
+p3 = poly_t(0.12, 0.18, -0.18, 0.66)
+p4 = poly_t(0.13, -0.06, 0.22, 0.66)
+p5 = poly_t(0.13, -0.06, -0.22, 0.66)
+p6 = poly_t(0.14, -0.16, 0.00, 0.67)
+p7 = poly_v(0.12, 0.06, 0.00, 0.55)
+p8 = poly_v(0.105, 0.12, 0.14, 0.54)
+p9 = poly_v(0.105, 0.12, -0.14, 0.54)
+p10 = poly_v(0.11, -0.10, 0.14, 0.55)
+p11 = poly_v(0.11, -0.10, -0.14, 0.55)
+p12 = poly_v(0.10, -0.02, 0.00, 0.45)
+
+# 10 Lush flowing S-curved ribbon tentacles undulating downward & back!
+def tent(p0, p1, p2, p3, rx=0.036, ry=0.018) = (
+  sweep(hex_ring(rx, ry), bezier([p0, p1, p2, p3], segs=16), scale_end=0.26)
+  | smooth(48, weighted=true)
+  | mat("tentacle_teal", color=(0.24, 0.64, 0.72), metallic=0.18, roughness=0.36, emissive=(0.08, 0.26, 0.30))
+  | vcolor(low=(0.56, 0.72, 0.78), high=(1.14, 1.20, 1.22), axis=z, ao=0.70, multiply=true)
+)
+
+t1 = tent((0.20, 0.24, 0.66), (0.04, 0.34, 0.44), (-0.22, 0.26, 0.26), (-0.54, 0.36, 0.12), 0.038, 0.018)
+t2 = tent((0.20, -0.24, 0.66), (0.04, -0.34, 0.44), (-0.22, -0.26, 0.26), (-0.54, -0.36, 0.12), 0.038, 0.018)
+t3 = tent((0.12, 0.12, 0.58), (0.28, 0.18, 0.38), (0.14, 0.24, 0.22), (0.36, 0.16, 0.10), 0.034, 0.016)
+t4 = tent((0.12, -0.12, 0.58), (0.28, -0.18, 0.38), (0.14, -0.24, 0.22), (0.36, -0.16, 0.10), 0.034, 0.016)
+t5 = tent((-0.08, 0.26, 0.64), (-0.24, 0.34, 0.44), (-0.48, 0.18, 0.28), (-0.72, 0.26, 0.16), 0.036, 0.017)
+t6 = tent((-0.08, -0.26, 0.64), (-0.24, -0.34, 0.44), (-0.48, -0.18, 0.28), (-0.72, -0.26, 0.16), 0.036, 0.017)
+t7 = tent((-0.14, 0.10, 0.56), (-0.30, 0.14, 0.36), (-0.18, 0.04, 0.20), (-0.44, 0.12, 0.08), 0.032, 0.016)
+t8 = tent((-0.14, -0.10, 0.56), (-0.30, -0.14, 0.36), (-0.18, -0.04, 0.20), (-0.44, -0.12, 0.08), 0.032, 0.016)
+t9 = tent((0.00, 0.06, 0.48), (-0.14, 0.16, 0.30), (-0.36, 0.06, 0.16), (-0.58, -0.04, 0.08), 0.030, 0.015)
+t10 = tent((0.00, -0.06, 0.48), (-0.14, -0.16, 0.30), (-0.36, -0.06, 0.16), (-0.58, 0.04, 0.08), 0.030, 0.015)
+
+# Barbed pincer claws tipping the forward/outer flowing tentacles!
+_cl_f = extrude2d([(0.0, -0.024), (0.09, -0.038), (0.15, -0.010), (0.07, 0.0), (0.15, 0.010), (0.09, 0.038), (0.0, 0.024)], -0.014, 0.014) | bevel("all", 0.003, segs=1) | move(0.35, 0.16, 0.10)
+_cl_b = extrude2d([(0.0, -0.024), (-0.09, -0.038), (-0.15, -0.010), (-0.07, 0.0), (-0.15, 0.010), (-0.09, 0.038), (0.0, 0.024)], -0.014, 0.014) | bevel("all", 0.003, segs=1) | move(-0.52, 0.36, 0.12)
+claws = ((_cl_f | add(_cl_b)) | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("chitin_teal", color=(0.24, 0.48, 0.54), metallic=0.42, roughness=0.34)
+  | vcolor(low=(0.58, 0.68, 0.72), high=(1.14, 1.18, 1.20), axis=z, ao=0.68, multiply=true)

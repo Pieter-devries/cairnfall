@@ -1,0 +1,73 @@
+# Cairnfall WC3/WotLK Hero Fort - Spark Repeater (Arc-Saints Fast Twin-Barrel Dart Gun)
+# Riveted dark cast-iron tripod turret, twin brass-coil dart barrels, rear Leyden capacitor jar
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Heavy bolted cast-iron tripod anchor pad (stationary base <= 0.42)
+pad = extrude2d(poly(6, 0.44, 30), 0.0, 0.12)
+  | bevel("top_rim", 0.016, segs=1)
+  | mat("basalt_mid", color=(0.28, 0.27, 0.32), metallic=0.14, roughness=0.78)
+  | vcolor(low=(0.46, 0.44, 0.50), high=(1.10, 1.06, 1.02), axis=z, ao=0.62, multiply=true)
+
+# Three splayed cast-iron tripod legs converging at turret bearing
+_leg = bezier([(0.34, 0.0, 0.10), (0.28, 0.0, 0.34), (0.14, 0.0, 0.58)], segs=8)
+leg_a = sweep(poly(6, 0.056), _leg, scale_end=0.76) | mat("cast_iron", color=(0.30, 0.28, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.64, multiply=true) | rot(0, 0, 0)
+leg_b = sweep(poly(6, 0.056), _leg, scale_end=0.76) | mat("cast_iron", color=(0.30, 0.28, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.64, multiply=true) | rot(0, 0, 120)
+leg_c = sweep(poly(6, 0.056), _leg, scale_end=0.76) | mat("cast_iron", color=(0.30, 0.28, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.64, multiply=true) | rot(0, 0, 240)
+
+bearing = revolve([(0.0, 0.52), (0.21, 0.52), (0.20, 0.62), (0.16, 0.68), (0.0, 0.68)], segs=18)
+  | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+
+# Armored riveted turret receiver housing
+housing = box(0.46, 0.34, 0.22)
+  | bevel("all", 0.022, segs=1)
+  | mat("cast_iron", color=(0.30, 0.29, 0.33), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.50, 0.48, 0.54), high=(1.12, 1.08, 1.04), axis=z, ao=0.64, multiply=true)
+  | move(-0.02, 0, 0.78)
+
+# Twin long brass-coil dart barrels aiming +X
+barrel_l = cyl(0.052, 0.68, segs=12, axis="x")
+  | mat("forged_steel", color=(0.54, 0.54, 0.58), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.56, 0.54, 0.58), high=(1.12, 1.10, 1.06), axis=z, ao=0.66, multiply=true)
+  | move(0.28, 0.098, 0.78)
+
+barrel_r = cyl(0.052, 0.68, segs=12, axis="x")
+  | mat("forged_steel", color=(0.54, 0.54, 0.58), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.56, 0.54, 0.58), high=(1.12, 1.10, 1.06), axis=z, ao=0.66, multiply=true)
+  | move(0.28, -0.098, 0.78)
+
+# Stacked copper coil windings around both barrels
+coil_l1 = torus(0.064, 0.017, segs=16, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 90, 0) | move(0.28, 0.098, 0.78)
+coil_l2 = torus(0.064, 0.017, segs=16, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 90, 0) | move(0.41, 0.098, 0.78)
+coil_l3 = torus(0.064, 0.017, segs=16, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 90, 0) | move(0.54, 0.098, 0.78)
+
+coil_r1 = torus(0.064, 0.017, segs=16, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 90, 0) | move(0.28, -0.098, 0.78)
+coil_r2 = torus(0.064, 0.017, segs=16, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 90, 0) | move(0.41, -0.098, 0.78)
+coil_r3 = torus(0.064, 0.017, segs=16, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 90, 0) | move(0.54, -0.098, 0.78)
+
+# Brass plinth collar + twin machined muzzle bezels
+pad_ring = torus(0.385, 0.022, segs=20, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24) | move(0, 0, 0.12)
+muzzle_l = torus(0.056, 0.015, segs=14, rings=6) | mat("cast_iron", color=(0.30, 0.28, 0.32), metallic=0.86, roughness=0.26) | rot(0, 90, 0) | move(0.61, 0.098, 0.78)
+muzzle_r = torus(0.056, 0.015, segs=14, rings=6) | mat("cast_iron", color=(0.30, 0.28, 0.32), metallic=0.86, roughness=0.26) | rot(0, 90, 0) | move(0.61, -0.098, 0.78)
+tip_l = sphere(0.042, segs=10, rings=8) | mat("arc_core", color=(0.56, 0.94, 1.00), metallic=0.14, roughness=0.05, emissive=(0.34, 0.88, 1.00)) | move(0.615, 0.098, 0.78)
+tip_r = sphere(0.042, segs=10, rings=8) | mat("arc_core", color=(0.56, 0.94, 1.00), metallic=0.14, roughness=0.05, emissive=(0.34, 0.88, 1.00)) | move(0.615, -0.098, 0.78)
+
+# Rear upright Leyden capacitor jar glowing cyan-amber inside brass cage
+jar_base = cyl(0.118, 0.05, segs=14) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | move(-0.26, 0, 0.72)
+jar_glass = cyl(0.098, 0.28, segs=14)
+  | mat("arc_glass", color=(0.42, 0.88, 0.96), metallic=0.16, roughness=0.08, emissive=(0.24, 0.80, 0.96))
+  | vcolor(low=(0.58, 0.76, 0.84), high=(1.14, 1.16, 1.18), axis=z, ao=0.66, multiply=true)
+  | move(-0.26, 0, 0.88)
+jar_cap = revolve([(0.0, 1.01), (0.118, 1.01), (0.105, 1.06), (0.048, 1.10), (0.048, 1.15), (0.0, 1.15)], segs=14)
+  | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22)
+  | move(-0.26, 0, 0.0)
+jar_knob = sphere(0.056, segs=10, rings=8)
+  | mat("amber_insulator", color=(0.96, 0.62, 0.20), metallic=0.28, roughness=0.16, emissive=(0.88, 0.48, 0.12))
+  | move(-0.26, 0, 1.18)
+
+# Top brass sight rail connecting jar to breech
+feed_arc = tube(bezier([(-0.22, 0, 1.04), (-0.08, 0, 1.02), (0.06, 0, 0.88)], segs=10), r=0.022, segs=6)
+  | mat("oxidized_copper", color=(0.80, 0.50, 0.28), metallic=0.88, roughness=0.22)

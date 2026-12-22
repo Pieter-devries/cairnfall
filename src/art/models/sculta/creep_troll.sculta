@@ -1,0 +1,118 @@
+# Act II - Osteophyte (creep_troll.sculta)
+# Sculpted directly from critter_osteophyte_sprite.png:
+# Predatory skeletal bone-hound! Long horned wolf-skull jaw w/ gaping fangs & amber eyes,
+# arched visible skeletal ribcage & spiky spine vertebrae wrapped in creeping briar thorns,
+# lean bony splayed clawed limbs w/ elbow/hock spurs, and long S-curved spiked whip tail!
+# Faces +X, Z-up, z=0 grounded.
+units("m")
+
+def ring(rx, ry, n=10, ox=0, oy=0, pinch=0.0) = [
+  (
+    ox + rx * cos(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n)),
+    oy + ry * sin(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n))
+  )
+  for i in range(n)
+]
+
+# Arched skeletal spine column from pelvis -> ribcage -> neck
+spine = sweep(ring(0.034, 0.030, 8),
+  bezier([(-0.26, 0, 0.44), (-0.08, 0, 0.56), (0.12, 0, 0.58), (0.28, 0, 0.60), (0.36, 0, 0.66)], segs=18), scale_end=0.82)
+  | smooth(angle=44, weighted=true)
+  | vcolor(low=(0.66, 0.62, 0.48), high=(1.0, 0.98, 0.88), axis=z, ao=0.34, multiply=true)
+  | mat("osteo_bone", color=(0.86, 0.83, 0.68), metallic=0.06, roughness=0.58)
+
+# Jagged dorsal vertebral spikes along spine arch
+def vert_spike(px, pz, ry) = cone(0.022, 0.004, 0.11, segs=5) | rot(0, ry, 0) | move(px, 0, pz) | vcolor(low=(0.68, 0.64, 0.50), high=(1.0, 0.99, 0.90), axis=z, ao=0.28, multiply=true) | mat("osteo_bone", color=(0.86, 0.83, 0.68), metallic=0.06, roughness=0.56)
+
+vs1 = vert_spike(0.14, 0.64, -18)
+vs2 = vert_spike(0.04, 0.64, -22)
+vs3 = vert_spike(-0.06, 0.61, -28)
+vs4 = vert_spike(-0.16, 0.55, -34)
+vs5 = vert_spike(-0.24, 0.49, -42)
+
+# Visible exposed curved ivory ribcage (5 pairs wrapping sternum)
+def rib_pair(x, rx, ry, z_top, z_bot) = sweep(ring(0.016, 0.014, 8), bezier([(x, 0.02*rx, z_top), (x-0.02, 0.155*rx, (z_top+z_bot)*0.55), (x+0.03, 0.02*rx, z_bot)], segs=12), scale_end=0.82) | smooth(angle=42, weighted=true) | vcolor(low=(0.64, 0.60, 0.46), high=(1.0, 0.98, 0.88), axis=z, ao=0.34, multiply=true) | mat("osteo_bone", color=(0.86, 0.83, 0.68), metallic=0.06, roughness=0.58)
+
+rib_l1 = rib_pair(0.16, 1, 1, 0.56, 0.34)
+rib_r1 = rib_pair(0.16, -1, 1, 0.56, 0.34)
+rib_l2 = rib_pair(0.08, 1, 1, 0.56, 0.33)
+rib_r2 = rib_pair(0.08, -1, 1, 0.56, 0.33)
+rib_l3 = rib_pair(0.00, 1, 1, 0.54, 0.35)
+rib_r3 = rib_pair(0.00, -1, 1, 0.54, 0.35)
+rib_l4 = rib_pair(-0.08, 1, 1, 0.51, 0.37)
+rib_r4 = rib_pair(-0.08, -1, 1, 0.51, 0.37)
+
+sternum = sweep(ring(0.024, 0.020, 8), bezier([(-0.08, 0, 0.37), (0.06, 0, 0.33), (0.20, 0, 0.36)], segs=10), scale_end=0.90)
+  | smooth(angle=42, weighted=true) | mat("osteo_bone", color=(0.84, 0.80, 0.65), metallic=0.06, roughness=0.60)
+
+pelvis = icosphere(0.095, subdiv=1) | scale(0.95, 1.38, 0.78) | rot(0, -18, 0) | move(-0.24, 0, 0.44)
+  | smooth(angle=46, weighted=true)
+  | vcolor(low=(0.64, 0.60, 0.46), high=(0.98, 0.96, 0.86), axis=z, ao=0.38, multiply=true)
+  | mat("osteo_bone", color=(0.84, 0.80, 0.65), metallic=0.06, roughness=0.60)
+
+# Long horned wolf-skull head + gaping snarling lower jaw + glowing amber eye sockets!
+skull = loft([
+  (0.00, ring(0.095, 0.098, 12)),
+  (0.09, ring(0.090, 0.094, 12, pinch=0.08)),
+  (0.18, ring(0.056, 0.052, 12)),
+  (0.28, ring(0.032, 0.030, 12))
+])
+  | subsurf(levels=1)
+  | rot(0, 102, 0)
+  | move(0.32, 0, 0.69)
+  | smooth(angle=46, weighted=true)
+  | vcolor(low=(0.68, 0.64, 0.50), high=(1.0, 0.99, 0.90), axis=z, ao=0.30, multiply=true)
+  | mat("osteo_bone", color=(0.88, 0.85, 0.70), metallic=0.06, roughness=0.54)
+
+jaw = sweep(ring(0.024, 0.044, 8), bezier([(0.34, 0, 0.61), (0.45, 0, 0.56), (0.56, 0, 0.55)], segs=10), scale_end=0.55)
+  | smooth(angle=42, weighted=true) | vcolor(low=(0.64, 0.60, 0.46), high=(0.98, 0.96, 0.86), axis=z, ao=0.34, multiply=true)
+  | mat("osteo_bone", color=(0.84, 0.81, 0.66), metallic=0.06, roughness=0.58)
+
+fang_ul = cone(0.013, 0.002, 0.052, segs=6) | rot(0, 168, 0) | move(0.54, 0.026, 0.615) | mat("osteo_bone", color=(0.92, 0.89, 0.76), metallic=0.05, roughness=0.44)
+fang_ur = cone(0.013, 0.002, 0.052, segs=6) | rot(0, 168, 0) | move(0.54, -0.026, 0.615) | mat("osteo_bone", color=(0.92, 0.89, 0.76), metallic=0.05, roughness=0.44)
+fang_ll = cone(0.012, 0.002, 0.048, segs=6) | rot(0, 14, 0) | move(0.54, 0.024, 0.575) | mat("osteo_bone", color=(0.92, 0.89, 0.76), metallic=0.05, roughness=0.44)
+fang_lr = cone(0.012, 0.002, 0.048, segs=6) | rot(0, 14, 0) | move(0.54, -0.024, 0.575) | mat("osteo_bone", color=(0.92, 0.89, 0.76), metallic=0.05, roughness=0.44)
+
+# Glowing amber eye sockets inside bone skull
+eye_l = icosphere(0.024, subdiv=1) | move(0.415, 0.072, 0.708)
+  | mat("osteo_eye", color=(1.0, 0.66, 0.14), metallic=0.05, roughness=0.14, emissive=(1.05, 0.54, 0.08))
+eye_r = icosphere(0.024, subdiv=1) | move(0.415, -0.072, 0.708)
+  | mat("osteo_eye", color=(1.0, 0.66, 0.14), metallic=0.05, roughness=0.14, emissive=(1.05, 0.54, 0.08))
+
+# Twin swept branching bone antlers on wolf-skull crown
+ant_l = sweep(ring(0.022, 0.020, 8), bezier([(0.34, 0.055, 0.74), (0.28, 0.12, 0.86), (0.24, 0.17, 0.96)], segs=12), scale_end=0.14)
+  | smooth(angle=44, weighted=true) | mat("osteo_bone", color=(0.82, 0.78, 0.62), metallic=0.06, roughness=0.60)
+ant_lt = sweep(ring(0.013, 0.012, 6), bezier([(0.29, 0.11, 0.84), (0.35, 0.16, 0.91), (0.38, 0.18, 0.97)], segs=8), scale_end=0.16)
+  | smooth(angle=42, weighted=true) | mat("osteo_bone", color=(0.82, 0.78, 0.62), metallic=0.06, roughness=0.60)
+ant_r = sweep(ring(0.022, 0.020, 8), bezier([(0.34, -0.055, 0.74), (0.28, -0.12, 0.86), (0.24, -0.17, 0.96)], segs=12), scale_end=0.14)
+  | smooth(angle=44, weighted=true) | mat("osteo_bone", color=(0.82, 0.78, 0.62), metallic=0.06, roughness=0.60)
+ant_rt = sweep(ring(0.013, 0.012, 6), bezier([(0.29, -0.11, 0.84), (0.35, -0.16, 0.91), (0.38, -0.18, 0.97)], segs=8), scale_end=0.16)
+  | smooth(angle=42, weighted=true) | mat("osteo_bone", color=(0.82, 0.78, 0.62), metallic=0.06, roughness=0.60)
+
+# Lean jointed bony legs w/ spiked elbow/hock spurs & grounded splayed clawed paws!
+def bone_leg(x0, y0, z0, x1, y1, z1, x2, y2) = sweep(ring(0.028, 0.024, 8), bezier([(x0, y0, z0), (x1, y1, z1), (x2, y2, 0.018)], segs=12), scale_end=0.66) | smooth(angle=42, weighted=true) | vcolor(low=(0.64, 0.60, 0.46), high=(1.0, 0.98, 0.88), axis=z, ao=0.36, multiply=true) | mat("osteo_bone", color=(0.84, 0.80, 0.65), metallic=0.06, roughness=0.58)
+
+def bone_paw(px, py) = extrude2d([(-0.03, -0.025), (0.045, -0.048), (0.088, -0.028), (0.048, -0.008), (0.098, 0.0), (0.048, 0.012), (0.088, 0.035), (0.040, 0.050), (-0.03, 0.025)], 0.0, 0.028) | move(px, py, 0.0) | vcolor(low=(0.64, 0.60, 0.46), high=(0.98, 0.96, 0.86), axis=z, ao=0.30, multiply=true) | mat("osteo_bone", color=(0.82, 0.78, 0.64), metallic=0.06, roughness=0.58)
+
+leg_fl = bone_leg(0.18, 0.12, 0.50, 0.10, 0.13, 0.28, 0.24, 0.14)
+leg_fr = bone_leg(0.18, -0.12, 0.50, 0.14, -0.13, 0.28, 0.34, -0.14)
+leg_bl = bone_leg(-0.22, 0.12, 0.43, -0.34, 0.13, 0.25, -0.20, 0.14)
+leg_br = bone_leg(-0.22, -0.12, 0.43, -0.38, -0.13, 0.24, -0.32, -0.14)
+
+paw_fl = bone_paw(0.24, 0.14)
+paw_fr = bone_paw(0.34, -0.14)
+paw_bl = bone_paw(-0.20, 0.14)
+paw_br = bone_paw(-0.32, -0.14)
+
+# Creeping dark-green thorny briar vines hugging ribcage, neck & back!
+vine_1 = tube(bezier([(0.16, 0.10, 0.48), (0.10, 0.16, 0.61), (0.01, 0.11, 0.64), (-0.10, 0.14, 0.56)], segs=16), r=0.015)
+  | smooth(angle=44, weighted=true) | mat("briar_vine", color=(0.24, 0.42, 0.30), metallic=0.06, roughness=0.78)
+vine_2 = tube(bezier([(0.15, -0.10, 0.48), (0.08, -0.15, 0.60), (-0.03, -0.11, 0.63), (-0.13, -0.13, 0.54)], segs=16), r=0.015)
+  | smooth(angle=44, weighted=true) | mat("briar_vine", color=(0.24, 0.42, 0.30), metallic=0.06, roughness=0.78)
+
+# Long sweeping S-curved skeletal whip tail rising high behind (-X)
+tail = sweep(ring(0.026, 0.024, 8),
+  bezier([(-0.26, 0, 0.44), (-0.48, 0, 0.36), (-0.60, 0, 0.58), (-0.48, 0, 0.84), (-0.32, 0, 0.88)], segs=20), scale_end=0.14)
+  | smooth(angle=46, weighted=true)
+  | vcolor(low=(0.64, 0.60, 0.46), high=(1.0, 0.98, 0.88), axis=z, ao=0.34, multiply=true)
+  | mat("osteo_bone", color=(0.86, 0.83, 0.68), metallic=0.06, roughness=0.58)

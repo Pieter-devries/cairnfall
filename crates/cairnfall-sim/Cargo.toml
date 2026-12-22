@@ -1,0 +1,12 @@
+[package]
+name = "cairnfall-sim"
+version = "2.0.0"
+edition = "2021"
+description = "Zero-dependency Rust/WASM simulation engine for Cairnfall (Caldera mazing, BFS flow-field, combat, 32 waves)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"

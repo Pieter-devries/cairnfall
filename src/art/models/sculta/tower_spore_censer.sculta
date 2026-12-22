@@ -1,0 +1,82 @@
+# Cairnfall WC3/WotLK Hero Fort - Spore Censer (Briar-Graft Slow Hanging Spore Gallows)
+# Gnarled petrified ironwood gallows cradle suspending a perforated bronze-and-bone censer glowing amber-green
+units("m")
+smooth(40)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Mossy root-lashed hexagonal basalt & timber base (stationary base <= 0.34)
+base = loft([
+    (0.0, poly(6, 0.45, 30)),
+    (0.11, poly(6, 0.41, 30)),
+    (0.18, poly(6, 0.35, 30)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.31, 0.32), metallic=0.08, roughness=0.84)
+  | vcolor(low=(0.44, 0.46, 0.44), high=(1.08, 1.06, 1.00), axis=z, ao=0.62, multiply=true)
+
+# Twisted emerald-tinted root ring gripping the base
+root_ring = torus(0.355, 0.028, segs=20, rings=8)
+  | mat("briar_vine", color=(0.24, 0.44, 0.24), metallic=0.06, roughness=0.76)
+  | vcolor(low=(0.46, 0.56, 0.44), high=(1.10, 1.12, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(0, 0, 0.16)
+
+# Gnarled arching petrified ironwood gallows post curving forward over +X
+_gallows = bezier([(-0.24, 0.0, 0.14), (-0.34, 0.0, 0.62), (-0.24, 0.0, 1.16), (0.04, 0.0, 1.44), (0.28, 0.0, 1.38)], segs=18)
+gallows = sweep(poly(7, 0.086), _gallows, scale_end=0.52)
+  | mat("petrified_wood", color=(0.35, 0.26, 0.19), metallic=0.08, roughness=0.78)
+  | vcolor(low=(0.46, 0.42, 0.38), high=(1.12, 1.06, 0.98), axis=z, ao=0.62, multiply=true)
+
+# Forked bracing buttress root curving out behind gallows
+_brace_l = bezier([(-0.24, 0.0, 0.72), (-0.08, 0.24, 0.40), (0.14, 0.28, 0.14)], segs=10)
+brace_l = sweep(poly(6, 0.046), _brace_l, scale_end=0.64)
+  | mat("petrified_wood", color=(0.33, 0.24, 0.18), metallic=0.08, roughness=0.80)
+  | vcolor(low=(0.48, 0.44, 0.40), high=(1.08, 1.04, 0.96), axis=z, ao=0.64, multiply=true)
+
+_brace_r = bezier([(-0.24, 0.0, 0.72), (-0.08, -0.24, 0.40), (0.14, -0.28, 0.14)], segs=10)
+brace_r = sweep(poly(6, 0.046), _brace_r, scale_end=0.64)
+  | mat("petrified_wood", color=(0.33, 0.24, 0.18), metallic=0.08, roughness=0.80)
+  | vcolor(low=(0.48, 0.44, 0.40), high=(1.08, 1.04, 0.96), axis=z, ao=0.64, multiply=true)
+
+# Bone horn finial firmly anchored into gallows arch apex (exact bezier t=0.60 -> x=-0.09, z=1.18)
+horn_top = sweep(poly(5, 0.044), bezier([(-0.08, 0, 1.15), (-0.12, 0, 1.32), (-0.02, 0, 1.44)], segs=8), scale_end=0.22)
+  | mat("bone_ash", color=(0.76, 0.70, 0.58), metallic=0.06, roughness=0.64)
+  | vcolor(low=(0.56, 0.52, 0.46), high=(1.12, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+
+# Emerald vine wrapping tightly around the gallows trunk
+vine_wrap = thread(0.022, 0.095, 0.16, 3)
+  | mat("briar_vine", color=(0.24, 0.56, 0.26), metallic=0.10, roughness=0.58)
+  | vcolor(low=(0.48, 0.60, 0.48), high=(1.12, 1.14, 1.00), axis=z, ao=0.66, multiply=true)
+  | move(-0.28, 0, 0.42)
+
+# Iron hanging chain linking gallows tip down to suspended censer
+chain_a = torus(0.040, 0.014, segs=12, rings=6) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | rot(0, 90, 0) | move(0.24, 0, 1.32)
+chain_b = torus(0.040, 0.014, segs=12, rings=6) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | rot(90, 0, 0) | move(0.24, 0, 1.24)
+chain_c = torus(0.040, 0.014, segs=12, rings=6) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | rot(0, 90, 0) | move(0.24, 0, 1.16)
+
+# Hanging perforated bronze-and-bone spore censer glowing warm amber-green
+censer_core = sphere(0.165, segs=14, rings=10)
+  | mat("spore_glow", color=(0.56, 0.88, 0.26), metallic=0.10, roughness=0.10, emissive=(0.46, 0.84, 0.16))
+  | vcolor(low=(0.64, 0.72, 0.44), high=(1.18, 1.16, 0.92), axis=z, ao=0.66, multiply=true)
+  | move(0.24, 0, 0.94)
+
+censer_cap = revolve([(0.0, 1.14), (0.05, 1.12), (0.14, 1.07), (0.20, 1.01), (0.15, 0.99), (0.0, 1.02)], segs=14)
+  | mat("weathered_brass", color=(0.76, 0.58, 0.28), metallic=0.86, roughness=0.28)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(0.24, 0, 0.0)
+
+censer_bowl = revolve([(0.0, 0.72), (0.07, 0.74), (0.18, 0.82), (0.21, 0.90), (0.16, 0.88), (0.0, 0.79)], segs=14)
+  | mat("weathered_brass", color=(0.76, 0.58, 0.28), metallic=0.86, roughness=0.28)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(0.24, 0, 0.0)
+
+# Curved bone cage ribs visibly framing the glowing spore chamber
+_rib = bezier([(0.165, 0, 0.82), (0.215, 0, 0.94), (0.165, 0, 1.05)], segs=8)
+rib_1 = sweep(poly(5, 0.025), _rib, scale_end=0.88) | mat("bone_ash", color=(0.78, 0.72, 0.58), roughness=0.62) | move(0.24, 0, 0.0)
+rib_2 = sweep(poly(5, 0.025), _rib, scale_end=0.88) | mat("bone_ash", color=(0.78, 0.72, 0.58), roughness=0.62) | rot(0, 0, 90) | move(0.24, 0, 0.0)
+rib_3 = sweep(poly(5, 0.025), _rib, scale_end=0.88) | mat("bone_ash", color=(0.78, 0.72, 0.58), roughness=0.62) | rot(0, 0, 180) | move(0.24, 0, 0.0)
+rib_4 = sweep(poly(5, 0.025), _rib, scale_end=0.88) | mat("bone_ash", color=(0.78, 0.72, 0.58), roughness=0.62) | rot(0, 0, 270) | move(0.24, 0, 0.0)
+
+# Small glowing amber spore cap mushrooms on base
+shroom_a = cone(0.068, 0.018, 0.06, segs=8) | mat("spore_amber", color=(0.90, 0.64, 0.18), roughness=0.26, emissive=(0.68, 0.44, 0.10)) | move(0.26, 0.20, 0.22)
+shroom_b = cone(0.052, 0.016, 0.05, segs=8) | mat("spore_amber", color=(0.90, 0.64, 0.18), roughness=0.26, emissive=(0.68, 0.44, 0.10)) | move(0.28, -0.18, 0.21)

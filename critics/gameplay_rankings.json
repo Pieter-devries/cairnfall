@@ -1,0 +1,708 @@
+{
+  "version": "1.0.0",
+  "season": 1,
+  "rubric": {
+    "axes": [
+      "fun_addiction",
+      "brutality_tension",
+      "mazing_depth",
+      "synergy_wackiness",
+      "multiplayer_replay"
+    ],
+    "max_per_axis": 20,
+    "max_total": 100
+  },
+  "reputation_rules": {
+    "verified_improvement": 100,
+    "verified_improvement_min_delta": 8,
+    "breakthrough_bonus": 150,
+    "breakthrough_min_score": 85,
+    "first_catch_severe": 20,
+    "first_catch_max_score": 50,
+    "vague_whining_penalty": -25,
+    "duplicate_spam_penalty": -25
+  },
+  "reports": [
+    {
+      "id": "GAME-001",
+      "critic": "critic-brutality",
+      "system_id": "vanilla_economy_brutality",
+      "evidence": "gauntlet_20_builds:97de209",
+      "round": 1,
+      "axes": {
+        "fun_addiction": 9,
+        "brutality_tension": 5,
+        "mazing_depth": 10,
+        "synergy_wackiness": 8,
+        "multiplayer_replay": 5
+      },
+      "total_score": 37,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Baseline MOD_NONE economy showers players in 9,479-10,002 Shards by Wave 32—over 12.5x the 755s cost of all four core T3 towers—letting 12/16 viable builds clear 20/20 Seals with 0 leaks and 750-2,873 unspent Shards.",
+      "defects": [
+        "20-build gauntlet telemetry shows 12/16 viable builds finish Wave 32 with 20/20 Seals, 0 leaks, and 750-2,873 unspent Shards against 9,479-10,002s earned economy",
+        "All 4 core T3 towers combined (Arrow 105s + Frost 155s + Cannon 220s + Arcane 275s) cost only 755s—under 8% of W32 earned Shards—killing every upgrade trade-off by Wave 16",
+        "Starting 135s Shards plus 40s Wave 1 bounty and up to +12s early-send bonus lets 2 Arrow towers (30s) and early T2s cruise through Act I Waves 1-8 with zero leak tension compared to Legion TD 2 or Elemental TD 2",
+        "Wave 16 twin bosses drop 136s raw boss bounty before escort kills on top of 95s total from Wave 8, compounding surplus Shards right when mid-game difficulty should tighten"
+      ],
+      "fixes": [
+        "Add MOD_BRUTAL cutting wave kill bounties by -18% (min 1s), raising Act II-IV (Wave 9+) creep HP by +22%, creep speed by +12%, and adding +1 extra Boss leak Seal penalty",
+        "Tighten Act I-II early economy by shifting 15-25% of raw passive bounty into early-send or high-risk Harvester/merc-send income snowball rewards",
+        "Gate unspent-Shard excess with late-game Shard sinks such as expensive T3 branch commitments, Chimera fusions (sacrificing adjacent T2+ towers), and optional Heat 0-10 Ascension penalties (-15s/-25s start)"
+      ],
+      "tags": [
+        "round1",
+        "baseline",
+        "economy",
+        "brutality",
+        "gauntlet"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T08:48:16.835Z",
+      "delta": null
+    },
+    {
+      "id": "GAME-002",
+      "critic": "critic-synergy",
+      "system_id": "tower_upgrade_paths",
+      "evidence": "src_towers_rs:97de209",
+      "round": 1,
+      "axes": {
+        "fun_addiction": 8,
+        "brutality_tension": 8,
+        "mazing_depth": 9,
+        "synergy_wackiness": 4,
+        "multiplayer_replay": 4
+      },
+      "total_score": 33,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Baseline towers.rs locks all 8 towers into strictly linear T1->T2->T3 stat-multiplier ladders with zero branching evolutions, zero cross-tower Chimera fusions, and zero unexpected upgrade mutations or roll-dopamine.",
+      "defects": [
+        "Every tower in towers.rs scales monotonically T1->T2->T3 (~2.1x-2.4x DPS, e.g. Arrow 18.8->47.6->127.1 DPS, Cannon 21.1->53.3->140.3 DPS, Ballista 40.6->106.2->278.3 DPS) with zero tactical branch choices like BTD6 T5 paths",
+        "Zero cross-tower fusion recipes exist, so adjacent T2/T3 towers never combine into apex hybrid silhouettes or emergent multi-status machines unlike Elemental TD 2 dual/triple element towers",
+        "Upgrading offers zero variance, mutations, or roll-dopamine—no critical anomaly procs, twin-linked shots, overkill Shard conversion, or cursed trade-offs when hitting T2 or T3",
+        "T3 Obsidian Oculum (370s total, 282.8 DPS, 100% armor pierce, 1.15 splash, 25% slow) dominates every niche so flatly that baseline T3 builds converge into repetitive stat-sticks instead of wacky synergies"
+      ],
+      "fixes": [
+        "Implement MOD_BRANCHES with 16 wild T3 evolution branches (2 per tower: e.g. Arrow Split-Volley vs Hook-Chain Harpoon, Arcane Prismatic Refractor vs Vitriol Meltdown, Obelisk Gravity Rift-Well vs Void-Tax Monolith)",
+        "Implement MOD_CHIMERAS with 6 cross-tower adjacent T2+ fusions (Scald-Boiler, Prism-Dynamo, Bramble-Howitzer, Rift-Repeater, Storm-Maelstrom, Mire-Impale) turning the donor tile into a Basalt Megalith obstacle",
+        "Implement MOD_ANOMALIES rolling 8 deterministic T2/T3 Crucible mutations (Twin-Linked, Glass-Crucible, Midas-Slag, Ricochet-Shard, Overclocked-Spring, Seal-Mender, Volatile-Core, Cursed-Execution) for replayable build stories"
+      ],
+      "tags": [
+        "round1",
+        "baseline",
+        "upgrades",
+        "synergy",
+        "branches",
+        "chimeras"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T08:48:16.871Z",
+      "delta": null
+    },
+    {
+      "id": "GAME-003",
+      "critic": "critic-mazing",
+      "system_id": "mazing_risk_reward",
+      "evidence": "gauntlet_vs05_grid_rs:97de209",
+      "round": 1,
+      "axes": {
+        "fun_addiction": 10,
+        "brutality_tension": 8,
+        "mazing_depth": 8,
+        "synergy_wackiness": 7,
+        "multiplayer_replay": 6
+      },
+      "total_score": 39,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Baseline VS-05 outer-flank firing line survives all the way to Wave 32 with zero mazing (shortest path = 18 tiles), exposing fatally weak path-length payoffs and sparse 11x16 arena geometry.",
+      "defects": [
+        "Gauntlet VS-05 zero-maze straight lane leaves the 11x16 shortest path from North Flues (2,0)/(8,0) to Keystone Cairn (5,15) at the bare minimum of 18 tiles and still survives all the way to Wave 32",
+        "Grid::new places only 4 edge rock obstacles at (0,4),(10,4),(0,11),(10,11), leaving the entire central 9x16 corridor barren with zero pre-authored choke puzzles or risky high-value islands in MOD_NONE",
+        "Without MOD_FORMATIONS/MOD_HARVESTERS enabled by default, baseline mazing yields zero spatial synergy bonus for corner batteries, obstacle-adjacent Keystone Watch towers, or converting T2+ Chimera donors into permanent Basalt Megalith maze walls",
+        "Ground creep speeds (1.24-2.50 cells/sec) remain completely survivable on an 18-tile straight lane once T3 true-damage DPS hits 282.8, erasing the WC3 Wintermaul Wars survival mandate to weave long serpentines"
+      ],
+      "fixes": [
+        "Punish zero-maze straight lanes by raising Wave 9+ creep HP +22% and speed +12% in Brutal mode and scaling boss/flanker pressure so 18-tile lanes leak heavily past Wave 16-24 unless path >= 32-45 tiles",
+        "Promote Chimera fusion obstacle creation (turning sacrificed donor tile into permanent Basalt Megalith) so fusing actively reshapes mazing topology and feeds Keystone Watch / Shard Siphon adjacency bonuses",
+        "Introduce ground-zone hazards (Magma-Trench Lobber 4.0s burn pools), pull/knockback/teleport flow-field manipulation (Gravity Rift-Well 3.0-tile rewind, Abyssal Maelstrom vortex, Hook-Chain Harpoon 0.85-tile yank) that reward tight maze turns exponentially"
+      ],
+      "tags": [
+        "round1",
+        "baseline",
+        "mazing",
+        "anti-cheese",
+        "pathing"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T08:48:16.900Z",
+      "delta": null
+    },
+    {
+      "id": "GAME-004",
+      "critic": "critic-fun",
+      "system_id": "core_fun_replay_loop",
+      "evidence": "baseline_mod_none:97de209",
+      "round": 1,
+      "axes": {
+        "fun_addiction": 10,
+        "brutality_tension": 8,
+        "mazing_depth": 10,
+        "synergy_wackiness": 6,
+        "multiplayer_replay": 4
+      },
+      "total_score": 38,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Baseline default MOD_NONE = 0 strips out every wild modular mechanic, turning the core 32-wave run into a solved, low-adrenaline stat-check that lacks WC3 Wintermaul Wars, Elemental TD 2, BTD6, and Legion TD 2 'one more run' compulsion.",
+      "defects": [
+        "Default launch state MOD_NONE = 0 hides Formations, Modifiers, Alchemy, Harvesters, Relics, Veterancy, Targeting, Powers, Mutators, and Ascension—forcing new players into the flattest, least juicy version of Cairnfall",
+        "Zero run-to-run build divergence occurs on baseline: with linear T1->T3 towers, fixed 32-wave compositions, zero anomaly rolls, and zero relic drafts, Wave 1-32 plays identically every attempt",
+        "Act I Waves 1-8 grant zero panic moments or clutch decisions (12.0s opening prep, 10.0s wave breaks, 20 Seals, and passive win cruise on 12/16 builds), killing the first-5-minute dopamine hook",
+        "Zero active mid-wave intervention exists in baseline (no cooldown warden powers, no rival merc timing, no T3 branch pivots), leaving the player passively watching projectiles instead of sweating decisions"
+      ],
+      "fixes": [
+        "Elevate wild modules (T3 Branches, Chimera Fusions, Anomalies, Alchemy, Formations, Relics, Active Powers, Brutal Mode) into the headline replay loop with curated presets instead of burying fun behind default MOD_NONE",
+        "Deliver tactile high-dopamine moments every 3-5 waves: T2/T3 Anomaly mutation pops, mid-wave Relic drafts (W4/8/16/24), T3 branch choices, and boss-wave Cairn-Quake emergencies requiring active counter-play",
+        "Track high-replay run goals via Babel Heat 0-10 Ascension multipliers (1.0 + 0.12*heat), Brutal clear badges, Chimera collection variety, and AI/PvP win streaks to trigger immediate 'one more run' restarts"
+      ],
+      "tags": [
+        "round1",
+        "baseline",
+        "fun",
+        "replay",
+        "hook",
+        "mod-none"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T08:48:16.939Z",
+      "delta": null
+    },
+    {
+      "id": "GAME-005",
+      "critic": "critic-multiplayer",
+      "system_id": "multiplayer_absent",
+      "evidence": "baseline_singleplayer_only:97de209",
+      "round": 1,
+      "axes": {
+        "fun_addiction": 7,
+        "brutality_tension": 6,
+        "mazing_depth": 9,
+        "synergy_wackiness": 5,
+        "multiplayer_replay": 0
+      },
+      "total_score": 27,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Baseline Cairnfall has 0 multiplayer, 0 AI opponents, 0 mercenary sends, and 0 income-snowball mindgames—completely missing the core competitive tension that made WC3 Wintermaul Wars and Legion TD 2 legendary.",
+      "defects": [
+        "Zero PvP or co-op mode exists anywhere in baseline crates/cairnfall-sim (no MatchSim, no parallel player boards, no WebSocket room server, no lockstep tick relay), scoring 0/20 on multiplayer_replay",
+        "Zero mercenary send catalog or send-for-income economy exists, eliminating the signature risk-reward dilemma of greedily starving your own maze to flood a rival's North Flues with armor/air/boss sends",
+        "Zero AI rival personalities exist for offline solo competition, leaving players with no reactive opponent to read their anti-air or armor-pierce blind spots and punish greedy builds",
+        "Zero desync-safe command protocol or cross-board live roster comparison (lives, income, mercs_sent, avg_path_len, score) exists to drive spectator drama, trash-talk pacing, or rematch compulsion"
+      ],
+      "fixes": [
+        "Build MatchSim supporting 2-4 parallel boards with a 7-unit WMW mercenary catalog (Ash-Hound Pack 25s/+3 inc through Cairn-Breaker boss 320s/+52 inc) spawning directly from target North Flues and paying +income on wave clear",
+        "Implement 4 distinct AI rival personalities (AI_ARCHITECT mazer, AI_RUSHER early merc snowball, AI_ALCHEMIST formation builder, AI_BRUTAL counter-merc sniper inspecting live rival anti-air and pierce gaps)",
+        "Ship a zero-dependency RFC-6455 WebSocket room server with deterministic lockstep tick relay, malformed-frame rejection, disconnect cleanup, and live HUD roster tracking lives, income, mercs sent, and path length"
+      ],
+      "tags": [
+        "round1",
+        "baseline",
+        "multiplayer",
+        "pvp",
+        "ai",
+        "mercs"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T08:48:16.980Z",
+      "delta": null
+    },
+    {
+      "id": "GAME-006",
+      "critic": "critic-brutality",
+      "system_id": "boss_encounters_and_pacing",
+      "evidence": "src_waves_sim_rs:97de209",
+      "round": 1,
+      "axes": {
+        "fun_addiction": 9,
+        "brutality_tension": 6,
+        "mazing_depth": 11,
+        "synergy_wackiness": 7,
+        "multiplayer_replay": 5
+      },
+      "total_score": 38,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Baseline SKILL_BOSS encounters (Waves 8, 16, 24, 32) have ZERO abilities against player towers and zero mid-fight phase shifts, reducing climax bosses to slow walking HP sponges.",
+      "defects": [
+        "SKILL_BOSS in baseline sim.rs grants only a crown visual, 5-8 Seal leak damage, and scaled HP/regen/shield (W8 520 HP, W16 1,103x2, W24 3,803+1,026 shield x2, W32 15,771+5,735 shield x3) with zero abilities that stun, disrupt, or challenge player towers",
+        "Bosses never spawn mid-fight flankers or enforce HP-threshold phase transitions, so a single static slow-plus-pierce killbox solves Wave 8, 16, 24, and 32 identically without panic or micro",
+        "Act I Waves 1-7 feature only single-group pure-trait waves (10 Scouts, 14 Wolves, 10 Brutes, 24 Beetles, 12 Hawks) before Wave 6 mixes two types, creating a sluggish tutorial ramp with zero early multi-threat dread",
+        "Wave 24 and 32 bosses move at just 1.12-1.15 cells/sec and have only 1.2-1.6% HP/s regen—trivially negated by baseline armor-pierce Obelisk (282.8 DPS) and Ballista (278.3 DPS) spam even on short paths"
+      ],
+      "fixes": [
+        "Add Boss Cairn-Quake in MOD_BRUTAL triggering every 7.0s to stun player towers within 2.2 cells for 1.2s with clear telegraphed VFX rings, forcing spread-out multi-pocket defense layouts instead of tight deathballs",
+        "Trigger a once-per-boss 50% HP phase transition spawning 4 fast Ash-Hound flankers right mid-maze to punish tunnels that only tunnel-vision single-target boss DPS",
+        "Tighten Act II-IV lethality with +22% HP, +12% speed, +1 extra boss Seal leak penalty, and pair bosses with disruptive healers/flyers plus rival player mercenary sends in multiplayer"
+      ],
+      "tags": [
+        "round1",
+        "baseline",
+        "bosses",
+        "pacing",
+        "waves"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T08:48:17.015Z",
+      "delta": null
+    },
+    {
+      "id": "GAME-007",
+      "critic": "critic-multiplayer",
+      "system_id": "multiplayer_absent",
+      "evidence": "phase2_mp_live_qa:cairnfall-versus-ai-1440x900",
+      "round": 2,
+      "axes": {
+        "fun_addiction": 17,
+        "brutality_tension": 17,
+        "mazing_depth": 17,
+        "synergy_wackiness": 16,
+        "multiplayer_replay": 19
+      },
+      "total_score": 86,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Massive +59 turnaround: MatchSim (2-4 parallel passes), 7 WMW mercenaries (Ash-Hound 25s/+3 to Cairn-Breaker 320s/+52), 4 AI personalities, RFC-6455 /ws server, and live AI Peek spectating are shipped and QA-verified; raw scrollbars and AI branch/fusion blindness hold it below S.",
+      "defects": [
+        "#mp-roster and #merc-tray render raw browser-default light-grey horizontal scrollbars in cairnfall-versus-ai-1440x900.png that clip AI Brutal and Kiln-Pinion during fast mid-wave merc timing",
+        "ai_opponent.rs never invokes upgrade_tower_branch or fuse_towers (0 matches), so AI Architect/Rusher/Alchemist/Brutal stall at vanilla T3 instead of flexing T3 branches or Tier-4 Chimeras",
+        "Peeking a rival pass lacks a prominent board-level Spectating Rival banner, risking mis-clicks while the top-left HUD displays 14s gold next to AI +4s Shard popups"
+      ],
+      "fixes": [
+        "Style #mp-roster and #merc-tray with custom thin obsidian-brass scrollbars or a 2-row flex wrap so all 4 players and all 7 merc buttons remain visible at 1440x900 without horizontal scrolling",
+        "Extend ai_opponent.rs to pick T3 branches when MOD_BRANCHES is active and trigger at least 1 Chimera fusion (e.g. Scald-Boiler or Rift-Repeater) once paired towers reach T2+",
+        "Add a subtle amber-framed Spectating <Name> pill over the top of #canvas-stack whenever viewing a rival pass and verify a 2-tab concurrent WebGL2 room soak on hardware GPU"
+      ],
+      "tags": [
+        "round2",
+        "multiplayer",
+        "pvp",
+        "ai",
+        "mercs",
+        "websocket"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:32.728Z",
+      "delta": 59
+    },
+    {
+      "id": "GAME-008",
+      "critic": "critic-synergy",
+      "system_id": "tower_upgrade_paths",
+      "evidence": "phase2_wacky_live_qa:cairnfall-wacky-fusion-1440x900",
+      "round": 2,
+      "axes": {
+        "fun_addiction": 18,
+        "brutality_tension": 17,
+        "mazing_depth": 17,
+        "synergy_wackiness": 19,
+        "multiplayer_replay": 17
+      },
+      "total_score": 88,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Huge +55 breakthrough: 16 wild T3 evolution branches (branches.rs), 6 Tier-4 Chimera fusions (chimeras.rs), and 8 deterministic Crucible Anomalies (anomalies.rs) are live in WASM and verified in Chrome with GLASS-CRUCIBLE, CONDUIT, and both Brinewell T3 branch buttons visible.",
+      "defects": [
+        "Tower Inspector T3 branch buttons (Flash-Brine Geyser (85s) and Salt-Leech Mire (85s)) in cairnfall-wacky-fusion-1440x900.png omit inline effect summaries, forcing first-time players to pick branches blind without reading docs",
+        "No Chimera recipe preview appears when inspecting a T2 tower adjacent to a matching T1 partner (e.g. Brinewell next to T1 Slag-Bombard gives zero hint to upgrade Bombard to T2 to Fuse -> Scald-Boiler)",
+        "AI rivals in ai_opponent.rs never roll T3 branches or execute Chimera fusions, limiting emergent mirror-match variety in Versus mode"
+      ],
+      "fixes": [
+        "Render a concise 1-line mechanic subtitle inside or as tooltip under each T3 branch button (e.g. 3rd shot 2.4r knockback + Brine / -15% shred +3s chilled kill)",
+        "Show a dimmed recipe hint chip (Upgrade partner to T2 for Scald-Boiler) whenever an inspected tower sits orthogonally adjacent to a valid Chimera partner below T2",
+        "Wire AI personalities to choose thematic T3 branches and fuse 1-2 Chimeras late-game when MOD_BRANCHES and MOD_CHIMERAS are enabled"
+      ],
+      "tags": [
+        "round2",
+        "branches",
+        "chimeras",
+        "anomalies",
+        "synergy"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:32.766Z",
+      "delta": 55
+    },
+    {
+      "id": "GAME-009",
+      "critic": "critic-brutality",
+      "system_id": "boss_encounters_and_pacing",
+      "evidence": "brutal_rs_plus_wacky_suite:77rust_40js",
+      "round": 2,
+      "axes": {
+        "fun_addiction": 17,
+        "brutality_tension": 18,
+        "mazing_depth": 17,
+        "synergy_wackiness": 17,
+        "multiplayer_replay": 16
+      },
+      "total_score": 85,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Strong +47 breakthrough: MOD_BRUTAL adds true boss counter-play via Cairn-Quake (every 7.0s, 2.2-cell radius, 1.2s tower stun + VFX), once-per-boss <=50% HP 4x Wolf flanker spawns, +1 extra boss leak Seal penalty, and Cairn-Breaker merc boss sends (320s/+52 inc).",
+      "defects": [
+        "Boss Cairn-Quake and 50% HP Wolf flanker phase triggers are gated strictly behind MOD_BRUTAL (1<<13), leaving default vanilla MOD_NONE Wave 8/16/24/32 bosses as static HP sponges with zero tower disruption",
+        "Act I Waves 1-5 and 7 remain single-trait mono-groups (10 Scouts, 14 Wolves, 10 Brutes, 24 Beetles, 12 Hawks) even under Brutal pacing, delaying mixed-threat tension until Wave 6",
+        "No full 32-wave gauntlet run has empirically validated Brutal boss lethality across all 16 viable builds yet (gauntlet.rs has 0 MOD_BRUTAL references)"
+      ],
+      "fixes": [
+        "Add a Brutal 20-build sweep mode in gauntlet.rs verifying Wave 8/16/24/32 clear rates and average Seal loss under MOD_BRUTAL and Heat 5",
+        "Consider migrating a lighter telegraphed Cairn-Quake pulse (or Wave 24/32 boss flankers) into the recommended campaign preset so default runs feel boss dread",
+        "Inject 2 fast Ash-Hound scouts into Wave 4 and 4 Slag-Mites into Wave 7 in Brutal mode to eliminate mono-trait Act I cruise waves"
+      ],
+      "tags": [
+        "round2",
+        "bosses",
+        "brutal",
+        "cairn-quake",
+        "pacing"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:32.797Z",
+      "delta": 47
+    },
+    {
+      "id": "GAME-010",
+      "critic": "critic-brutality",
+      "system_id": "vanilla_economy_brutality",
+      "evidence": "brutal_rs_gauntlet_audit:77rust_40js",
+      "round": 2,
+      "axes": {
+        "fun_addiction": 16,
+        "brutality_tension": 16,
+        "mazing_depth": 16,
+        "synergy_wackiness": 16,
+        "multiplayer_replay": 15
+      },
+      "total_score": 79,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Solid +42 jump with MOD_BRUTAL (-18% bounties min 1s, +22% Wave 9+ HP, +12% speed, +1 boss leak), Babel Heat 0-10 start penalties (-15s/-25s), and Versus merc-send economy; held at B (79) because default MOD_NONE stays soft and gauntlet.rs has zero MOD_BRUTAL sweep yet.",
+      "defects": [
+        "Default cold launch MOD_NONE = 0 remains untouched (Systems Lab reads Default (0) matches vanilla balance), so 12/16 viable builds still finish Wave 32 with 20/20 Seals and 750-2,873 unspent Shards",
+        "crates/cairnfall-sim/src/bin/gauntlet.rs contains 0 MOD_BRUTAL sweeps—leaving the actual Wave 32 Shard curve and viable build survival rate under -18% bounty and +22% HP unmeasured empirically",
+        "Mercenary send income snowball (up to +52s/wave from Cairn-Breaker) is not yet stress-tested against late-wave Endless scaling to ensure greedy senders actually face collapse risk"
+      ],
+      "fixes": [
+        "Add a --brutal (MOD_BRUTAL) and --all-mods (0x3FFF) matrix to gauntlet.rs targeting <= 4/16 zero-leak clears and < 500s median unspent Shards on Brutal",
+        "Offer a prominent Campaign / Brutal Crucible / Chaos All-14 selector right on the start modal so players feel the real economy squeeze from run #1",
+        "Log wave-by-wave income vs leak curves in a 4-AI tournament stress test to verify high-greed AI_RUSHER loses to lethal counter-sends when over-investing in mercs"
+      ],
+      "tags": [
+        "round2",
+        "economy",
+        "brutality",
+        "gauntlet-gap"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:32.834Z",
+      "delta": 42
+    },
+    {
+      "id": "GAME-011",
+      "critic": "critic-mazing",
+      "system_id": "mazing_risk_reward",
+      "evidence": "chimeras_branches_ai_architect:97de209_p2",
+      "round": 2,
+      "axes": {
+        "fun_addiction": 16,
+        "brutality_tension": 16,
+        "mazing_depth": 18,
+        "synergy_wackiness": 17,
+        "multiplayer_replay": 15
+      },
+      "total_score": 82,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Strong +43 climb: Chimera fusions convert donor tiles into permanent Basalt Megalith obstacles feeding Keystone Watch/Siphon, Magma-Trench leaves 4.0s burn pools, Rift-Well rewinds 3.0 tiles, and AI Architect plans rows 5/7/9/4 serpentines; held at B (82) pending empirical VS-05 Brutal death proof.",
+      "defects": [
+        "VS-05 zero-maze straight lane (path = 18 tiles) has NOT been empirically re-run under MOD_BRUTAL in gauntlet.rs to prove it now leaks out and dies before Wave 32",
+        "Grid::new() still seeds only 4 edge rock obstacles across 176 cells (11x16), leaving central arena topology identical until the player places towers or fuses a Chimera",
+        "At Wave 1 in cairnfall-versus-ai-1440x900.png, AI Architect opens with only a 6-tile single horizontal row (path = 20) before later weaving rows 7 and 9"
+      ],
+      "fixes": [
+        "Run VS-05 in gauntlet.rs under MOD_BRUTAL and verify it fails before Wave 24; if 18-tile zero-maze still clears past W24, raise Act III-IV speed/HP bonus until path >= 32 is mandatory",
+        "Add an optional Brutal/Arena layout toggle with 2-3 staggered inner basalt choke pillars that amplify Magma-Trench pools and Hook-Chain Harpoon corners from Wave 1",
+        "Prioritize AI Architect interleaving corners on rows 5 and 7 earlier so its Wave 2-3 maze visibly stretches past path >= 28 when players click Peek"
+      ],
+      "tags": [
+        "round2",
+        "mazing",
+        "obstacles",
+        "chimeras",
+        "vs05"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:32.868Z",
+      "delta": 43
+    },
+    {
+      "id": "GAME-012",
+      "critic": "critic-fun",
+      "system_id": "core_fun_replay_loop",
+      "evidence": "phase2_systems_lab_live_qa:cairnfall-mods-r3-1440x900",
+      "round": 2,
+      "axes": {
+        "fun_addiction": 17,
+        "brutality_tension": 16,
+        "mazing_depth": 17,
+        "synergy_wackiness": 18,
+        "multiplayer_replay": 16
+      },
+      "total_score": 84,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Massive +46 leap: 14-module Systems Lab (0x3FFF), custom weathered-brass Babel Heat slider, lore-clean start modal, live GLASS-CRUCIBLE anomaly + CONDUIT + BLOODED popups, T3 branches, Chimeras, and Versus AI/PvP transform Cairnfall; held at 84 (1 pt shy of A) because default launch stays MOD_NONE.",
+      "defects": [
+        "Cold launch still defaults to MOD_NONE = 0 (cairnfall-mods-r3-1440x900.png), hiding all 14 wild modules behind the Mods modal so new solo players miss Branches, Chimeras, Anomalies, and Alchemy on run #1",
+        "Branch evolution buttons and Versus #mp-roster/#merc-tray scrollbars show minor rough edges (missing inline branch mechanic copy and raw grey scrollbars clipping controls) that slightly dampen mid-wave juice",
+        "Start modal lacks a quick 3-pill preset selector (MOD_NONE vs MOD_ALL 0x3FFF Chaos 14 vs MOD_BRUTAL) next to Rim Order selection to nudge players straight into Anomaly rolls and Chimera fusions"
+      ],
+      "fixes": [
+        "Add a crisp 3-pill mode selector on the start modal (Classic 0, Chaos 14, Brutal Chaos) with Chaos 14 or Brutal opt-in highlighted so players immediately experience Anomalies, Branches, and Chimeras on run #1",
+        "Add inline 1-line mechanic hints on T3 branch buttons and dimmed T1-partner Chimera fusion previews in the Tower Inspector",
+        "Replace raw browser horizontal scrollbars on #mp-roster and #merc-tray with custom dark-brass styling or zero-scroll wrapped layout"
+      ],
+      "tags": [
+        "round2",
+        "fun",
+        "replay",
+        "onboarding",
+        "defaults"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:38.879Z",
+      "delta": 46
+    },
+    {
+      "id": "GAME-013",
+      "critic": "critic-brutality",
+      "system_id": "vanilla_economy_brutality",
+      "evidence": "gauntlet_brutal_vs_vanilla:r3_blitz",
+      "round": 3,
+      "axes": {
+        "fun_addiction": 18,
+        "brutality_tension": 19,
+        "mazing_depth": 18,
+        "synergy_wackiness": 18,
+        "multiplayer_replay": 17
+      },
+      "total_score": 90,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Verified empirical MOD_BRUTAL 20-build gauntlet crush: viable clears drop 16/16 to 6/16 (10/16 die, 13/16 leak or die, only 3/16 flawless 20/20 Seals), plus Brutal Chaos 1-click start-modal pill ships live in cairnfall-final-modal-r4-1440x900.png.",
+      "defects": [
+        "Start modal pill selector still defaults to Classic (MOD_NONE = 0) instead of highlighting Chaos 14 or Brutal Chaos as the recommended baseline experience",
+        "VS-05 zero-maze straight lane still survives until Wave 30 Black-Glass Sky under MOD_BRUTAL rather than breaking earlier around Waves 18-24"
+      ],
+      "fixes": [
+        "Consider adding a subtle Recommended badge or tooltip on Chaos 14 / Brutal Chaos so first-time players try the tighter economy immediately",
+        "Optionally scale Brutal Wave 17-24 speed/HP +6-8% so 18-tile zero-maze strategies leak out by Act III"
+      ],
+      "tags": [
+        "round3",
+        "economy",
+        "brutality",
+        "gauntlet",
+        "verified"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:08:49.427Z",
+      "delta": 11
+    },
+    {
+      "id": "GAME-014",
+      "critic": "critic-mazing",
+      "system_id": "mazing_risk_reward",
+      "evidence": "gauntlet_brutal_vs05:r3_blitz",
+      "round": 3,
+      "axes": {
+        "fun_addiction": 17,
+        "brutality_tension": 18,
+        "mazing_depth": 19,
+        "synergy_wackiness": 18,
+        "multiplayer_replay": 17
+      },
+      "total_score": 89,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Empirical MOD_BRUTAL gauntlet proves VS-05 zero-maze (path = 18) now dies on Wave 30 Black-Glass Sky (along with 10/16 viable builds falling to W30/W32), Chimera fusions carve permanent Basalt Megalith walls, and AI Architect evolves branches and fusions.",
+      "defects": [
+        "Even under MOD_BRUTAL, VS-05 zero-maze (path = 18) survives 29 full waves before dying on Wave 30 Black-Glass Sky, and Grid::new() still seeds only 4 outer edge rock obstacles across 176 cells",
+        "AI Architect still opens Wave 1 with a 6-tile single horizontal row (path = 20) before later weaving rows 7 and 9"
+      ],
+      "fixes": [
+        "Add an optional staggered-pillar Arena preset (2-3 central basalt rocks) giving immediate Act I choke-point decisions and deeper Magma-Trench / Hook-Chain corners",
+        "Seed AI Architect's opening 2-row corner offset slightly earlier so Wave 1-2 peeks already demonstrate path >= 26"
+      ],
+      "tags": [
+        "round3",
+        "mazing",
+        "brutal",
+        "vs05",
+        "chimeras"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:08:49.466Z",
+      "delta": 7
+    },
+    {
+      "id": "GAME-015",
+      "critic": "critic-fun",
+      "system_id": "core_fun_replay_loop",
+      "evidence": "final_r4_live_chrome:cairnfall-final-modal-r4-1440x900",
+      "round": 3,
+      "axes": {
+        "fun_addiction": 19,
+        "brutality_tension": 18,
+        "mazing_depth": 18,
+        "synergy_wackiness": 19,
+        "multiplayer_replay": 19
+      },
+      "total_score": 93,
+      "grade": "S",
+      "verdict": "LEGENDARY",
+      "summary": "S-tier turnaround: Classic / Chaos 14 / Brutal Chaos presets sit cleanly above the 4 Rim Orders with amethyst Black-Glass, inline T3 branch descriptions, Scald-Boiler recipe hints, live GLASS-CRUCIBLE anomaly + CONDUIT badges, zero-scrollbar 7-merc Versus, and empirical Brutal stakes.",
+      "defects": [
+        "Tower Inspector still renders the generic linear Upgrade T3 (85s) button directly above the two T3 branch buttons on Tier 2 towers (cairnfall-final-wacky-r4-1440x900.png), risking accidental vanilla upgrades",
+        "Start modal defaults to Classic (MOD_NONE = 0) on first visit rather than gently nudging players into Chaos 14"
+      ],
+      "fixes": [
+        "Hide or demote generic Upgrade T3 to a secondary link when MOD_BRANCHES is active so players click one of the two wild T3 branch evolutions directly",
+        "Add a compact Recommended Chaos 14 micro-label under the preset pills and celebrate first Chimera fusion or Brutal clear with a subtle run badge"
+      ],
+      "tags": [
+        "round3",
+        "fun",
+        "replay",
+        "legendary",
+        "presets"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:08:49.505Z",
+      "delta": 9
+    },
+    {
+      "id": "GAME-016",
+      "critic": "critic-brutality",
+      "system_id": "boss_encounters_and_pacing",
+      "evidence": "gauntlet_brutal_w32:r3_blitz",
+      "round": 3,
+      "axes": {
+        "fun_addiction": 18,
+        "brutality_tension": 19,
+        "mazing_depth": 18,
+        "synergy_wackiness": 18,
+        "multiplayer_replay": 17
+      },
+      "total_score": 90,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Empirical MOD_BRUTAL gauntlet proves endgame bosses bite hard: 7 of the 10 defeated viable builds (FB-01/03/04, SF-03, IW-03, VS-02/03) fall directly on Wave 32 The Cairnfall, while IW-05 dies W18 and FB-05 dies W23; Cairn-Breaker (320s +52) shines full-width in #merc-tray.",
+      "defects": [
+        "Boss Cairn-Quake and 4x Wolf flanker triggers remain opt-in under MOD_BRUTAL rather than active in the default Classic (MOD_NONE) campaign",
+        "Act I Waves 1-5 and 7 remain single-trait mono-groups before Wave 6 introduces mixed compositions"
+      ],
+      "fixes": [
+        "Keep Classic vanilla-locked for deterministic tests while marking Brutal Chaos clearly as the full boss-ability experience on the start modal",
+        "Inject 2 fast Ash-Hound scouts into Wave 4 and 4 Slag-Mites into Wave 7 in MOD_BRUTAL for sharper Act I multi-threat tension"
+      ],
+      "tags": [
+        "round3",
+        "bosses",
+        "brutal",
+        "cairn-quake",
+        "pacing"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:08:49.539Z",
+      "delta": 5
+    },
+    {
+      "id": "GAME-017",
+      "critic": "critic-multiplayer",
+      "system_id": "multiplayer_absent",
+      "evidence": "final_r4_live_chrome:cairnfall-final-versus-r4-1440x900",
+      "round": 3,
+      "axes": {
+        "fun_addiction": 19,
+        "brutality_tension": 18,
+        "mazing_depth": 18,
+        "synergy_wackiness": 19,
+        "multiplayer_replay": 20
+      },
+      "total_score": 94,
+      "grade": "S",
+      "verdict": "LEGENDARY",
+      "summary": "S-tier Wintermaul Wars realization: zero-scrollbar wrapped #mp-roster shows full YOU / AI Architect / AI Brutal labels, ALL 7 mercs sit visible (capped by full-width Cairn-Breaker 320s +52), AI actually executes T3 branches and Chimera fusions, and RFC-6455 /ws room sync passes end-to-end.",
+      "defects": [
+        "Peeking a rival pass in cairnfall-final-versus-r4-1440x900.png still lacks a prominent board-level Spectating AI Architect banner over #canvas-stack to reinforce read-only rival camera state",
+        "2-tab concurrent full-WebGL2 room stress remains untested on hardware GPU (headless SwiftShader ran 1 Chrome tab plus 1 Node RFC-6455 WS peer)"
+      ],
+      "fixes": [
+        "Add a translucent top-center Spectating <Name> pill over #canvas-stack whenever viewing a rival board with a 1-click Return to Your Pass shortcut",
+        "Run a manual or hardware-GPU 2-browser-tab soak against ws://127.0.0.1:4173/ws sending simultaneous build, branch, fusion, and merc commands across 10 waves"
+      ],
+      "tags": [
+        "round3",
+        "multiplayer",
+        "pvp",
+        "ai",
+        "legendary"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:08:49.576Z",
+      "delta": 8
+    },
+    {
+      "id": "GAME-018",
+      "critic": "critic-synergy",
+      "system_id": "tower_upgrade_paths",
+      "evidence": "final_r4_live_chrome:cairnfall-final-wacky-r4-1440x900",
+      "round": 3,
+      "axes": {
+        "fun_addiction": 19,
+        "brutality_tension": 18,
+        "mazing_depth": 19,
+        "synergy_wackiness": 20,
+        "multiplayer_replay": 19
+      },
+      "total_score": 95,
+      "grade": "S",
+      "verdict": "LEGENDARY",
+      "summary": "S-tier 20/20 synergy wackiness: 16 T3 branches with crisp inline effect subtitles, 6 Tier-4 Chimera fusions with proactive Pair w/ Bombard @ T2+ -> Scald-Boiler hints, 8 Crucible Anomalies (GLASS-CRUCIBLE verified live), and smart AI rivals executing real branches and fusions.",
+      "defects": [
+        "Generic Upgrade T3 (85s) button still appears directly above the two wild T3 branch evolution buttons on Tier 2 towers when MOD_BRANCHES is active (cairnfall-final-wacky-r4-1440x900.png)",
+        "Chimera partner hints only appear when inspecting the already-placed T2 tower rather than also pulsing lightly when hovering a compatible build tile"
+      ],
+      "fixes": [
+        "Hide or visually demote linear Upgrade T3 when MOD_BRANCHES is enabled so the two evolution branches own primary visual hierarchy",
+        "Add a tiny corner amber dot on the build ghost when placing a tower orthogonally adjacent to an existing compatible Chimera partner"
+      ],
+      "tags": [
+        "round3",
+        "branches",
+        "chimeras",
+        "anomalies",
+        "legendary"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:08:49.616Z",
+      "delta": 7
+    }
+  ]
+}

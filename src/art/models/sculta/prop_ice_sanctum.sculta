@@ -1,0 +1,82 @@
+# Cairnfall WC3/WotLK Hero Landmark - The Keystone Cairn (Fortified Reliquary Keep)
+# Wave 2 Polish: Full vcolor AO, layered dark coal + ember brazier, bronze clasps, sculpted golden keystone
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Monumental stepped octagonal basalt plinth w/ deep AO
+plinth = loft([
+    (0.0, poly(8, 0.52, 22.5)),
+    (0.11, poly(8, 0.50, 22.5)),
+    (0.18, poly(8, 0.44, 22.5)),
+    (0.28, poly(8, 0.42, 22.5)),
+  ])
+  | bevel("top_rim", 0.018, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.29, 0.34), metallic=0.12, roughness=0.78)
+  | vcolor(low=(0.46, 0.44, 0.50), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+
+# Hollow crenellated bastion reliquary walls (extrude2d hole)
+keep_wall = extrude2d(
+    [(-0.34, -0.34), (0.34, -0.34), (0.34, 0.34), (-0.34, 0.34)],
+    0.26, 0.66,
+    holes=[[(-0.22, -0.22), (0.22, -0.22), (0.22, 0.22), (-0.22, 0.22)]]
+  )
+  | bevel("top_rim", 0.018, segs=1)
+  | mat("basalt_ridge", color=(0.36, 0.34, 0.40), metallic=0.12, roughness=0.74)
+  | vcolor(low=(0.48, 0.46, 0.52), high=(1.12, 1.08, 1.02), axis=z, ao=0.62, multiply=true)
+
+# Recessed forged-iron fire brazier bowl + dark coal collar + glowing ember core (NO flat yellow disc!)
+brazier = revolve([
+    (0.0, 0.42), (0.24, 0.42), (0.29, 0.56), (0.30, 0.68),
+    (0.24, 0.69), (0.21, 0.59), (0.0, 0.59)
+  ], segs=18)
+  | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.50, 0.48, 0.52), high=(1.10, 1.06, 1.02), axis=z, ao=0.64, multiply=true)
+
+coal_ring = torus(0.185, 0.036, segs=16, rings=6)
+  | mat("charred_coal", color=(0.24, 0.16, 0.14), metallic=0.18, roughness=0.78)
+  | move(0, 0, 0.62)
+
+brazier_ember = revolve([(0.0, 0.59), (0.16, 0.59), (0.13, 0.64), (0.0, 0.655)], segs=14)
+  | mat("ember_bed", color=(0.98, 0.48, 0.14), metallic=0.08, roughness=0.12, emissive=(1.00, 0.48, 0.12))
+  | vcolor(low=(0.72, 0.48, 0.36), high=(1.14, 1.02, 0.86), axis=z, ao=0.66, multiply=true)
+
+# Four heavy iron-bound corner buttress piers w/ brass strap rings & finials
+_pier = loft([
+    (0.0, poly(4, 0.142, 45)),
+    (0.45, poly(4, 0.126, 45)),
+    (0.84, poly(4, 0.106, 45)),
+    (0.90, poly(4, 0.126, 45)),
+  ])
+pier_nw = _pier | mat("cast_iron", color=(0.32, 0.30, 0.32), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.52), high=(1.12,1.08,1.02), axis=z, ao=0.64, multiply=true) | move(-0.34, 0.34, 0.0)
+pier_ne = _pier | mat("cast_iron", color=(0.32, 0.30, 0.32), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.52), high=(1.12,1.08,1.02), axis=z, ao=0.64, multiply=true) | move(0.34, 0.34, 0.0)
+pier_sw = _pier | mat("cast_iron", color=(0.32, 0.30, 0.32), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.52), high=(1.12,1.08,1.02), axis=z, ao=0.64, multiply=true) | move(-0.34, -0.34, 0.0)
+pier_se = _pier | mat("cast_iron", color=(0.32, 0.30, 0.32), metallic=0.84, roughness=0.32) | vcolor(low=(0.50,0.48,0.52), high=(1.12,1.08,1.02), axis=z, ao=0.64, multiply=true) | move(0.34, -0.34, 0.0)
+
+_cap = revolve([(0.0, 0.89), (0.118, 0.89), (0.118, 0.94), (0.042, 0.99), (0.0, 1.02)], segs=8)
+cap_nw = _cap | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.60,0.52,0.42), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(-0.34, 0.34, 0.0)
+cap_ne = _cap | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.60,0.52,0.42), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(0.34, 0.34, 0.0)
+cap_sw = _cap | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.60,0.52,0.42), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(-0.34, -0.34, 0.0)
+cap_se = _cap | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.60,0.52,0.42), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(0.34, -0.34, 0.0)
+
+# Four sweeping curved gothic iron flying ribs arching toward the floating Keystone
+_rib = bezier([(0.34, 0.34, 0.84), (0.31, 0.31, 1.08), (0.19, 0.19, 1.24)], segs=10)
+rib_ne = sweep(poly(6, 0.034), _rib, scale_end=0.55) | mat("cast_iron", color=(0.34, 0.32, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.56,0.54,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true)
+rib_nw = sweep(poly(6, 0.034), _rib, scale_end=0.55) | mat("cast_iron", color=(0.34, 0.32, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.56,0.54,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(0, 0, 90)
+rib_sw = sweep(poly(6, 0.034), _rib, scale_end=0.55) | mat("cast_iron", color=(0.34, 0.32, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.56,0.54,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(0, 0, 180)
+rib_se = sweep(poly(6, 0.034), _rib, scale_end=0.55) | mat("cast_iron", color=(0.34, 0.32, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.56,0.54,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(0, 0, 270)
+
+gimbal_a = torus(0.355, 0.023, segs=26, rings=8) | mat("weathered_brass", color=(0.88, 0.70, 0.32), metallic=0.90, roughness=0.20) | rot(24, -18, 0) | move(0, 0, 1.22)
+gimbal_b = torus(0.282, 0.016, segs=22, rings=6) | mat("oxidized_copper", color=(0.78, 0.50, 0.28), metallic=0.86, roughness=0.24) | rot(-30, 24, 30) | move(0, 0, 1.22)
+
+# Floating sculpted amber-gold Keystone Monolith w/ brass equatorial belt
+keystone = revolve([
+    (0.0, 0.86), (0.018, 0.88), (0.18, 1.18), (0.175, 1.28),
+    (0.018, 1.66), (0.0, 1.68)
+  ], segs=6)
+  | flat()
+  | mat("keystone_amber", color=(0.98, 0.66, 0.20), metallic=0.20, roughness=0.10, emissive=(0.98, 0.58, 0.14))
+  | vcolor(low=(0.68, 0.50, 0.36), high=(1.18, 1.08, 0.90), axis=z, ao=0.64, multiply=true)
+
+keystone_belt = torus(0.178, 0.016, segs=12, rings=6) | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.90, roughness=0.20) | move(0, 0, 1.22)

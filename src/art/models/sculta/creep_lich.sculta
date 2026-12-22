@@ -1,0 +1,77 @@
+# Act IV - Lodegast (EXACT Critter Crucible plasma orb + 12 orbiting obsidian monoliths!)
+# Faces +X, Z-up, floating gracefully above z=0 (z~0.16..1.28).
+# ZERO humanoid body, ZERO staff, ZERO robe!
+units("m")
+
+# Radiant floating violet-magenta plasma orb core!
+plasma_core = icosphere(0.28, subdiv=2)
+  | move(0.0, 0.0, 0.72)
+  | smooth(55, weighted=true)
+  | mat("plasma_core", color=(0.74, 0.34, 0.96), metallic=0.14, roughness=0.14, emissive=(0.82, 0.28, 0.96))
+  | vcolor(low=(0.76, 0.62, 1.00), high=(1.18, 1.12, 1.24), axis=z, ao=0.28, multiply=true)
+
+# Subtle glowing cyan lightning fracture rings cradling the plasma core!
+_arc1 = torus(0.305, 0.012, segs=22, rings=5) | rot(36, 18, 12) | move(0.0, 0.0, 0.72)
+_arc2 = torus(0.312, 0.011, segs=22, rings=5) | rot(-44, 58, -18) | move(0.0, 0.0, 0.72)
+lightning_arcs = (_arc1 | add(_arc2))
+  | smooth(45, weighted=true)
+  | mat("plasma_cyan", color=(0.48, 0.92, 1.00), metallic=0.12, roughness=0.10, emissive=(0.44, 0.88, 1.00))
+  | vcolor(low=(0.84, 0.96, 1.00), high=(1.14, 1.14, 1.16), axis=z, ao=0.25, multiply=true)
+
+# Helper for sculpted jagged faceted obsidian monolith slab
+def monolith(h=0.38, wx=0.11, wy=0.055) = loft([
+  (0.00, [(wx * 0.25, 0.0), (0.0, wy * 0.45), (-wx * 0.30, 0.0), (0.0, -wy * 0.42)]),
+  (h * 0.32, [(wx, -wy * 0.12), (wx * 0.15, wy), (-wx * 0.88, wy * 0.25), (-wx * 0.18, -wy)]),
+  (h * 0.70, [(wx * 0.82, wy * 0.10), (0.0, wy * 0.86), (-wx * 0.95, -wy * 0.18), (wx * 0.12, -wy * 0.80)]),
+  (h, [(wx * 0.18, 0.0), (0.0, wy * 0.30), (-wx * 0.20, 0.0), (0.0, -wy * 0.28)])
+])
+  | move(0.0, 0.0, -h * 0.5)
+
+def rune_inlay(h=0.22, wx=0.048, wy=0.062) = loft([
+  (0.00, [(wx * 0.35, 0.0), (0.0, wy), (-wx * 0.35, 0.0), (0.0, -wy)]),
+  (h * 0.50, [(wx, 0.0), (0.0, wy * 1.05), (-wx, 0.0), (0.0, -wy * 1.05)]),
+  (h, [(wx * 0.30, 0.0), (0.0, wy * 0.96), (-wx * 0.30, 0.0), (0.0, -wy * 0.96)])
+])
+  | move(0.0, 0.0, -h * 0.5)
+
+# 11 Jagged asymmetric orbiting obsidian monolith slabs in spherical tilted rings!
+s1  = monolith(0.42, 0.125, 0.060) | rot(18, 28, 12)   | move(0.42, 0.24, 0.62)
+s2  = monolith(0.36, 0.105, 0.052) | rot(-24, 34, -18) | move(0.38, -0.32, 0.82)
+s3  = monolith(0.40, 0.118, 0.056) | rot(32, -26, 22)  | move(-0.34, 0.34, 0.78)
+s4  = monolith(0.38, 0.110, 0.054) | rot(-30, -22, -26)| move(-0.40, -0.26, 0.64)
+s5  = monolith(0.34, 0.100, 0.050) | rot(56, 12, 42)   | move(0.14, 0.44, 0.94)
+s6  = monolith(0.34, 0.100, 0.050) | rot(-58, -14, -36)| move(-0.14, -0.44, 0.96)
+s7  = monolith(0.32, 0.095, 0.048) | rot(14, 62, 18)   | move(0.22, -0.18, 1.12)
+s8  = monolith(0.32, 0.095, 0.048) | rot(-16, -64, -14)| move(-0.22, 0.20, 1.10)
+s9  = monolith(0.30, 0.092, 0.046) | rot(26, -54, 8)   | move(0.24, 0.18, 0.32)
+s10 = monolith(0.32, 0.096, 0.048) | rot(-28, 52, -12) | move(-0.22, -0.20, 0.34)
+s11 = monolith(0.28, 0.088, 0.044) | rot(6, -18, 44)   | move(0.02, 0.46, 0.48)
+obsidian_shards = (
+  s1 | add(s2) | add(s3) | add(s4) | add(s5) | add(s6)
+  | add(s7) | add(s8) | add(s9) | add(s10) | add(s11)
+)
+  | smooth(28, weighted=true)
+  | mat("obsidian_monolith", color=(0.24, 0.20, 0.31), metallic=0.68, roughness=0.22)
+  | vcolor(low=(0.56, 0.50, 0.64), high=(1.16, 1.08, 1.22), axis=z, ao=0.72, multiply=true)
+
+# Subtle glowing magenta rune fissures carved across the monolith faces!
+r1 = rune_inlay(0.22, 0.038, 0.062) | rot(18, 28, 12)   | move(0.42, 0.24, 0.62)
+r2 = rune_inlay(0.19, 0.034, 0.055) | rot(-24, 34, -18) | move(0.38, -0.32, 0.82)
+r3 = rune_inlay(0.20, 0.036, 0.058) | rot(32, -26, 22)  | move(-0.34, 0.34, 0.78)
+r4 = rune_inlay(0.20, 0.036, 0.056) | rot(-30, -22, -26)| move(-0.40, -0.26, 0.64)
+r5 = rune_inlay(0.18, 0.032, 0.052) | rot(56, 12, 42)   | move(0.14, 0.44, 0.94)
+r6 = rune_inlay(0.18, 0.032, 0.052) | rot(-58, -14, -36)| move(-0.14, -0.44, 0.96)
+shard_runes = (r1 | add(r2) | add(r3) | add(r4) | add(r5) | add(r6))
+  | smooth(36, weighted=true)
+  | mat("rune_violet", color=(0.82, 0.30, 0.96), metallic=0.18, roughness=0.16, emissive=(0.86, 0.26, 0.94))
+  | vcolor(low=(0.80, 0.62, 0.92), high=(1.14, 1.06, 1.16), axis=z, ao=0.35, multiply=true)
+
+# 4 Small orbiting obsidian chips adding dynamic scale hierarchy
+c1 = monolith(0.15, 0.048, 0.028) | rot(42, 16, 30)  | move(0.48, -0.06, 1.04)
+c2 = monolith(0.14, 0.045, 0.026) | rot(-34, -28, 12)| move(-0.48, 0.06, 1.02)
+c3 = monolith(0.13, 0.042, 0.025) | rot(22, 48, -24) | move(0.08, -0.48, 0.42)
+c4 = monolith(0.14, 0.044, 0.026) | rot(-18, -42, 32)| move(-0.36, 0.34, 0.36)
+obsidian_chips = (c1 | add(c2) | add(c3) | add(c4))
+  | smooth(28, weighted=true)
+  | mat("obsidian_monolith", color=(0.26, 0.22, 0.34), metallic=0.68, roughness=0.22)
+  | vcolor(low=(0.56, 0.50, 0.66), high=(1.16, 1.08, 1.22), axis=z, ao=0.72, multiply=true)

@@ -1,0 +1,5 @@
+[package]
+name = "cairnfall-forge"
+version = "2.0.0"
+edition = "2021"
+description = "Pure-Rust zero-dependency Forma-Pipe / Sculta-Pipe subset compiler to binary glTF 2.0 (.glb) models for Cairnfall."

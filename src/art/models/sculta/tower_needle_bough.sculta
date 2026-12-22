@@ -1,0 +1,81 @@
+# Cairnfall WC3/WotLK Hero Fort - Needle Bough (Briar-Graft High-Pierce Bone-Spine Launcher)
+# Forked petrified tree-tower crowned with angled barbed bone-spine launchers & emerald vine wraps
+units("m")
+smooth(40)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Root-entwined mossy basalt foundation (stationary base <= 0.38)
+plinth = loft([
+    (0.0, poly(7, 0.44, 15)),
+    (0.12, poly(7, 0.39, 22)),
+    (0.24, poly(7, 0.32, 28)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.31, 0.31), metallic=0.08, roughness=0.84)
+  | vcolor(low=(0.44, 0.46, 0.44), high=(1.08, 1.06, 1.00), axis=z, ao=0.62, multiply=true)
+
+# Thick gnarly twisted petrified ironwood trunk splitting into Y-fork
+trunk = loft([
+    (0.20, poly(8, 0.26, 0)),
+    (0.42, poly(8, 0.21, 14)),
+    (0.68, poly(8, 0.18, 28)),
+    (0.84, poly(8, 0.22, 36)),
+  ])
+  | mat("petrified_wood", color=(0.35, 0.26, 0.19), metallic=0.08, roughness=0.78)
+  | vcolor(low=(0.46, 0.42, 0.38), high=(1.12, 1.06, 0.98), axis=z, ao=0.62, multiply=true)
+
+# Two sweeping forked bough arms cradling the bone-spine launcher
+_bough_l = bezier([(0.0, 0.10, 0.78), (0.04, 0.26, 0.98), (0.08, 0.32, 1.24), (0.0, 0.28, 1.44)], segs=12)
+bough_l = sweep(poly(7, 0.082), _bough_l, scale_end=0.52)
+  | mat("petrified_wood", color=(0.38, 0.28, 0.20), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.48, 0.44, 0.38), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+
+_bough_r = bezier([(0.0, -0.10, 0.78), (0.04, -0.26, 0.98), (0.08, -0.32, 1.24), (0.0, -0.28, 1.44)], segs=12)
+bough_r = sweep(poly(7, 0.082), _bough_r, scale_end=0.52)
+  | mat("petrified_wood", color=(0.38, 0.28, 0.20), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.48, 0.44, 0.38), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+
+# Spiraling emerald briar vine wraps climbing the trunk
+vine_a = thread(0.026, 0.215, 0.18, 3)
+  | mat("briar_vine", color=(0.24, 0.56, 0.26), metallic=0.10, roughness=0.56)
+  | vcolor(low=(0.48, 0.60, 0.48), high=(1.12, 1.14, 1.00), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.32)
+
+# Three flaring root spurs anchoring trunk to plinth
+_rt = bezier([(0.16, 0, 0.38), (0.30, 0, 0.24), (0.42, 0, 0.08)], segs=8)
+root_1 = sweep(poly(6, 0.056), _rt, scale_end=0.45) | mat("petrified_wood", color=(0.33, 0.24, 0.18), roughness=0.80) | rot(0, 0, 20)
+root_2 = sweep(poly(6, 0.056), _rt, scale_end=0.45) | mat("petrified_wood", color=(0.33, 0.24, 0.18), roughness=0.80) | rot(0, 0, 140)
+root_3 = sweep(poly(6, 0.056), _rt, scale_end=0.45) | mat("petrified_wood", color=(0.33, 0.24, 0.18), roughness=0.80) | rot(0, 0, 260)
+
+# Rotating bone-and-brass twin-spine launcher cradled inside the forked boughs
+cradle = box(0.38, 0.34, 0.18)
+  | bevel("all", 0.020, segs=1)
+  | mat("weathered_brass", color=(0.76, 0.58, 0.28), metallic=0.86, roughness=0.26)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | rot(0, -14, 0) | move(0.04, 0, 1.18)
+
+# Three long barbed bone-spine needle lances seated solidly inside cradle
+spine_c = revolve([(0.0, 0.0), (0.060, 0.0), (0.038, 0.32), (0.056, 0.40), (0.014, 0.86), (0.0, 0.90)], segs=8)
+  | mat("bone_ash", color=(0.82, 0.76, 0.62), metallic=0.08, roughness=0.50)
+  | vcolor(low=(0.56, 0.52, 0.46), high=(1.14, 1.10, 1.02), axis=z, ao=0.66, multiply=true)
+  | rot(0, 76, 0) | move(-0.14, 0, 1.14)
+
+spine_l = revolve([(0.0, 0.0), (0.046, 0.0), (0.030, 0.28), (0.044, 0.36), (0.012, 0.72), (0.0, 0.75)], segs=8)
+  | mat("bone_ash", color=(0.80, 0.74, 0.60), metallic=0.08, roughness=0.52)
+  | vcolor(low=(0.56, 0.52, 0.46), high=(1.14, 1.10, 1.02), axis=z, ao=0.66, multiply=true)
+  | rot(0, 76, 0) | move(-0.10, 0.115, 1.19)
+
+spine_r = revolve([(0.0, 0.0), (0.046, 0.0), (0.030, 0.28), (0.044, 0.36), (0.012, 0.72), (0.0, 0.75)], segs=8)
+  | mat("bone_ash", color=(0.80, 0.74, 0.60), metallic=0.08, roughness=0.52)
+  | vcolor(low=(0.56, 0.52, 0.46), high=(1.14, 1.10, 1.02), axis=z, ao=0.66, multiply=true)
+  | rot(0, 76, 0) | move(-0.10, -0.115, 1.19)
+
+# Glowing emerald-amber briar sap collar visibly feeding the bone launcher
+sap_core = sphere(0.125, segs=12, rings=8)
+  | mat("briar_sap", color=(0.24, 0.84, 0.32), metallic=0.14, roughness=0.10, emissive=(0.18, 0.80, 0.24))
+  | move(-0.02, 0, 1.07)
+
+# Fork tip horn spurs seated solidly onto bough ends
+tip_l = cone(0.056, 0.010, 0.24, segs=6) | mat("spore_amber", color=(0.88, 0.60, 0.18), roughness=0.24, emissive=(0.64, 0.40, 0.10)) | rot(-10, -8, 0) | move(0.01, 0.275, 1.41)
+tip_r = cone(0.056, 0.010, 0.24, segs=6) | mat("spore_amber", color=(0.88, 0.60, 0.18), roughness=0.24, emissive=(0.64, 0.40, 0.10)) | rot(10, -8, 0) | move(0.01, -0.275, 1.41)

@@ -1,0 +1,77 @@
+# Cairnfall WC3/WotLK Hero Fort - Quartz-Lance (Core Gothic Astrolabe Focus Prism)
+# Wave 2 Polish: Full vcolor AO, rich bronze filigree cage, deep amethyst->violet crystal gradient
+units("m")
+smooth(44)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+def fluted_hex(r_out, r_in) = [
+    (((r_out + r_in) * 0.5 + (r_out - r_in) * 0.5 * cos(i * pi)) * cos(i * 30 * pi / 180),
+     ((r_out + r_in) * 0.5 + (r_out - r_in) * 0.5 * cos(i * pi)) * sin(i * 30 * pi / 180))
+    for i in range(12)
+  ]
+
+# Stepped hexagonal basalt dais w/ rich vertical AO
+plinth = loft([
+    (0.0, poly(6, 0.44)),
+    (0.11, poly(6, 0.41)),
+    (0.17, poly(6, 0.35)),
+    (0.22, poly(6, 0.33)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.29, 0.35), metallic=0.14, roughness=0.76)
+  | vcolor(low=(0.46, 0.44, 0.50), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+
+base_iron = torus(0.355, 0.020, segs=18, rings=6)
+  | mat("cast_iron", color=(0.32, 0.30, 0.33), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.54, 0.52, 0.58), high=(1.10, 1.08, 1.04), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.17)
+
+# Fluted gothic tapered stone column (12-lobe star loft)
+pillar = loft([
+    (0.21, fluted_hex(0.31, 0.22)),
+    (0.35, fluted_hex(0.25, 0.18)),
+    (0.50, fluted_hex(0.19, 0.14)),
+    (0.58, fluted_hex(0.27, 0.20)),
+  ])
+  | mat("basalt_ridge", color=(0.36, 0.34, 0.42), metallic=0.16, roughness=0.70)
+  | vcolor(low=(0.48, 0.46, 0.54), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+
+collar = torus(0.235, 0.030, segs=22, rings=8)
+  | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.58, 0.50, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.58)
+
+# Three sweeping curved forged-iron astrolabe prongs + bronze bead caps
+_pr = bezier([(-0.22, 0.0, 0.54), (-0.32, 0.0, 0.78), (-0.28, 0.0, 1.04), (-0.19, 0.0, 1.14)], segs=12)
+prong_a = sweep(poly(6, 0.038), _pr, scale_end=0.55) | mat("cast_iron", color=(0.32, 0.30, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.54,0.52,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true)
+prong_b = sweep(poly(6, 0.038), _pr, scale_end=0.55) | mat("cast_iron", color=(0.32, 0.30, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.54,0.52,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(0, 0, 120)
+prong_c = sweep(poly(6, 0.038), _pr, scale_end=0.55) | mat("cast_iron", color=(0.32, 0.30, 0.34), metallic=0.84, roughness=0.30) | vcolor(low=(0.54,0.52,0.58), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | rot(0, 0, 240)
+
+# Dual crossed ornate brass & copper astrolabe filigree gimbal rings
+gimbal_outer = torus(0.315, 0.024, segs=26, rings=8)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.12, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | rot(26, -16, 0) | move(0, 0, 0.94)
+
+gimbal_inner = torus(0.248, 0.018, segs=24, rings=8)
+  | mat("oxidized_copper", color=(0.76, 0.48, 0.28), metallic=0.86, roughness=0.24)
+  | vcolor(low=(0.56, 0.48, 0.42), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | rot(-32, 22, 40) | move(0, 0, 0.94)
+
+bead_a = sphere(0.038, segs=8, rings=6) | mat("weathered_brass", color=(0.88, 0.72, 0.36), metallic=0.90, roughness=0.20) | move(-0.20, 0, 1.14)
+bead_b = sphere(0.038, segs=8, rings=6) | mat("weathered_brass", color=(0.88, 0.72, 0.36), metallic=0.90, roughness=0.20) | move(0.10, 0.173, 1.14)
+bead_c = sphere(0.038, segs=8, rings=6) | mat("weathered_brass", color=(0.88, 0.72, 0.36), metallic=0.90, roughness=0.20) | move(0.10, -0.173, 1.14)
+
+# Faceted double-terminated amethyst-quartz focus prism w/ deep royal->violet vcolor gradient
+prism = revolve([
+    (0.0, 0.64), (0.018, 0.66), (0.148, 0.90), (0.158, 0.98),
+    (0.018, 1.40), (0.0, 1.43)
+  ], segs=6)
+  | flat()
+  | mat("quartz_core", color=(0.78, 0.44, 0.96), metallic=0.18, roughness=0.08, emissive=(0.68, 0.28, 0.96))
+  | vcolor(low=(0.54, 0.40, 0.72), high=(1.18, 1.06, 1.24), axis=z, ao=0.64, multiply=true)
+
+# Equatorial forged-brass retaining band hugging the prism waist
+prism_band = torus(0.158, 0.015, segs=12, rings=6)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.88, roughness=0.22)
+  | move(0, 0, 0.94)

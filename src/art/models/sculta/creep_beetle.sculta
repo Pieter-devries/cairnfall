@@ -1,0 +1,90 @@
+# Act I - Thornweaver (creep_beetle.sculta)
+# Sculpted directly from critter_thornweaver_sprite.png:
+# Petrified ironwood spider! Layered bark-plate spiked abdomen, 8 long arched thorny
+# vine-wrapped spider legs splayed dynamically, curved wooden chelicerae fangs,
+# pedipalps, and clustered glowing amber eye facets!
+# Faces +X, Z-up, z=0 grounded.
+units("m")
+
+def ring(rx, ry, n=12, ox=0, oy=0, pinch=0.0, flute=0.0) = [
+  (
+    ox + rx * cos(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n) + flute*cos(5*i*2*pi/n)),
+    oy + ry * sin(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n) + flute*cos(5*i*2*pi/n))
+  )
+  for i in range(n)
+]
+
+# High-angled petrified-bark spider abdomen core
+abdomen = loft([
+  (0.00, ring(0.14, 0.15, 12, ox=0.0)),
+  (0.16, ring(0.22, 0.22, 12, ox=0.02, flute=0.06)),
+  (0.32, ring(0.20, 0.20, 12, ox=0.04, pinch=0.06)),
+  (0.46, ring(0.10, 0.10, 12, ox=0.02))
+])
+  | subsurf(levels=1)
+  | rot(0, -64, 0)
+  | move(0.02, 0, 0.22)
+  | smooth(angle=44, weighted=true)
+  | vcolor(low=(0.48, 0.42, 0.34), high=(0.94, 0.86, 0.72), axis=z, ao=0.46, multiply=true)
+  | mat("ironwood_bark", color=(0.42, 0.34, 0.26), metallic=0.06, roughness=0.84)
+
+# Overlapping jagged splinter bark-plate spines cascading up abdomen!
+def bark_crest(px, py, pz, rx, ry, rz, sx, sy, sz) = box(sx, sy, sz) | bevel("all", 0.020, segs=1) | rot(rx, ry, rz) | move(px, py, pz) | vcolor(low=(0.46, 0.38, 0.30), high=(0.96, 0.88, 0.76), axis=z, ao=0.44, multiply=true) | mat("ironwood_bark", color=(0.46, 0.37, 0.28), metallic=0.06, roughness=0.82)
+
+spine_a = bark_crest(-0.14, 0.0, 0.45, 0, -42, 0, 0.30, 0.17, 0.10)
+spine_b = bark_crest(-0.08, 0.11, 0.38, 22, -40, -14, 0.26, 0.13, 0.09)
+spine_c = bark_crest(-0.08, -0.11, 0.38, -22, -40, 14, 0.26, 0.13, 0.09)
+spine_d = bark_crest(-0.24, 0.0, 0.35, 0, -54, 0, 0.26, 0.20, 0.10)
+
+# Rugged wooden cephalothorax head shield facing +X
+head = loft([
+  (0.00, ring(0.105, 0.125, 12)),
+  (0.11, ring(0.098, 0.118, 12, pinch=0.06)),
+  (0.20, ring(0.062, 0.078, 12))
+])
+  | subsurf(levels=1)
+  | rot(0, 96, 0)
+  | move(0.06, 0, 0.26)
+  | smooth(angle=44, weighted=true)
+  | vcolor(low=(0.50, 0.44, 0.36), high=(0.96, 0.88, 0.74), axis=z, ao=0.40, multiply=true)
+  | mat("ironwood_bark", color=(0.45, 0.36, 0.27), metallic=0.06, roughness=0.82)
+
+# Twin curved carved-wood downward-hooked chelicerae fangs
+fang_l = sweep(ring(0.026, 0.022, 8), bezier([(0.24, 0.042, 0.23), (0.30, 0.046, 0.17), (0.28, 0.028, 0.11)], segs=10), scale_end=0.14)
+  | smooth(angle=40, weighted=true) | vcolor(low=(0.50, 0.42, 0.34), high=(0.94, 0.86, 0.72), axis=z, ao=0.38, multiply=true)
+  | mat("ironwood_dark", color=(0.38, 0.30, 0.23), metallic=0.08, roughness=0.80)
+fang_r = sweep(ring(0.026, 0.022, 8), bezier([(0.24, -0.042, 0.23), (0.30, -0.046, 0.17), (0.28, -0.028, 0.11)], segs=10), scale_end=0.14)
+  | smooth(angle=40, weighted=true) | vcolor(low=(0.50, 0.42, 0.34), high=(0.94, 0.86, 0.72), axis=z, ao=0.38, multiply=true)
+  | mat("ironwood_dark", color=(0.38, 0.30, 0.23), metallic=0.08, roughness=0.80)
+
+# Clustered glowing warm-amber spider eye facets across wooden brow!
+eye_cl = icosphere(0.022, subdiv=1) | move(0.258, 0.036, 0.285) | mat("amber_facet", color=(1.0, 0.70, 0.18), metallic=0.08, roughness=0.16, emissive=(0.95, 0.56, 0.10))
+eye_cr = icosphere(0.022, subdiv=1) | move(0.258, -0.036, 0.285) | mat("amber_facet", color=(1.0, 0.70, 0.18), metallic=0.08, roughness=0.16, emissive=(0.95, 0.56, 0.10))
+eye_ml = icosphere(0.015, subdiv=1) | move(0.235, 0.072, 0.292) | mat("amber_facet", color=(1.0, 0.70, 0.18), metallic=0.08, roughness=0.16, emissive=(0.95, 0.56, 0.10))
+eye_mr = icosphere(0.015, subdiv=1) | move(0.235, -0.072, 0.292) | mat("amber_facet", color=(1.0, 0.70, 0.18), metallic=0.08, roughness=0.16, emissive=(0.95, 0.56, 0.10))
+eye_sl = icosphere(0.013, subdiv=1) | move(0.200, 0.095, 0.298) | mat("amber_facet", color=(1.0, 0.70, 0.18), metallic=0.08, roughness=0.16, emissive=(0.90, 0.52, 0.10))
+eye_sr = icosphere(0.013, subdiv=1) | move(0.200, -0.095, 0.298) | mat("amber_facet", color=(1.0, 0.70, 0.18), metallic=0.08, roughness=0.16, emissive=(0.90, 0.52, 0.10))
+
+# 8 long high-arched thorny vine-wrapped spider legs splayed dynamically & grounded at z=0!
+def sp_leg(x0, y0, z0, x1, y1, z1, x2, y2, z2, x3, y3) = sweep(ring(0.030, 0.026, 8), bezier([(x0, y0, z0), (x1, y1, z1), (x2, y2, z2), (x3, y3, 0.008)], segs=14), scale_end=0.22) | smooth(angle=44, weighted=true) | vcolor(low=(0.42, 0.50, 0.34), high=(0.88, 0.90, 0.72), axis=z, ao=0.40, multiply=true) | mat("thorn_vine", color=(0.36, 0.44, 0.28), metallic=0.06, roughness=0.80)
+
+def sp_thorn(x, y, z, rx, ry) = cone(0.016, 0.002, 0.065, segs=5) | rot(rx, ry, 0) | move(x, y, z) | mat("ironwood_dark", color=(0.38, 0.30, 0.22), metallic=0.06, roughness=0.82)
+
+# Left 4 legs (+Y)
+l1 = sp_leg(0.14, 0.09, 0.25, 0.26, 0.22, 0.44, 0.38, 0.34, 0.26, 0.44, 0.40)
+l2 = sp_leg(0.08, 0.11, 0.24, 0.14, 0.28, 0.46, 0.20, 0.42, 0.27, 0.22, 0.49)
+l3 = sp_leg(0.00, 0.12, 0.24, -0.06, 0.29, 0.44, -0.11, 0.42, 0.25, -0.14, 0.48)
+l4 = sp_leg(-0.08, 0.11, 0.25, -0.22, 0.25, 0.42, -0.34, 0.36, 0.24, -0.40, 0.42)
+
+# Right 4 legs (-Y)
+r1 = sp_leg(0.14, -0.09, 0.25, 0.24, -0.22, 0.44, 0.36, -0.34, 0.26, 0.42, -0.40)
+r2 = sp_leg(0.08, -0.11, 0.24, 0.12, -0.28, 0.46, 0.18, -0.42, 0.27, 0.20, -0.49)
+r3 = sp_leg(0.00, -0.12, 0.24, -0.08, -0.29, 0.44, -0.13, -0.42, 0.25, -0.16, -0.48)
+r4 = sp_leg(-0.08, -0.11, 0.25, -0.24, -0.25, 0.42, -0.36, -0.36, 0.24, -0.42, -0.42)
+
+# Vine thorn spikes seated cleanly on knee curves & abdomen
+th_l1 = sp_thorn(0.265, 0.215, 0.365, 22, -18)
+th_l2 = sp_thorn(0.145, 0.280, 0.382, 24, 0)
+th_r1 = sp_thorn(0.245, -0.215, 0.365, -22, -18)
+th_r2 = sp_thorn(0.125, -0.280, 0.382, -24, 0)
+th_ab = sp_thorn(-0.16, 0.0, 0.50, 0, -42)

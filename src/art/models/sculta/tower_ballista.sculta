@@ -1,0 +1,90 @@
+# Cairnfall WC3/WotLK Hero Fort - Thorn-Scorpion (Briar-Graft Siege Ballista)
+# Wave 2 Polish: Full vcolor AO, horned iron cheek plates, deep jade-emerald harpoon, twisted rope drums
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Stepped octagonal weathered basalt & iron bastion plinth
+base = loft([
+    (0.0, poly(8, 0.46, 22.5)),
+    (0.11, poly(8, 0.43, 22.5)),
+    (0.18, poly(8, 0.35, 22.5)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.32, 0.31, 0.34), metallic=0.10, roughness=0.82)
+  | vcolor(low=(0.46, 0.44, 0.46), high=(1.10, 1.06, 1.00), axis=z, ao=0.62, multiply=true)
+
+iron_ring = torus(0.355, 0.024, segs=20, rings=8)
+  | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.54, 0.52, 0.56), high=(1.10, 1.08, 1.04), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.17)
+
+# Heavy sculpted charred-heartwood winch pedestal w/ iron strap collars
+pedestal = loft([
+    (0.16, [(-0.21,-0.19),(0.14,-0.19),(0.14,0.19),(-0.21,0.19)]),
+    (0.42, [(-0.18,-0.16),(0.12,-0.16),(0.12,0.16),(-0.18,0.16)]),
+    (0.58, [(-0.20,-0.18),(0.14,-0.18),(0.14,0.18),(-0.20,0.18)]),
+  ])
+  | bevel("top_rim", 0.014, segs=1)
+  | mat("heartwood", color=(0.40, 0.28, 0.20), metallic=0.06, roughness=0.80)
+  | vcolor(low=(0.48, 0.44, 0.40), high=(1.10, 1.04, 0.98), axis=z, ao=0.62, multiply=true)
+
+# Twin brass spoked crank wheels w/ hub caps
+crank_l = torus(0.098, 0.021, segs=16, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | vcolor(low=(0.56,0.48,0.40), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | rot(90, 0, 0) | move(-0.08, 0.195, 0.44)
+crank_r = torus(0.098, 0.021, segs=16, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | vcolor(low=(0.56,0.48,0.40), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | rot(90, 0, 0) | move(-0.08, -0.195, 0.44)
+hub_l = cyl(0.036, 0.052, segs=8, axis="y") | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.86, roughness=0.30) | move(-0.08, 0.20, 0.44)
+hub_r = cyl(0.036, 0.052, segs=8, axis="y") | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.86, roughness=0.30) | move(-0.08, -0.20, 0.44)
+
+# Beveled heartwood firing rail w/ forged-steel slide track angled 14 deg upward
+rail = box(0.84, 0.17, 0.11)
+  | bevel("all", 0.016, segs=1)
+  | mat("heartwood", color=(0.42, 0.29, 0.20), metallic=0.06, roughness=0.78)
+  | vcolor(low=(0.52, 0.48, 0.42), high=(1.10, 1.04, 0.98), axis=z, ao=0.64, multiply=true)
+  | rot(0, -14, 0) | move(0.06, 0, 0.64)
+
+rail_steel = box(0.78, 0.20, 0.036)
+  | bevel("top_rim", 0.008, segs=1)
+  | mat("forged_steel", color=(0.52, 0.50, 0.48), metallic=0.86, roughness=0.26)
+  | vcolor(low=(0.56, 0.54, 0.56), high=(1.12, 1.08, 1.04), axis=z, ao=0.66, multiply=true)
+  | rot(0, -14, 0) | move(0.06, 0, 0.62)
+
+# Twin twisted-rope torsion drums w/ riveted brass end caps
+drum_l = thread(0.056, 0.088, 0.054, 4) | mat("briar_rope", color=(0.48, 0.38, 0.24), roughness=0.84) | vcolor(low=(0.54,0.50,0.44), high=(1.08,1.02,0.94), axis=z, ao=0.66, multiply=true) | move(0.22, 0.16, 0.57)
+drum_r = thread(0.056, 0.088, 0.054, 4) | mat("briar_rope", color=(0.48, 0.38, 0.24), roughness=0.84) | vcolor(low=(0.54,0.50,0.44), high=(1.08,1.02,0.94), axis=z, ao=0.66, multiply=true) | move(0.22, -0.16, 0.57)
+drum_cap_l = cyl(0.094, 0.040, segs=12) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | move(0.22, 0.16, 0.80)
+drum_cap_r = cyl(0.094, 0.040, segs=12) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | move(0.22, -0.16, 0.80)
+
+# Horned iron bastion cheek shields flanking the torsion drums
+_horn = bezier([(0.26, 0.20, 0.56), (0.34, 0.26, 0.72), (0.30, 0.30, 0.88)], segs=8)
+horn_l = sweep(poly(5, 0.032), _horn, scale_end=0.28) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | vcolor(low=(0.52,0.50,0.54), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true)
+horn_r = sweep(poly(5, 0.032), _horn, scale_end=0.28) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | vcolor(low=(0.52,0.50,0.54), high=(1.10,1.08,1.04), axis=z, ao=0.66, multiply=true) | mirror("y")
+
+# Swept curved petrified-ironwood torsion arms w/ rich deep emerald rune inlays
+_arm_l = bezier([(0.24, 0.16, 0.68), (0.20, 0.34, 0.72), (0.06, 0.46, 0.75), (-0.06, 0.50, 0.78)], segs=12)
+arm_l = sweep(poly(6, 0.054), _arm_l, scale_end=0.45)
+  | mat("petrified_wood", color=(0.35, 0.26, 0.20), metallic=0.14, roughness=0.72)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.10, 1.04, 0.98), axis=z, ao=0.64, multiply=true)
+
+_arm_r = bezier([(0.24, -0.16, 0.68), (0.20, -0.34, 0.72), (0.06, -0.46, 0.75), (-0.06, -0.50, 0.78)], segs=12)
+arm_r = sweep(poly(6, 0.054), _arm_r, scale_end=0.45)
+  | mat("petrified_wood", color=(0.35, 0.26, 0.20), metallic=0.14, roughness=0.72)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.10, 1.04, 0.98), axis=z, ao=0.64, multiply=true)
+
+inlay_l = tube(bezier([(0.25, 0.17, 0.72), (0.21, 0.35, 0.755), (0.08, 0.45, 0.78)], segs=10), r=0.017, segs=6) | mat("briar_sap", color=(0.14, 0.76, 0.30), metallic=0.18, roughness=0.16, emissive=(0.10, 0.78, 0.26))
+inlay_r = tube(bezier([(0.25, -0.17, 0.72), (0.21, -0.35, 0.755), (0.08, -0.45, 0.78)], segs=10), r=0.017, segs=6) | mat("briar_sap", color=(0.14, 0.76, 0.30), metallic=0.18, roughness=0.16, emissive=(0.10, 0.78, 0.26))
+
+str_l = tube([(-0.05, 0.49, 0.78), (-0.22, 0.02, 0.64)], r=0.012, segs=6) | mat("forged_steel", color=(0.76, 0.74, 0.68), metallic=0.86, roughness=0.26)
+str_r = tube([(-0.05, -0.49, 0.78), (-0.22, -0.02, 0.64)], r=0.012, segs=6) | mat("forged_steel", color=(0.76, 0.74, 0.68), metallic=0.86, roughness=0.26)
+
+# Forged iron harpoon shaft + deep jade-emerald barbed lance head
+lance_shaft = cyl(0.028, 0.62, segs=8, axis="x")
+  | mat("forged_steel", color=(0.48, 0.46, 0.46), metallic=0.86, roughness=0.26)
+  | rot(0, -14, 0) | move(0.06, 0, 0.73)
+
+lance_head = revolve([
+    (0.0, 0.0), (0.098, 0.0), (0.052, 0.12), (0.084, 0.14), (0.008, 0.40), (0.0, 0.42)
+  ], segs=8)
+  | mat("briar_harpoon", color=(0.14, 0.78, 0.32), metallic=0.40, roughness=0.16, emissive=(0.10, 0.80, 0.28))
+  | vcolor(low=(0.54, 0.68, 0.54), high=(1.12, 1.16, 1.04), axis=z, ao=0.66, multiply=true)
+  | rot(0, 76, 0) | move(0.30, 0, 0.79)

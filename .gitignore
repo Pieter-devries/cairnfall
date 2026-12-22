@@ -1,0 +1,6 @@
+target/
+dist/
+node_modules/
+docs/research/cache/
+.DS_Store
+*.log

@@ -1,0 +1,74 @@
+# Cairnfall WC3/WotLK Hero Fort - Obsidian Oculum (Black-Glass Void Monolith w/ Recessed Iris)
+# Wave 2 Polish: Replaces bare pyramid w/ carved rune-pillar dais, bronze claw-cage, split obsidian monolith & iris
+units("m")
+smooth(38)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Rich stepped carved-rune octagonal basalt dais
+dais = loft([
+    (0.0, poly(8, 0.46, 22.5)),
+    (0.10, poly(8, 0.44, 22.5)),
+    (0.16, poly(8, 0.36, 22.5)),
+    (0.24, poly(8, 0.31, 22.5)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.28, 0.27, 0.34), metallic=0.14, roughness=0.76)
+  | vcolor(low=(0.46, 0.44, 0.52), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+
+rune_ring = torus(0.275, 0.018, segs=22, rings=6)
+  | mat("oculum_amethyst", color=(0.66, 0.22, 0.54), metallic=0.26, roughness=0.14, emissive=(0.68, 0.14, 0.48))
+  | vcolor(low=(0.56, 0.48, 0.58), high=(1.10, 1.04, 1.08), axis=z, ao=0.68, multiply=true)
+  | move(0, 0, 0.245)
+
+# Four sweeping curved bronze/iron claw-cage talons cradling the hovering monolith
+_claw = bezier([(0.29, 0.0, 0.16), (0.35, 0.0, 0.46), (0.29, 0.0, 0.78), (0.22, 0.0, 0.96)], segs=12)
+claw_a = sweep(poly(5, 0.036), _claw, scale_end=0.38) | mat("dark_pewter", color=(0.42, 0.40, 0.46), metallic=0.82, roughness=0.28) | vcolor(low=(0.52,0.50,0.58), high=(1.12,1.08,1.06), axis=z, ao=0.66, multiply=true) | rot(0, 0, 45)
+claw_b = sweep(poly(5, 0.036), _claw, scale_end=0.38) | mat("dark_pewter", color=(0.42, 0.40, 0.46), metallic=0.82, roughness=0.28) | vcolor(low=(0.52,0.50,0.58), high=(1.12,1.08,1.06), axis=z, ao=0.66, multiply=true) | rot(0, 0, 135)
+claw_c = sweep(poly(5, 0.036), _claw, scale_end=0.38) | mat("dark_pewter", color=(0.42, 0.40, 0.46), metallic=0.82, roughness=0.28) | vcolor(low=(0.52,0.50,0.58), high=(1.12,1.08,1.06), axis=z, ao=0.66, multiply=true) | rot(0, 0, 225)
+claw_d = sweep(poly(5, 0.036), _claw, scale_end=0.38) | mat("dark_pewter", color=(0.42, 0.40, 0.46), metallic=0.82, roughness=0.28) | vcolor(low=(0.52,0.50,0.58), high=(1.12,1.08,1.06), axis=z, ao=0.66, multiply=true) | rot(0, 0, 315)
+
+# Lower chamfered void-black obsidian monolith base shaft
+monolith_bot = loft([
+    (0.32, poly(8, 0.19, 22.5)),
+    (0.48, poly(4, 0.25, 45)),
+    (0.76, poly(4, 0.20, 42)),
+  ])
+  | flat()
+  | mat("obsidian_glass", color=(0.21, 0.19, 0.29), metallic=0.60, roughness=0.10)
+  | vcolor(low=(0.56, 0.52, 0.66), high=(1.14, 1.08, 1.22), axis=z, ao=0.64, multiply=true)
+
+# Forged antique-bronze iris bezel framing a recessed crimson-amethyst ocular core
+iris_bezel = torus(0.185, 0.024, segs=20, rings=8)
+  | mat("weathered_brass", color=(0.76, 0.58, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.56, 0.48, 0.42), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | rot(0, 90, 0) | move(0.0, 0, 0.92)
+
+fissure_core = revolve([
+    (0.0, 0.72), (0.018, 0.74), (0.140, 0.88), (0.142, 0.96),
+    (0.018, 1.10), (0.0, 1.12)
+  ], segs=8)
+  | flat()
+  | mat("oculum_iris", color=(0.82, 0.22, 0.50), metallic=0.22, roughness=0.08, emissive=(0.88, 0.16, 0.44))
+  | vcolor(low=(0.64, 0.46, 0.56), high=(1.18, 1.02, 1.14), axis=z, ao=0.64, multiply=true)
+
+fissure_ring = torus(0.24, 0.018, segs=22, rings=6)
+  | mat("weathered_brass", color=(0.78, 0.60, 0.30), metallic=0.88, roughness=0.24)
+  | rot(26, -18, 0) | move(0, 0, 0.92)
+
+# Upper fractured void-black obsidian crown spire
+monolith_top = loft([
+    (1.02, poly(4, 0.22, 42)),
+    (1.22, poly(4, 0.175, 45)),
+    (1.44, poly(4, 0.092, 48)),
+    (1.68, poly(4, 0.016, 48)),
+  ])
+  | flat()
+  | mat("obsidian_glass", color=(0.22, 0.20, 0.31), metallic=0.62, roughness=0.09)
+  | vcolor(low=(0.58, 0.54, 0.70), high=(1.16, 1.10, 1.24), axis=z, ao=0.62, multiply=true)
+
+# Three angled orbiting fractured obsidian blade shards w/ muted amethyst trim
+_sh = loft([(0.0, poly(4, 0.022, 45)), (0.14, poly(4, 0.058, 45)), (0.30, poly(4, 0.012, 45))])
+shard_a = _sh | flat() | mat("obsidian_glass", color=(0.24, 0.22, 0.34), metallic=0.62, roughness=0.10) | rot(22, -16, 20) | move(0.32, 0.14, 0.86)
+shard_b = _sh | flat() | mat("oculum_amethyst", color=(0.74, 0.22, 0.50), metallic=0.38, roughness=0.12, emissive=(0.76, 0.14, 0.42)) | rot(-20, 18, 140) | move(-0.30, 0.18, 0.74)
+shard_c = _sh | flat() | mat("obsidian_glass", color=(0.24, 0.22, 0.34), metallic=0.62, roughness=0.10) | rot(-18, -22, 250) | move(0.02, -0.33, 0.98)

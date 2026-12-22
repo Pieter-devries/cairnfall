@@ -1,0 +1,99 @@
+# Act I - Furnax (creep_brute.sculta)
+# Sculpted directly from critter_furnax_sprite.png:
+# Colossal low volcanic tortoise! Heavy domed hexagonal basalt carapace w/ recessed
+# glowing molten lava fissures & carved dorsal lava vent crater, 4 thick armored clawed
+# pillar legs, and rugged reptilian head w/ beak jaw ridge & molten amber eyes!
+# Faces +X, Z-up, z=0 grounded.
+units("m")
+
+def ring(rx, ry, n=12, ox=0, oy=0, pinch=0.0) = [
+  (
+    ox + rx * cos(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n)),
+    oy + ry * sin(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n))
+  )
+  for i in range(n)
+]
+
+# Inner glowing molten magma shell core peeking strictly as thin fissures between dark basalt plates!
+magma_dome = revolve([
+  (0.0, 0.48), (0.14, 0.465), (0.28, 0.40), (0.37, 0.28),
+  (0.39, 0.16), (0.34, 0.11), (0.0, 0.11)
+], segs=18)
+  | scale(1.13, 0.91, 0.95)
+  | move(-0.02, 0, 0.05)
+  | smooth(angle=48, weighted=true)
+  | mat("furnax_lava", color=(0.98, 0.30, 0.04), metallic=0.04, roughness=0.22, emissive=(1.05, 0.28, 0.04))
+
+# Dark basalt under-plastron belly plate
+plastron = loft([
+  (0.11, ring(0.33, 0.27, 12, ox=-0.02)),
+  (0.17, ring(0.39, 0.32, 12, ox=-0.02))
+])
+  | smooth(angle=40, weighted=true)
+  | vcolor(low=(0.44, 0.36, 0.34), high=(0.86, 0.78, 0.74), axis=z, ao=0.44, multiply=true)
+  | mat("basalt_shell", color=(0.26, 0.23, 0.23), metallic=0.16, roughness=0.72)
+
+# Heavy domed beveled hexagonal basalt carapace scute plates covering dome w/ narrow lava cracks!
+def scute(sx, sy, sz, px, py, pz, rx, ry, rz) = cyl(sx, sz, segs=6) | scale(1.0, sy/sx, 1.0) | bevel("all", 0.018, segs=1) | rot(rx, ry, rz) | move(px, py, pz) | flat() | vcolor(low=(0.56, 0.48, 0.46), high=(0.98, 0.96, 0.94), axis=z, ao=0.38, multiply=true) | mat("basalt_shell", color=(0.30, 0.26, 0.26), metallic=0.18, roughness=0.70)
+
+# Oversized closely-fitted polygonal basalt armor plates leaving dramatic narrow glowing lava fissures!
+sc_top_f = scute(0.225, 0.205, 0.092, 0.12, 0.0, 0.468, 0, 22, 0)
+sc_top_b = scute(0.230, 0.210, 0.092, -0.16, 0.0, 0.460, 0, -24, 0)
+
+sc_fl    = scute(0.210, 0.185, 0.088, 0.22, 0.175, 0.335, 42, 30, -16)
+sc_fr    = scute(0.210, 0.185, 0.088, 0.22, -0.175, 0.335, -42, 30, 16)
+sc_ml    = scute(0.215, 0.195, 0.088, -0.02, 0.245, 0.312, 56, 0, 0)
+sc_mr    = scute(0.215, 0.195, 0.088, -0.02, -0.245, 0.312, -56, 0, 0)
+sc_bl    = scute(0.210, 0.185, 0.088, -0.26, 0.175, 0.328, 42, -30, 16)
+sc_br    = scute(0.210, 0.185, 0.088, -0.26, -0.175, 0.328, -42, -30, -16)
+
+# Flared rim marginal basalt armor skirt
+sc_rim_f = scute(0.19, 0.16, 0.070, 0.33, 0.0, 0.238, 0, 56, 0)
+sc_rim_b = scute(0.20, 0.17, 0.070, -0.38, 0.0, 0.232, 0, -58, 0)
+sc_rim_l = scute(0.21, 0.16, 0.070, -0.02, 0.33, 0.198, 68, 0, 0)
+sc_rim_r = scute(0.21, 0.16, 0.070, -0.02, -0.33, 0.198, -68, 0, 0)
+
+# Carved recessed dorsal lava vent crater on upper shell flank (exact Furnax signature!)
+crater_rim = torus(0.088, 0.028, segs=12, rings=8) | rot(38, -12, 0) | move(-0.08, 0.20, 0.445)
+  | vcolor(low=(0.54, 0.46, 0.44), high=(0.98, 0.96, 0.94), axis=z, ao=0.34, multiply=true)
+  | mat("basalt_shell", color=(0.30, 0.26, 0.26), metallic=0.18, roughness=0.70)
+
+crater_glow = icosphere(0.068, subdiv=1) | scale(1.0, 1.0, 0.55) | rot(38, -12, 0) | move(-0.075, 0.192, 0.432)
+  | mat("furnax_lava", color=(1.0, 0.54, 0.12), metallic=0.04, roughness=0.18, emissive=(1.15, 0.48, 0.08))
+
+# Thick armored reptilian neck & rugged angular tortoise head w/ beak jaw ridge
+neck = sweep(ring(0.095, 0.092, 10), bezier([(0.24, 0, 0.19), (0.37, 0, 0.20), (0.48, 0, 0.23)], segs=10), scale_end=0.92)
+  | smooth(angle=44, weighted=true)
+  | vcolor(low=(0.64, 0.44, 0.34), high=(0.96, 0.90, 0.84), axis=z, ao=0.40, multiply=true)
+  | mat("basalt_skin", color=(0.32, 0.26, 0.24), metallic=0.12, roughness=0.72)
+
+head = loft([
+  (0.00, ring(0.092, 0.105, 10)),
+  (0.09, ring(0.088, 0.108, 10, pinch=0.06)),
+  (0.17, ring(0.056, 0.070, 10))
+])
+  | rot(0, 96, 0)
+  | move(0.45, 0, 0.245)
+  | smooth(angle=38, weighted=true)
+  | vcolor(low=(0.56, 0.46, 0.42), high=(0.96, 0.92, 0.88), axis=z, ao=0.38, multiply=true)
+  | mat("basalt_shell", color=(0.30, 0.26, 0.26), metallic=0.14, roughness=0.70)
+
+eye_l = icosphere(0.026, subdiv=1) | scale(1.25, 0.85, 0.78) | move(0.555, 0.086, 0.262)
+  | mat("furnax_eye", color=(1.0, 0.58, 0.12), metallic=0.05, roughness=0.14, emissive=(1.15, 0.52, 0.08))
+eye_r = icosphere(0.026, subdiv=1) | scale(1.25, 0.85, 0.78) | move(0.555, -0.086, 0.262)
+  | mat("furnax_eye", color=(1.0, 0.58, 0.12), metallic=0.05, roughness=0.14, emissive=(1.15, 0.52, 0.08))
+
+# 4 thick armored pillar tortoise legs + stout basalt claws grounded at z=0
+def tort_leg(x0, y0, z0, x1, y1) = sweep(ring(0.088, 0.082, 10), bezier([(x0, y0, z0), (x1, y1, 0.13), (x1*1.04, y1*1.04, 0.028)], segs=10), scale_end=1.08) | smooth(angle=44, weighted=true) | vcolor(low=(0.54, 0.42, 0.36), high=(0.96, 0.90, 0.86), axis=z, ao=0.42, multiply=true) | mat("basalt_skin", color=(0.30, 0.25, 0.24), metallic=0.14, roughness=0.72)
+
+def tort_foot(fx, fy) = cyl(0.098, 0.056, segs=10) | move(fx, fy, 0.028) | smooth(angle=40, weighted=true) | vcolor(low=(0.48, 0.38, 0.34), high=(0.92, 0.86, 0.82), axis=z, ao=0.40, multiply=true) | mat("basalt_shell", color=(0.28, 0.24, 0.24), metallic=0.16, roughness=0.74)
+
+leg_fl = tort_leg(0.22, 0.22, 0.20, 0.28, 0.26)
+leg_fr = tort_leg(0.22, -0.22, 0.20, 0.28, -0.26)
+leg_bl = tort_leg(-0.24, 0.21, 0.20, -0.29, 0.25)
+leg_br = tort_leg(-0.24, -0.21, 0.20, -0.29, -0.25)
+
+foot_fl = tort_foot(0.29, 0.27)
+foot_fr = tort_foot(0.29, -0.27)
+foot_bl = tort_foot(-0.30, 0.26)
+foot_br = tort_foot(-0.30, -0.26)

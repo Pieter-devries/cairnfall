@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CairnfallArtCritiqueReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "critic",
+    "asset_id",
+    "image_path",
+    "round",
+    "axes",
+    "total_score",
+    "grade",
+    "verdict",
+    "summary",
+    "defects",
+    "fixes",
+    "tags",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CRIT-[0-9]{3,}$"
+    },
+    "critic": {
+      "type": "string",
+      "enum": [
+        "critic-silhouette",
+        "critic-lighting",
+        "critic-environment",
+        "critic-vfx-juice",
+        "critic-ui-ux"
+      ]
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 2,
+      "pattern": "^[a-z0-9][a-z0-9_.:/-]*$"
+    },
+    "image_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "silhouette_craft",
+        "material_lighting",
+        "world_cohesion",
+        "clarity_readability",
+        "aaa_wow_factor"
+      ],
+      "properties": {
+        "silhouette_craft": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "material_lighting": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "world_cohesion": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "clarity_readability": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "aaa_wow_factor": { "type": "integer", "minimum": 0, "maximum": 20 }
+      }
+    },
+    "total_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "grade": {
+      "type": "string",
+      "enum": ["F", "D", "C", "B", "A", "S"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["REJECT", "REWORK", "HOLD", "PASS", "GTA6_BENCHMARK"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 15
+    },
+    "defects": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 15 }
+    },
+    "fixes": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 15 }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "delta": {
+      "type": ["integer", "null"]
+    },
+    "penalty": {
+      "type": ["string", "null"],
+      "enum": ["vague", "duplicate", null]
+    },
+    "model": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  }
+}

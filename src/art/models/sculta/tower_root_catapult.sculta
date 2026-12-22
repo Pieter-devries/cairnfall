@@ -1,0 +1,75 @@
+# Cairnfall WC3/WotLK Hero Fort - Root Catapult (Briar-Graft 3x3 Siege Catapult)
+# Heavy lashed ironwood siege frame, twisted torsion sinew ropes, spoon arm holding thorny amber-veined boulder
+units("m")
+smooth(40)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Wide mossy basalt & timber siege pad (stationary base <= 0.18)
+pad = loft([
+    (0.0, poly(8, 0.52, 22.5)),
+    (0.10, poly(8, 0.49, 22.5)),
+    (0.16, poly(8, 0.45, 22.5)),
+  ])
+  | bevel("top_rim", 0.018, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.30, 0.31), metallic=0.08, roughness=0.84)
+  | vcolor(low=(0.44, 0.44, 0.44), high=(1.08, 1.06, 1.00), axis=z, ao=0.62, multiply=true)
+
+# Heavy lashed petrified ironwood siege frame skids
+skid_l = box(0.76, 0.11, 0.12) | bevel("all", 0.016, segs=1) | mat("petrified_wood", color=(0.36, 0.26, 0.19), roughness=0.78) | vcolor(low=(0.48,0.44,0.40), high=(1.10,1.04,0.96), axis=z, ao=0.64, multiply=true) | move(0.0, 0.26, 0.22)
+skid_r = box(0.76, 0.11, 0.12) | bevel("all", 0.016, segs=1) | mat("petrified_wood", color=(0.36, 0.26, 0.19), roughness=0.78) | vcolor(low=(0.48,0.44,0.40), high=(1.10,1.04,0.96), axis=z, ao=0.64, multiply=true) | move(0.0, -0.26, 0.22)
+cross_f = box(0.12, 0.62, 0.11) | bevel("all", 0.015, segs=1) | mat("petrified_wood", color=(0.34, 0.25, 0.18), roughness=0.80) | vcolor(low=(0.48,0.44,0.40), high=(1.08,1.02,0.96), axis=z, ao=0.64, multiply=true) | move(0.26, 0, 0.24)
+cross_b = box(0.12, 0.62, 0.11) | bevel("all", 0.015, segs=1) | mat("petrified_wood", color=(0.34, 0.25, 0.18), roughness=0.80) | vcolor(low=(0.48,0.44,0.40), high=(1.08,1.02,0.96), axis=z, ao=0.64, multiply=true) | move(-0.26, 0, 0.24)
+
+# Upright A-frame ironwood uprights + crossbar stop beam
+post_l = box(0.10, 0.10, 0.56) | bevel("all", 0.014, segs=1) | mat("petrified_wood", color=(0.38, 0.27, 0.20), roughness=0.76) | vcolor(low=(0.48,0.44,0.40), high=(1.10,1.04,0.96), axis=z, ao=0.64, multiply=true) | move(0.06, 0.26, 0.52)
+post_r = box(0.10, 0.10, 0.56) | bevel("all", 0.014, segs=1) | mat("petrified_wood", color=(0.38, 0.27, 0.20), roughness=0.76) | vcolor(low=(0.48,0.44,0.40), high=(1.10,1.04,0.96), axis=z, ao=0.64, multiply=true) | move(0.06, -0.26, 0.52)
+stop_beam = box(0.12, 0.64, 0.12) | bevel("all", 0.016, segs=1) | mat("petrified_wood", color=(0.40, 0.28, 0.20), roughness=0.76) | vcolor(low=(0.50,0.46,0.40), high=(1.10,1.04,0.96), axis=z, ao=0.64, multiply=true) | move(0.06, 0, 0.80)
+
+# Emerald vine lashings binding front crossbar corners
+lash_l = torus(0.088, 0.020, segs=14, rings=6) | mat("briar_vine", color=(0.24, 0.54, 0.26), roughness=0.58) | rot(0, 90, 0) | move(0.06, 0.26, 0.78)
+lash_r = torus(0.088, 0.020, segs=14, rings=6) | mat("briar_vine", color=(0.24, 0.54, 0.26), roughness=0.58) | rot(0, 90, 0) | move(0.06, -0.26, 0.78)
+
+# Diagonal ironwood brace struts
+strut_l = tube([(0.30, 0.26, 0.26), (0.06, 0.26, 0.76)], r=0.040, segs=6) | mat("petrified_wood", color=(0.34, 0.24, 0.18), roughness=0.80)
+strut_r = tube([(0.30, -0.26, 0.26), (0.06, -0.26, 0.76)], r=0.040, segs=6) | mat("petrified_wood", color=(0.34, 0.24, 0.18), roughness=0.80)
+back_l = tube([(-0.28, 0.26, 0.26), (0.06, 0.26, 0.76)], r=0.040, segs=6) | mat("petrified_wood", color=(0.34, 0.24, 0.18), roughness=0.80)
+back_r = tube([(-0.28, -0.26, 0.26), (0.06, -0.26, 0.76)], r=0.040, segs=6) | mat("petrified_wood", color=(0.34, 0.24, 0.18), roughness=0.80)
+
+# Heavy twisted torsion sinew rope bundle stretched across frame axle
+torsion_rope = thread(0.046, 0.072, 0.056, 7)
+  | mat("briar_rope", color=(0.56, 0.44, 0.28), roughness=0.82)
+  | vcolor(low=(0.52, 0.48, 0.40), high=(1.10, 1.04, 0.94), axis=z, ao=0.66, multiply=true)
+  | rot(90, 0, 0) | move(0.10, 0.20, 0.34)
+
+axle_cap_l = cyl(0.088, 0.06, segs=10, axis="y") | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | move(0.10, 0.31, 0.34)
+axle_cap_r = cyl(0.088, 0.06, segs=10, axis="y") | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | move(0.10, -0.31, 0.34)
+
+# Heavy cocked throwing spoon arm curving upward and rearward ready to fling +X
+_arm = bezier([(0.10, 0.0, 0.34), (-0.06, 0.0, 0.56), (-0.28, 0.0, 0.78), (-0.42, 0.0, 0.96)], segs=14)
+arm = sweep(poly(6, 0.062), _arm, scale_end=0.72)
+  | mat("petrified_wood", color=(0.40, 0.29, 0.21), roughness=0.74)
+  | vcolor(low=(0.50, 0.46, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+
+# Bone-and-iron ladle basket at the tip of the throwing arm
+cup = revolve([(0.0, 0.86), (0.14, 0.88), (0.23, 0.96), (0.22, 1.04), (0.17, 1.02), (0.12, 0.94), (0.0, 0.93)], segs=14)
+  | mat("bone_ash", color=(0.74, 0.68, 0.56), roughness=0.64)
+  | vcolor(low=(0.54, 0.50, 0.44), high=(1.10, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | move(-0.42, 0, 0.0)
+
+# Thorny amber-spored boulder nestled deeply in the catapult basket
+boulder = sphere(0.165, segs=12, rings=8)
+  | flat()
+  | mat("basalt_ridge", color=(0.34, 0.33, 0.32), roughness=0.82)
+  | vcolor(low=(0.50, 0.48, 0.46), high=(1.10, 1.08, 1.02), axis=z, ao=0.64, multiply=true)
+  | move(-0.42, 0, 1.05)
+
+thorn_1 = cone(0.044, 0.008, 0.14, segs=5) | mat("spore_amber", color=(0.90, 0.62, 0.18), roughness=0.22, emissive=(0.76, 0.46, 0.10)) | rot(0, -35, 0) | move(-0.52, 0, 1.15)
+thorn_2 = cone(0.044, 0.008, 0.14, segs=5) | mat("briar_sap", color=(0.24, 0.78, 0.28), roughness=0.20, emissive=(0.16, 0.72, 0.22)) | rot(38, 12, 0) | move(-0.40, 0.12, 1.16)
+thorn_3 = cone(0.044, 0.008, 0.14, segs=5) | mat("spore_amber", color=(0.90, 0.62, 0.18), roughness=0.22, emissive=(0.76, 0.46, 0.10)) | rot(-36, 20, 0) | move(-0.38, -0.11, 1.15)
+
+# Four forged iron corner anchors clamping skids to pad
+anc_1 = box(0.09, 0.09, 0.16) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | move(0.32, 0.26, 0.23)
+anc_2 = box(0.09, 0.09, 0.16) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | move(0.32, -0.26, 0.23)
+anc_3 = box(0.09, 0.09, 0.16) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | move(-0.32, 0.26, 0.23)
+anc_4 = box(0.09, 0.09, 0.16) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.32) | move(-0.32, -0.26, 0.23)

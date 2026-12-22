@@ -1,0 +1,140 @@
+# Act I - Vespernewt (creep_scout.sculta)
+# Sculpted directly from critter_vespernewt_sprite.png:
+# Sleek quadrupedal cobalt salamander w/ slender arched neck, broad flat amphibian head,
+# 6 sweeping feathery cyan external gills (3 per side), glowing pale-cyan eyes,
+# splayed webbed 4-toed feet, and long sinuous S-curved finned tail!
+# Faces +X, Z-up, z=0 grounded.
+units("m")
+
+def ring(rx, ry, n=12, ox=0, oy=0, pinch=0.0) = [
+  (
+    ox + rx * cos(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n)),
+    oy + ry * sin(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n))
+  )
+  for i in range(n)
+]
+
+# Sleek sinuous salamander body & arched neck (sweep along graceful spine bezier!)
+spine_path = bezier([
+  (-0.28, 0.0, 0.24),
+  (-0.08, 0.0, 0.24),
+  (0.11,  0.0, 0.23),
+  (0.22,  0.0, 0.34),
+  (0.24,  0.0, 0.50),
+  (0.28,  0.0, 0.56)
+], segs=22)
+
+body = sweep(ring(0.088, 0.105, 14, pinch=0.06), spine_path, scale_end=0.72)
+  | smooth(angle=52, weighted=true)
+  | vcolor(low=(0.56, 0.72, 0.96), high=(0.94, 1.0, 1.0), axis=z, ao=0.34, multiply=true)
+  | mat("vesper_cobalt", color=(0.24, 0.54, 0.90), metallic=0.10, roughness=0.38)
+
+# Sculpted rounded hip/rump & shoulder swells to eliminate flat cylinder end seam!
+rump = icosphere(0.112, subdiv=2) | scale(1.22, 1.02, 0.92) | move(-0.24, 0.0, 0.24)
+  | smooth(angle=52, weighted=true)
+  | vcolor(low=(0.56, 0.72, 0.96), high=(0.94, 1.0, 1.0), axis=z, ao=0.34, multiply=true)
+  | mat("vesper_cobalt", color=(0.24, 0.54, 0.90), metallic=0.10, roughness=0.38)
+
+shoulders = icosphere(0.108, subdiv=2) | scale(1.15, 1.02, 0.94) | move(0.11, 0.0, 0.24)
+  | smooth(angle=52, weighted=true)
+  | vcolor(low=(0.56, 0.72, 0.96), high=(0.94, 1.0, 1.0), axis=z, ao=0.34, multiply=true)
+  | mat("vesper_cobalt", color=(0.24, 0.54, 0.90), metallic=0.10, roughness=0.38)
+
+# Broad flattened amphibian salamander head & rounded snout facing +X
+head = loft([
+  (0.00, ring(0.095, 0.132, 14)),
+  (0.09, ring(0.088, 0.155, 14, pinch=0.08)),
+  (0.18, ring(0.064, 0.125, 14)),
+  (0.25, ring(0.036, 0.068, 14))
+])
+  | subsurf(levels=1)
+  | rot(0, 98, 0)
+  | move(0.21, 0, 0.555)
+  | smooth(angle=52, weighted=true)
+  | vcolor(low=(0.48, 0.66, 0.92), high=(0.92, 1.0, 1.0), axis=z, ao=0.34, multiply=true)
+  | mat("vesper_cobalt", color=(0.20, 0.46, 0.82), metallic=0.10, roughness=0.38)
+
+# Slightly rounded lower chin jaw
+jaw = loft([
+  (0.00, ring(0.042, 0.118, 12)),
+  (0.10, ring(0.034, 0.115, 12)),
+  (0.19, ring(0.020, 0.056, 12))
+])
+  | rot(0, 102, 0)
+  | move(0.22, 0, 0.515)
+  | smooth(angle=48, weighted=true)
+  | vcolor(low=(0.56, 0.74, 0.96), high=(0.92, 0.98, 1.0), axis=z, ao=0.36, multiply=true)
+  | mat("vesper_belly", color=(0.28, 0.56, 0.86), metallic=0.08, roughness=0.44)
+
+# Luminous pale-cyan amphibian eyes set wide on head
+eye_l = icosphere(0.044, subdiv=2) | scale(1.10, 0.85, 0.95) | move(0.355, 0.105, 0.590)
+  | smooth(angle=50, weighted=true)
+  | mat("vesper_eye", color=(0.48, 0.96, 0.98), metallic=0.05, roughness=0.14, emissive=(0.42, 0.92, 0.95))
+eye_r = icosphere(0.044, subdiv=2) | scale(1.10, 0.85, 0.95) | move(0.355, -0.105, 0.590)
+  | smooth(angle=50, weighted=true)
+  | mat("vesper_eye", color=(0.48, 0.96, 0.98), metallic=0.05, roughness=0.14, emissive=(0.42, 0.92, 0.95))
+
+# 6 sweeping feathery cyan external gills (3 per side fanning back & up!)
+def gill_stalk(sy, z0, y1, z1, x2, y2, z2) = sweep(ring(0.018, 0.015, 8), bezier([(0.22, 0.115*sy, z0), (0.14, y1*sy, z1), (x2, y2*sy, z2)], segs=12), scale_end=0.22) | smooth(angle=45, weighted=true) | vcolor(low=(0.42, 0.82, 0.92), high=(0.95, 1.0, 1.0), axis=z, ao=0.25, multiply=true) | mat("vesper_gill", color=(0.30, 0.86, 0.90), metallic=0.06, roughness=0.34, emissive=(0.24, 0.72, 0.76))
+
+def gill_frond(x0, y0, z0, x1, y1, z1, w) = sweep([(-w, 0), (0, 0.008), (w, 0), (0, -0.008)], bezier([(x0, y0, z0), (x1, y1, z1)], segs=6), scale_end=0.14) | smooth(angle=40, weighted=true) | mat("vesper_gill_tip", color=(0.44, 0.95, 0.96), metallic=0.04, roughness=0.32, emissive=(0.34, 0.82, 0.84))
+
+gill_l1 = gill_stalk(1, 0.59, 0.21, 0.69, 0.05, 0.27, 0.80)
+gill_l2 = gill_stalk(1, 0.55, 0.24, 0.60, 0.02, 0.32, 0.66)
+gill_l3 = gill_stalk(1, 0.51, 0.22, 0.51, 0.04, 0.28, 0.50)
+
+gill_r1 = gill_stalk(-1, 0.59, 0.21, 0.69, 0.05, 0.27, 0.80)
+gill_r2 = gill_stalk(-1, 0.55, 0.24, 0.60, 0.02, 0.32, 0.66)
+gill_r3 = gill_stalk(-1, 0.51, 0.22, 0.51, 0.04, 0.28, 0.50)
+
+# Feathery secondary cyan plumes along gills
+fr_l1a = gill_frond(0.14, 0.20, 0.68, 0.14, 0.25, 0.78, 0.022)
+fr_l1b = gill_frond(0.09, 0.24, 0.74, 0.08, 0.29, 0.83, 0.018)
+fr_l2a = gill_frond(0.13, 0.23, 0.59, 0.09, 0.32, 0.65, 0.022)
+fr_l2b = gill_frond(0.07, 0.28, 0.63, 0.03, 0.36, 0.69, 0.018)
+fr_l3a = gill_frond(0.13, 0.21, 0.51, 0.09, 0.30, 0.55, 0.018)
+
+fr_r1a = gill_frond(0.14, -0.20, 0.68, 0.14, -0.25, 0.78, 0.022)
+fr_r1b = gill_frond(0.09, -0.24, 0.74, 0.08, -0.29, 0.83, 0.018)
+fr_r2a = gill_frond(0.13, -0.23, 0.59, 0.09, -0.32, 0.65, 0.022)
+fr_r2b = gill_frond(0.07, -0.28, 0.63, 0.03, -0.36, 0.69, 0.018)
+fr_r3a = gill_frond(0.13, -0.21, 0.51, 0.09, -0.30, 0.55, 0.018)
+
+# Long sinuous S-curved finned salamander tail sweeping gracefully high behind (-X)
+tail_path = bezier([
+  (-0.18, 0.0, 0.235),
+  (-0.46, 0.02, 0.16),
+  (-0.62, -0.02, 0.34),
+  (-0.56, 0.01, 0.56),
+  (-0.40, 0.0, 0.58)
+], segs=22)
+
+tail = sweep(ring(0.082, 0.074, 12), tail_path, scale_end=0.14)
+  | smooth(angle=52, weighted=true)
+  | vcolor(low=(0.54, 0.72, 0.96), high=(0.94, 1.0, 1.0), axis=z, ao=0.32, multiply=true)
+  | mat("vesper_cobalt", color=(0.24, 0.54, 0.90), metallic=0.10, roughness=0.38)
+
+tail_fin = sweep([(0, -0.012), (0.068, 0), (0, 0.012), (-0.032, 0)], tail_path, scale_end=0.22)
+  | rot(0, 0, 0)
+  | smooth(angle=45, weighted=true)
+  | vcolor(low=(0.40, 0.78, 0.92), high=(0.92, 1.0, 1.0), axis=z, ao=0.28, multiply=true)
+  | mat("vesper_fin", color=(0.24, 0.74, 0.86), metallic=0.06, roughness=0.36)
+
+# 4 splayed amphibian legs w/ wide webbed 4-toed feet grounded cleanly at z=0
+def salamander_leg(x0, y0, z0, x1, y1, z1, x2, y2) = sweep(ring(0.044, 0.040, 10), bezier([(x0, y0, z0), (x1, y1, z1), (x2, y2, 0.024)], segs=12), scale_end=0.66) | smooth(angle=48, weighted=true) | vcolor(low=(0.44, 0.58, 0.86), high=(0.90, 0.98, 1.0), axis=z, ao=0.40, multiply=true) | mat("vesper_cobalt", color=(0.18, 0.42, 0.78), metallic=0.10, roughness=0.40)
+
+def webbed_foot(fx, fy, yaw) = extrude2d([
+  (-0.04, -0.035), (0.04, -0.065), (0.088, -0.042), (0.055, -0.015),
+  (0.108, 0.0), (0.058, 0.020), (0.095, 0.052), (0.035, 0.068),
+  (-0.04, 0.035)
+], 0.0, 0.030) | rot(0, 0, yaw) | move(fx, fy, 0.0) | smooth(angle=42, weighted=true) | vcolor(low=(0.44, 0.66, 0.90), high=(0.90, 0.99, 1.0), axis=z, ao=0.32, multiply=true) | mat("vesper_foot", color=(0.22, 0.52, 0.84), metallic=0.08, roughness=0.40)
+
+leg_fl = salamander_leg(0.14, 0.085, 0.23, 0.19, 0.165, 0.14, 0.24, 0.175)
+leg_fr = salamander_leg(0.14, -0.085, 0.23, 0.21, -0.165, 0.14, 0.27, -0.170)
+leg_bl = salamander_leg(-0.20, 0.085, 0.22, -0.22, 0.170, 0.14, -0.18, 0.180)
+leg_br = salamander_leg(-0.20, -0.085, 0.22, -0.24, -0.170, 0.14, -0.22, -0.175)
+
+foot_fl = webbed_foot(0.24, 0.175, 18)
+foot_fr = webbed_foot(0.27, -0.170, -14)
+foot_bl = webbed_foot(-0.18, 0.180, 26)
+foot_br = webbed_foot(-0.22, -0.175, -22)

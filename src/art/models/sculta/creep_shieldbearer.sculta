@@ -1,0 +1,93 @@
+# Act II - Brakkar (creep_shieldbearer.sculta)
+# Sculpted directly from critter_brakkar_sprite.png:
+# Coral-and-barnacle-crusted stone crab! Wide flattened rocky carapace topped with
+# branching dorsal coral antlers, TWO tall upright cyan-tipped eyestalks, 6 segmented
+# curved walking legs, and ASYMMETRIC massive stone crusher pincers!
+# Faces +X, Z-up, z=0 grounded.
+units("m")
+
+def ring(rx, ry, n=12, ox=0, oy=0, pinch=0.0, flute=0.0) = [
+  (
+    ox + rx * cos(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n) + flute*cos(6*i*2*pi/n)),
+    oy + ry * sin(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n) + flute*cos(6*i*2*pi/n))
+  )
+  for i in range(n)
+]
+
+# Wide flattened rocky limestone-grey crab carapace
+carapace = loft([
+  (0.14, ring(0.24, 0.30, 14, ox=-0.02, flute=0.06)),
+  (0.25, ring(0.30, 0.38, 14, ox=-0.01, flute=0.08, pinch=0.04)),
+  (0.36, ring(0.26, 0.33, 14, ox=-0.03, flute=0.06)),
+  (0.42, ring(0.17, 0.22, 14, ox=-0.04))
+])
+  | subsurf(levels=1)
+  | smooth(angle=38, weighted=true)
+  | vcolor(low=(0.48, 0.48, 0.42), high=(0.94, 0.94, 0.86), axis=z, ao=0.44, multiply=true)
+  | mat("brakkar_stone", color=(0.52, 0.52, 0.45), metallic=0.08, roughness=0.80)
+
+#Barnacle craters encrusting dorsal carapace
+def barnacle(px, py, pz, r) = cone(r, r*0.48, r*0.85, segs=8) | move(px, py, pz) | vcolor(low=(0.56, 0.54, 0.46), high=(0.98, 0.96, 0.88), axis=z, ao=0.34, multiply=true) | mat("brakkar_barnacle", color=(0.64, 0.60, 0.50), metallic=0.06, roughness=0.82)
+
+b1 = barnacle(0.10, 0.14, 0.39, 0.042)
+b2 = barnacle(-0.08, -0.18, 0.38, 0.046)
+b3 = barnacle(0.06, -0.12, 0.40, 0.036)
+b4 = barnacle(-0.14, 0.18, 0.37, 0.040)
+b5 = barnacle(-0.02, 0.26, 0.32, 0.036)
+
+# Tall branching dorsal coral antlers erupting from rear shell (signature Brakkar!)
+def coral_branch(x0, y0, z0, x1, y1, z1, x2, y2, z2, r) = sweep(ring(r, r*0.88, 8), bezier([(x0, y0, z0), (x1, y1, z1), (x2, y2, z2)], segs=12), scale_end=0.22) | smooth(angle=44, weighted=true) | vcolor(low=(0.36, 0.36, 0.34), high=(0.82, 0.80, 0.72), axis=z, ao=0.38, multiply=true) | mat("brakkar_coral", color=(0.34, 0.35, 0.32), metallic=0.06, roughness=0.84)
+
+cor_main = coral_branch(-0.12, 0.10, 0.38, -0.18, 0.14, 0.60, -0.22, 0.22, 0.82, 0.042)
+cor_t1   = coral_branch(-0.17, 0.13, 0.55, -0.14, 0.26, 0.66, -0.10, 0.34, 0.76, 0.026)
+cor_t2   = coral_branch(-0.18, 0.15, 0.58, -0.24, 0.08, 0.72, -0.26, 0.02, 0.84, 0.024)
+cor_t3   = coral_branch(-0.14, 0.12, 0.48, -0.06, 0.16, 0.60, -0.02, 0.22, 0.70, 0.022)
+cor_side = coral_branch(-0.10, -0.16, 0.38, -0.14, -0.24, 0.56, -0.16, -0.28, 0.70, 0.030)
+cor_st1  = coral_branch(-0.13, -0.22, 0.50, -0.06, -0.28, 0.58, -0.02, -0.34, 0.64, 0.020)
+
+# Two tall upright eyestalks topped with glowing bright-cyan bulb eyes!
+stalk_l = sweep(ring(0.024, 0.024, 8), bezier([(0.20, 0.10, 0.35), (0.24, 0.13, 0.49), (0.26, 0.14, 0.59)], segs=10), scale_end=1.18)
+  | smooth(angle=45, weighted=true) | vcolor(low=(0.52, 0.52, 0.46), high=(0.94, 0.94, 0.88), axis=z, ao=0.34, multiply=true)
+  | mat("brakkar_stone", color=(0.52, 0.52, 0.46), metallic=0.08, roughness=0.78)
+stalk_r = sweep(ring(0.024, 0.024, 8), bezier([(0.20, -0.10, 0.35), (0.24, -0.13, 0.49), (0.26, -0.14, 0.59)], segs=10), scale_end=1.18)
+  | smooth(angle=45, weighted=true) | vcolor(low=(0.52, 0.52, 0.46), high=(0.94, 0.94, 0.88), axis=z, ao=0.34, multiply=true)
+  | mat("brakkar_stone", color=(0.52, 0.52, 0.46), metallic=0.08, roughness=0.78)
+
+eye_l = icosphere(0.036, subdiv=1) | scale(0.95, 0.95, 1.25) | move(0.265, 0.142, 0.608)
+  | mat("brakkar_eye", color=(0.24, 0.94, 0.98), metallic=0.05, roughness=0.14, emissive=(0.22, 0.90, 0.95))
+eye_r = icosphere(0.036, subdiv=1) | scale(0.95, 0.95, 1.25) | move(0.265, -0.142, 0.608)
+  | mat("brakkar_eye", color=(0.24, 0.94, 0.98), metallic=0.05, roughness=0.14, emissive=(0.22, 0.90, 0.95))
+
+# 6 segmented curved stone walking legs (3 per side) grounded flush at z=0.000
+def crab_leg(x0, y0, z0, x1, y1, z1, x2, y2) = sweep(ring(0.044, 0.038, 8), bezier([(x0, y0, z0), (x1, y1, z1), (x2, y2, 0.002)], segs=12), scale_end=0.22) | smooth(angle=42, weighted=true) | vcolor(low=(0.46, 0.46, 0.40), high=(0.94, 0.94, 0.86), axis=z, ao=0.42, multiply=true) | mat("brakkar_stone", color=(0.48, 0.48, 0.42), metallic=0.08, roughness=0.82)
+
+leg_l1 = crab_leg(0.04, 0.28, 0.23, 0.08, 0.48, 0.30, 0.10, 0.56)
+leg_l2 = crab_leg(-0.08, 0.29, 0.22, -0.12, 0.50, 0.29, -0.16, 0.58)
+leg_l3 = crab_leg(-0.18, 0.24, 0.21, -0.28, 0.44, 0.27, -0.36, 0.50)
+
+leg_r1 = crab_leg(0.04, -0.28, 0.23, 0.08, -0.48, 0.30, 0.10, -0.56)
+leg_r2 = crab_leg(-0.08, -0.29, 0.22, -0.12, -0.50, 0.29, -0.16, -0.58)
+leg_r3 = crab_leg(-0.18, -0.24, 0.21, -0.28, -0.44, 0.27, -0.36, -0.50)
+
+# Asymmetric MASSIVE stone crusher pincer (+Y left giant!) & snapping claw (-Y right)
+arm_l = sweep(ring(0.072, 0.064, 10), bezier([(0.16, 0.24, 0.24), (0.30, 0.38, 0.22), (0.38, 0.32, 0.20)], segs=10), scale_end=1.22)
+  | smooth(angle=42, weighted=true) | vcolor(low=(0.48, 0.48, 0.42), high=(0.94, 0.94, 0.86), axis=z, ao=0.40, multiply=true)
+  | mat("brakkar_stone", color=(0.50, 0.50, 0.43), metallic=0.08, roughness=0.80)
+
+claw_l_top = sweep(ring(0.095, 0.082, 10), bezier([(0.34, 0.34, 0.22), (0.48, 0.26, 0.28), (0.62, 0.16, 0.22)], segs=12), scale_end=0.22)
+  | smooth(angle=42, weighted=true) | vcolor(low=(0.50, 0.48, 0.42), high=(0.96, 0.94, 0.86), axis=z, ao=0.38, multiply=true)
+  | mat("brakkar_stone", color=(0.54, 0.52, 0.44), metallic=0.08, roughness=0.78)
+claw_l_jaw = sweep(ring(0.062, 0.052, 8), bezier([(0.38, 0.29, 0.17), (0.50, 0.20, 0.12), (0.60, 0.14, 0.16)], segs=10), scale_end=0.22)
+  | smooth(angle=40, weighted=true) | vcolor(low=(0.46, 0.46, 0.40), high=(0.92, 0.92, 0.84), axis=z, ao=0.38, multiply=true)
+  | mat("brakkar_stone", color=(0.50, 0.49, 0.42), metallic=0.08, roughness=0.80)
+
+arm_r = sweep(ring(0.054, 0.048, 10), bezier([(0.16, -0.24, 0.24), (0.30, -0.36, 0.23), (0.38, -0.30, 0.22)], segs=10), scale_end=1.10)
+  | smooth(angle=42, weighted=true) | vcolor(low=(0.48, 0.48, 0.42), high=(0.94, 0.94, 0.86), axis=z, ao=0.40, multiply=true)
+  | mat("brakkar_stone", color=(0.50, 0.50, 0.43), metallic=0.08, roughness=0.80)
+
+claw_r_top = sweep(ring(0.072, 0.062, 10), bezier([(0.34, -0.31, 0.22), (0.46, -0.23, 0.27), (0.57, -0.15, 0.22)], segs=12), scale_end=0.22)
+  | smooth(angle=42, weighted=true) | vcolor(low=(0.50, 0.48, 0.42), high=(0.96, 0.94, 0.86), axis=z, ao=0.38, multiply=true)
+  | mat("brakkar_stone", color=(0.54, 0.52, 0.44), metallic=0.08, roughness=0.78)
+claw_r_jaw = sweep(ring(0.046, 0.040, 8), bezier([(0.38, -0.26, 0.18), (0.48, -0.19, 0.14), (0.56, -0.14, 0.17)], segs=10), scale_end=0.20)
+  | smooth(angle=40, weighted=true) | vcolor(low=(0.46, 0.46, 0.40), high=(0.92, 0.92, 0.84), axis=z, ao=0.38, multiply=true)
+  | mat("brakkar_stone", color=(0.50, 0.49, 0.42), metallic=0.08, roughness=0.80)

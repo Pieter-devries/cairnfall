@@ -1,0 +1,71 @@
+# Cairnfall WC3/WotLK Hero Landmark - Cracked Volcanic Basalt Megalith (zero snow, zero blue)
+# Wave 2 Polish: Full vcolor AO, iron survey ring/piton, deep recessed crimson->amber slag vein
+units("m")
+smooth(34)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+bed = loft([
+    (0.0, poly(7, 0.47, 12)),
+    (0.11, poly(7, 0.42, 18)),
+  ])
+  | bevel("top_rim", 0.018, segs=1)
+  | mat("basalt_deep", color=(0.25, 0.24, 0.29), metallic=0.08, roughness=0.86)
+  | vcolor(low=(0.46, 0.44, 0.50), high=(1.10, 1.06, 1.02), axis=z, ao=0.62, multiply=true)
+
+col_main = loft([
+    (0.06, poly(6, 0.26, 14)),
+    (0.42, poly(6, 0.23, 18)),
+    (0.84, poly(6, 0.16, 22)),
+  ])
+  | bevel("top_rim", 0.018, segs=1)
+  | flat()
+  | mat("basalt_mid", color=(0.35, 0.34, 0.40), metallic=0.12, roughness=0.76)
+  | vcolor(low=(0.48, 0.46, 0.52), high=(1.14, 1.10, 1.06), axis=z, ao=0.62, multiply=true)
+  | rot(6, -8, 12) | move(-0.08, 0.04, 0.0)
+
+col_east = loft([
+    (0.06, poly(6, 0.22, 42)),
+    (0.36, poly(6, 0.18, 46)),
+    (0.64, poly(6, 0.12, 50)),
+  ])
+  | bevel("top_rim", 0.016, segs=1)
+  | flat()
+  | mat("basalt_ridge", color=(0.40, 0.39, 0.45), metallic=0.12, roughness=0.74)
+  | vcolor(low=(0.50, 0.48, 0.54), high=(1.14, 1.10, 1.06), axis=z, ao=0.62, multiply=true)
+  | rot(-8, 14, 38) | move(0.20, -0.09, 0.0)
+
+col_west = loft([
+    (0.06, poly(5, 0.19, 68)),
+    (0.28, poly(5, 0.15, 74)),
+    (0.48, poly(5, 0.09, 80)),
+  ])
+  | flat()
+  | mat("basalt_deep", color=(0.30, 0.29, 0.35), metallic=0.10, roughness=0.80)
+  | vcolor(low=(0.48, 0.46, 0.52), high=(1.10, 1.06, 1.02), axis=z, ao=0.62, multiply=true)
+  | rot(11, 10, 72) | move(-0.22, -0.18, 0.0)
+
+# Dwarven/Fifth-Dynasty iron survey band clamping the east basalt column
+survey_band = torus(0.185, 0.020, segs=14, rings=6)
+  | mat("cast_iron", color=(0.32, 0.30, 0.32), metallic=0.84, roughness=0.34)
+  | vcolor(low=(0.54, 0.52, 0.56), high=(1.10, 1.06, 1.02), axis=z, ao=0.66, multiply=true)
+  | rot(-8, 14, 38) | move(0.16, -0.07, 0.36)
+
+# Deep recessed crimson-to-amber molten slag fissure hugging tight inside the basalt cleft
+_fissure_a = bezier([(0.04, -0.11, 0.09), (0.01, -0.10, 0.30), (-0.04, -0.09, 0.52), (-0.08, -0.06, 0.72)], segs=12)
+fissure_a = sweep(poly(5, 0.036), _fissure_a, scale_end=0.45)
+  | mat("ember_slag", color=(0.94, 0.38, 0.12), metallic=0.08, roughness=0.12, emissive=(0.94, 0.34, 0.08))
+  | vcolor(low=(1.12, 0.94, 0.80), high=(0.56, 0.38, 0.36), axis=z, ao=0.62, multiply=true)
+
+_fissure_b = bezier([(0.16, -0.19, 0.09), (0.19, -0.17, 0.28), (0.19, -0.14, 0.46)], segs=10)
+fissure_b = sweep(poly(5, 0.032), _fissure_b, scale_end=0.45)
+  | mat("ember_slag", color=(0.86, 0.28, 0.10), metallic=0.08, roughness=0.14, emissive=(0.86, 0.26, 0.08))
+  | vcolor(low=(1.08, 0.90, 0.78), high=(0.56, 0.38, 0.36), axis=z, ao=0.62, multiply=true)
+
+slag_pool = revolve([(0.0, 0.07), (0.155, 0.07), (0.135, 0.118), (0.0, 0.125)], segs=10)
+  | mat("ember_slag", color=(0.88, 0.30, 0.10), metallic=0.08, roughness=0.12, emissive=(0.88, 0.28, 0.08))
+  | vcolor(low=(0.68, 0.46, 0.38), high=(1.10, 0.94, 0.80), axis=z, ao=0.64, multiply=true)
+  | move(0.08, -0.15, 0.0)
+
+chip_a = loft([(0.05, poly(5, 0.14, 24)), (0.30, poly(5, 0.06, 36))]) | flat() | mat("basalt_ridge", color=(0.35, 0.34, 0.40), roughness=0.80) | vcolor(low=(0.50,0.48,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.64, multiply=true) | rot(-14, -10, 28) | move(0.08, 0.22, 0.0)
+chip_b = loft([(0.05, poly(5, 0.11, 14)), (0.22, poly(5, 0.04, 28))]) | flat() | mat("basalt_mid", color=(0.30, 0.29, 0.35), roughness=0.82) | vcolor(low=(0.50,0.48,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.64, multiply=true) | move(0.32, 0.14, 0.0)

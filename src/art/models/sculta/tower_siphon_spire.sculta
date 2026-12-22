@@ -1,0 +1,91 @@
+# Cairnfall WC3/WotLK Hero Fort - Siphon Spire (Drowned Oath High-Pierce Water-Jet Obelisk)
+# Tall fluted limestone cistern-obelisk, twin copper pressure pipes, glowing turquoise lens nozzle
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+def fluted_oct(r_out, r_in) = [
+    (((r_out + r_in) * 0.5 + (r_out - r_in) * 0.5 * cos(i * pi)) * cos(i * 22.5 * pi / 180),
+     ((r_out + r_in) * 0.5 + (r_out - r_in) * 0.5 * cos(i * pi)) * sin(i * 22.5 * pi / 180))
+    for i in range(16)
+  ]
+
+# Wide stepped octagonal limestone cistern plinth (stationary base <= 0.40)
+plinth = loft([
+    (0.0, poly(8, 0.45, 22.5)),
+    (0.11, poly(8, 0.42, 22.5)),
+    (0.20, poly(8, 0.36, 22.5)),
+    (0.32, poly(8, 0.33, 22.5)),
+  ])
+  | bevel("top_rim", 0.016, segs=1)
+  | mat("wet_limestone", color=(0.52, 0.52, 0.48), metallic=0.06, roughness=0.78)
+  | vcolor(low=(0.46, 0.48, 0.50), high=(1.12, 1.08, 1.02), axis=z, ao=0.62, multiply=true)
+
+base_collar = torus(0.365, 0.025, segs=22, rings=8)
+  | mat("verdigris_bronze", color=(0.28, 0.50, 0.44), metallic=0.76, roughness=0.32)
+  | vcolor(low=(0.50, 0.58, 0.54), high=(1.10, 1.08, 1.04), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.22)
+
+# Tall fluted limestone cistern-obelisk shaft
+shaft = loft([
+    (0.30, fluted_oct(0.31, 0.25)),
+    (0.68, fluted_oct(0.25, 0.20)),
+    (1.06, fluted_oct(0.19, 0.15)),
+    (1.22, fluted_oct(0.24, 0.19)),
+  ])
+  | mat("wet_limestone", color=(0.56, 0.55, 0.50), metallic=0.06, roughness=0.74)
+  | vcolor(low=(0.48, 0.50, 0.52), high=(1.14, 1.10, 1.04), axis=z, ao=0.62, multiply=true)
+
+# Mid-height brass & verdigris pressure bands hugging the obelisk
+band_low = torus(0.255, 0.024, segs=20, rings=8) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(0, 0, 0.64)
+band_high = torus(0.208, 0.024, segs=20, rings=8) | mat("verdigris_bronze", color=(0.30, 0.52, 0.45), metallic=0.76, roughness=0.30) | move(0, 0, 1.00)
+
+# Twin sweeping copper siphon pressure pipes feeding upward to nozzle collar
+_pipe_l = bezier([(0.0, 0.34, 0.16), (0.0, 0.40, 0.56), (0.0, 0.30, 0.98), (0.0, 0.18, 1.24)], segs=14)
+pipe_l = sweep(poly(8, 0.044), _pipe_l, scale_end=0.76)
+  | mat("oxidized_copper", color=(0.76, 0.48, 0.28), metallic=0.84, roughness=0.26)
+  | vcolor(low=(0.52, 0.46, 0.42), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+
+_pipe_r = bezier([(0.0, -0.34, 0.16), (0.0, -0.40, 0.56), (0.0, -0.30, 0.98), (0.0, -0.18, 1.24)], segs=14)
+pipe_r = sweep(poly(8, 0.044), _pipe_r, scale_end=0.76)
+  | mat("oxidized_copper", color=(0.76, 0.48, 0.28), metallic=0.84, roughness=0.26)
+  | vcolor(low=(0.52, 0.46, 0.42), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+
+# Rotating high-pressure turret housing & glowing turquoise lens nozzle aiming +X
+turret_drum = revolve([
+    (0.0, 1.20), (0.23, 1.20), (0.25, 1.28), (0.24, 1.44),
+    (0.20, 1.50), (0.0, 1.50)
+  ], segs=18)
+  | mat("verdigris_bronze", color=(0.30, 0.52, 0.46), metallic=0.76, roughness=0.30)
+  | vcolor(low=(0.50, 0.58, 0.54), high=(1.12, 1.10, 1.04), axis=z, ao=0.64, multiply=true)
+
+# Exposed glowing turquoise cistern chamber glass between collar & cap
+brine_window = cyl(0.195, 0.18, segs=16)
+  | mat("brine_glass", color=(0.20, 0.84, 0.90), metallic=0.14, roughness=0.08, emissive=(0.14, 0.72, 0.84))
+  | vcolor(low=(0.52, 0.68, 0.72), high=(1.14, 1.14, 1.12), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 1.36)
+
+# Long focused brass water-jet lance nozzle pointing +X
+nozzle = revolve([
+    (0.0, 0.0), (0.118, 0.0), (0.105, 0.16), (0.072, 0.34),
+    (0.088, 0.42), (0.056, 0.48), (0.0, 0.48)
+  ], segs=14)
+  | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | rot(0, 90, 0) | move(0.16, 0, 1.36)
+
+lens_glow = sphere(0.072, segs=12, rings=8)
+  | scale(0.55, 1.0, 1.0)
+  | mat("brine_core", color=(0.36, 0.96, 0.98), metallic=0.10, roughness=0.04, emissive=(0.24, 0.90, 1.00))
+  | move(0.62, 0, 1.36)
+
+lens_ring = torus(0.084, 0.016, segs=16, rings=6)
+  | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.20)
+  | rot(0, 90, 0) | move(0.59, 0, 1.36)
+
+# Finial crown & rear counterbalance valve
+crown = loft([(1.50, poly(8, 0.15)), (1.60, poly(8, 0.09, 22.5)), (1.72, poly(8, 0.018, 22.5))])
+  | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.64, multiply=true)
+
+rear_valve = cyl(0.068, 0.12, segs=10, axis="x") | mat("cast_iron", color=(0.30, 0.30, 0.34), metallic=0.84, roughness=0.30) | move(-0.24, 0, 1.36)

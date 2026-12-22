@@ -1,0 +1,70 @@
+# Cairnfall WC3/WotLK Hero Fort - Rime Lens (Black-Glass Slow Concave Cryo-Glass Dish)
+# Concave framed obsidian dish holding a suspended pale-violet cryo-glass lens supported by curved gold arcs
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Stepped faceted octagonal obsidian plinth (stationary base <= 0.36)
+plinth = loft([
+    (0.0, poly(8, 0.45, 22.5)),
+    (0.11, poly(8, 0.42, 22.5)),
+    (0.20, poly(8, 0.34, 22.5)),
+    (0.30, poly(8, 0.26, 22.5)),
+  ])
+  | bevel("top_rim", 0.014, segs=1)
+  | flat()
+  | mat("obsidian_glass", color=(0.20, 0.19, 0.30), metallic=0.58, roughness=0.14)
+  | vcolor(low=(0.50, 0.48, 0.60), high=(1.14, 1.10, 1.20), axis=z, ao=0.62, multiply=true)
+
+neck_ring = torus(0.265, 0.024, segs=22, rings=8)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.30)
+
+# Forked gold yoke arms supporting the tilted concave obsidian dish
+yoke_l = sweep(poly(6, 0.040), bezier([(0.0, 0.18, 0.28), (0.0, 0.28, 0.52), (0.0, 0.26, 0.78)], segs=10), scale_end=0.80)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20)
+yoke_r = sweep(poly(6, 0.040), bezier([(0.0, -0.18, 0.28), (0.0, -0.28, 0.52), (0.0, -0.26, 0.78)], segs=10), scale_end=0.80)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20)
+
+# Deep concave faceted obsidian reflector dish tilted toward +X
+dish = revolve([
+    (0.0, 0.0), (0.14, 0.0), (0.28, 0.06), (0.37, 0.16),
+    (0.39, 0.24), (0.33, 0.24), (0.25, 0.14), (0.12, 0.08), (0.0, 0.07)
+  ], segs=12)
+  | flat()
+  | mat("obsidian_glass", color=(0.22, 0.20, 0.34), metallic=0.64, roughness=0.10)
+  | vcolor(low=(0.54, 0.50, 0.66), high=(1.16, 1.12, 1.24), axis=z, ao=0.64, multiply=true)
+  | rot(0, 62, 0) | move(-0.08, 0, 0.80)
+
+# Antique-gold outer rim framing the concave dish
+dish_rim = torus(0.36, 0.028, segs=24, rings=8)
+  | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | rot(0, 62, 0) | move(0.11, 0, 0.90)
+
+# Inner luminous violet cryo-glass mirror lining
+dish_glow = revolve([
+    (0.0, 0.08), (0.12, 0.09), (0.24, 0.15), (0.31, 0.22),
+    (0.27, 0.22), (0.19, 0.15), (0.09, 0.10), (0.0, 0.095)
+  ], segs=12)
+  | mat("rime_violet", color=(0.66, 0.50, 0.98), metallic=0.20, roughness=0.06, emissive=(0.56, 0.36, 0.96))
+  | rot(0, 62, 0) | move(-0.08, 0, 0.80)
+
+# Three curved Precursor gold focus arcs hugging the dish rim onto the lens bezel
+_fa = bezier([(0.34, 0.0, 0.21), (0.30, 0.0, 0.39), (0.125, 0.0, 0.45)], segs=10)
+arc_1 = sweep(poly(5, 0.020), _fa, scale_end=0.72) | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18) | rot(0, 62, 0) | move(-0.08, 0, 0.80)
+arc_2 = sweep(poly(5, 0.020), _fa, scale_end=0.72) | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18) | rot(0, 0, 120) | rot(0, 62, 0) | move(-0.08, 0, 0.80)
+arc_3 = sweep(poly(5, 0.020), _fa, scale_end=0.72) | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18) | rot(0, 0, 240) | rot(0, 62, 0) | move(-0.08, 0, 0.80)
+
+# Suspended pale-violet cryo-glass focal lens floating before the dish
+focal_lens = sphere(0.125, segs=14, rings=10)
+  | scale(0.55, 1.0, 1.0)
+  | mat("rime_core", color=(0.76, 0.66, 1.00), metallic=0.16, roughness=0.04, emissive=(0.66, 0.50, 1.00))
+  | vcolor(low=(0.66, 0.58, 0.78), high=(1.18, 1.16, 1.24), axis=z, ao=0.66, multiply=true)
+  | rot(0, -28, 0) | move(0.32, 0, 1.01)
+
+lens_bezel = torus(0.132, 0.016, segs=18, rings=6)
+  | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18)
+  | rot(0, 62, 0) | move(0.32, 0, 1.01)

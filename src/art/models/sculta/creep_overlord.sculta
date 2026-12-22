@@ -1,0 +1,202 @@
+# Act IV BOSS - Archon of Cael-Tor (EXACT Critter Crucible runic stone titan!)
+# Faces +X, Z-up, grounded cleanly at z=0 (~1.68m tall w/ flame crown!).
+# Towering carved rune-stone titan, crown of roaring sculpted flame tongues, stoic
+# stone warrior head, giant curved rune-carved stone pauldrons, HUGE recessed blazing
+# cyan swirling vortex core in chest, clenched fists, twisted ironwood roots & vines!
+units("m")
+
+def oct_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 45 * pi / 180), dy + ry * sin(k * 45 * pi / 180))
+  for k in range(8)
+]
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+
+# Wide heroic splayed runic stone legs & chiseled stone boots grounded at z=0
+_foot_l = extrude2d([(-0.18, -0.14), (0.20, -0.14), (0.26, -0.06), (0.26, 0.06), (0.20, 0.14), (-0.18, 0.14)], 0.0, 0.11)
+  | bevel("top_rim", 0.012, segs=1)
+  | move(0.02, 0.29, 0.0)
+_shin_l = loft([
+  (0.09, oct_ring(0.14, 0.13)),
+  (0.36, oct_ring(0.16, 0.15))
+])
+  | bevel("all", 0.010, segs=1)
+  | rot(6, 4, 0)
+  | move(0.0, 0.29, 0.0)
+_knee_l = extrude2d([(-0.08, -0.10), (0.08, -0.10), (0.11, 0.0), (0.08, 0.10), (-0.08, 0.10)], -0.055, 0.055)
+  | bevel("all", 0.010, segs=1)
+  | rot(0, 90, 0)
+  | move(0.15, 0.28, 0.36)
+_thigh_l = loft([
+  (0.34, oct_ring(0.155, 0.145)),
+  (0.60, oct_ring(0.175, 0.16))
+])
+  | bevel("all", 0.010, segs=1)
+  | rot(-6, -4, 0)
+  | move(0.0, 0.24, 0.0)
+legs = ((_foot_l | add(_shin_l) | add(_knee_l) | add(_thigh_l)) | mirror(y))
+  | smooth(32, weighted=true)
+  | mat("rune_stone", color=(0.46, 0.45, 0.42), metallic=0.10, roughness=0.76)
+  | vcolor(low=(0.58, 0.56, 0.54), high=(1.14, 1.12, 1.08), axis=z, ao=0.78, multiply=true)
+
+# Waist belt + heroic carved V-taper runic stone chest torso
+waist = loft([
+  (0.54, oct_ring(0.22, 0.28)),
+  (0.68, oct_ring(0.24, 0.31))
+])
+  | bevel("all", 0.012, segs=1)
+  | smooth(32, weighted=true)
+  | mat("rune_stone_dark", color=(0.38, 0.37, 0.35), metallic=0.12, roughness=0.78)
+  | vcolor(low=(0.58, 0.56, 0.54), high=(1.10, 1.08, 1.04), axis=z, ao=0.78, multiply=true)
+
+_torso_outer = loft([
+  (0.66, oct_ring(0.25, 0.33)),
+  (0.88, oct_ring(0.33, 0.45)),
+  (1.12, oct_ring(0.35, 0.48)),
+  (1.24, oct_ring(0.26, 0.36))
+])
+_vortex_cut = cyl(0.22, 0.26, segs=16) | rot(0, 90, 0) | move(0.32, 0.0, 0.96)
+torso = _torso_outer
+  | cut(_vortex_cut)
+  | smooth(34, weighted=true)
+  | mat("rune_stone", color=(0.49, 0.48, 0.45), metallic=0.10, roughness=0.76)
+  | vcolor(low=(0.58, 0.56, 0.54), high=(1.14, 1.12, 1.08), axis=z, ao=0.78, multiply=true)
+
+# Beveled circular runic stone rim framing the chest vortex!
+chest_ring = torus(0.225, 0.036, segs=20, rings=8)
+  | rot(0, 90, 0)
+  | move(0.325, 0.0, 0.96)
+  | smooth(36, weighted=true)
+  | mat("rune_stone_dark", color=(0.38, 0.37, 0.35), metallic=0.14, roughness=0.74)
+  | vcolor(low=(0.60, 0.58, 0.56), high=(1.12, 1.10, 1.06), axis=z, ao=0.76, multiply=true)
+
+# HUGE circular recessed blazing cyan swirling vortex core in chest!
+vortex_outer = cyl(0.20, 0.08, segs=18)
+  | rot(0, 90, 0)
+  | move(0.285, 0.0, 0.96)
+  | smooth(52, weighted=true)
+  | mat("vortex_cyan", color=(0.18, 0.88, 0.94), metallic=0.12, roughness=0.14, emissive=(0.18, 0.86, 0.96))
+  | vcolor(low=(0.76, 0.92, 0.96), high=(1.14, 1.16, 1.18), axis=z, ao=0.30, multiply=true)
+
+vortex_core = cyl(0.115, 0.06, segs=16)
+  | rot(0, 90, 0)
+  | move(0.302, 0.0, 0.96)
+  | smooth(55, weighted=true)
+  | mat("vortex_white", color=(0.72, 1.00, 1.00), metallic=0.06, roughness=0.08, emissive=(0.68, 0.98, 1.00))
+  | vcolor(low=(0.88, 0.98, 1.00), high=(1.16, 1.16, 1.16), axis=z, ao=0.22, multiply=true)
+
+# Giant massive curved rune-carved stone pauldrons (centered at origin BEFORE rot!)
+_pauld_l = loft([
+  (-0.20, oct_ring(0.24, 0.20)),
+  (0.00,  oct_ring(0.28, 0.24)),
+  (0.18,  oct_ring(0.21, 0.17))
+])
+  | bevel("all", 0.016, segs=1)
+  | rot(20, 4, 0)
+  | move(-0.02, 0.56, 1.12)
+pauldrons = (_pauld_l | mirror(y))
+  | smooth(32, weighted=true)
+  | mat("rune_stone", color=(0.50, 0.49, 0.46), metallic=0.10, roughness=0.74)
+  | vcolor(low=(0.60, 0.58, 0.56), high=(1.14, 1.12, 1.08), axis=z, ao=0.76, multiply=true)
+
+_prune_l = torus(0.115, 0.018, segs=12, rings=5) | rot(76, 10, 0) | move(0.04, 0.72, 1.13)
+pauldron_runes = (_prune_l | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("gold_rune", color=(1.00, 0.80, 0.26), metallic=0.18, roughness=0.16, emissive=(0.96, 0.70, 0.18))
+  | vcolor(low=(0.84, 0.76, 0.54), high=(1.14, 1.10, 0.94), axis=z, ao=0.35, multiply=true)
+
+# Thick armored stone forearms & massive clenched fists (NO weapon!)
+_arm_l = sweep(oct_ring(0.145, 0.135), bezier([
+  (-0.02, 0.54, 1.02),
+  (0.06, 0.68, 0.80),
+  (0.16, 0.68, 0.54)
+], segs=10), scale_end=1.16)
+arms = (_arm_l | mirror(y))
+  | smooth(32, weighted=true)
+  | mat("rune_stone", color=(0.46, 0.45, 0.42), metallic=0.10, roughness=0.76)
+  | vcolor(low=(0.58, 0.56, 0.54), high=(1.14, 1.12, 1.08), axis=z, ao=0.76, multiply=true)
+
+_fist_l = loft([
+  (0.00, oct_ring(0.16, 0.14)),
+  (0.12, oct_ring(0.20, 0.18)),
+  (0.24, oct_ring(0.17, 0.15))
+])
+  | bevel("all", 0.014, segs=1)
+  | rot(8, 16, 0)
+  | move(0.20, 0.68, 0.36)
+fists = (_fist_l | mirror(y))
+  | smooth(30, weighted=true)
+  | mat("rune_stone_dark", color=(0.40, 0.39, 0.36), metallic=0.12, roughness=0.76)
+  | vcolor(low=(0.60, 0.58, 0.56), high=(1.12, 1.10, 1.06), axis=z, ao=0.76, multiply=true)
+
+# Twisted ironwood roots & creeping vines climbing legs & forearms!
+_root1 = sweep(hex_ring(0.044, 0.034), bezier([
+  (0.16, 0.42, 0.03), (0.14, 0.38, 0.18), (0.10, 0.30, 0.34), (0.04, 0.26, 0.52)
+], segs=12), scale_end=0.52)
+_root2 = sweep(hex_ring(0.036, 0.028), bezier([
+  (-0.14, 0.36, 0.03), (-0.08, 0.40, 0.14), (0.04, 0.38, 0.24)
+], segs=10), scale_end=0.45)
+_vine_arm = sweep(hex_ring(0.028, 0.022), bezier([
+  (0.12, 0.78, 0.50), (0.24, 0.76, 0.62), (0.12, 0.80, 0.76), (0.02, 0.72, 0.88)
+], segs=12), scale_end=0.55)
+ironwood_vines = ((_root1 | add(_root2) | add(_vine_arm)) | mirror(y))
+  | smooth(45, weighted=true)
+  | mat("ironwood_vine", color=(0.36, 0.28, 0.18), metallic=0.06, roughness=0.78)
+  | vcolor(low=(0.56, 0.50, 0.42), high=(1.12, 1.06, 0.92), axis=z, ao=0.78, multiply=true)
+
+# Stoic chiseled stone warrior head + carved stone crown circlet w/ amber diamond!
+head = loft([
+  (1.20, oct_ring(0.12, 0.12, 0.04, 0.0)),
+  (1.33, oct_ring(0.15, 0.14, 0.06, 0.0)),
+  (1.45, oct_ring(0.13, 0.125, 0.05, 0.0))
+])
+  | bevel("all", 0.010, segs=1)
+  | smooth(32, weighted=true)
+  | mat("rune_stone", color=(0.48, 0.47, 0.44), metallic=0.10, roughness=0.74)
+  | vcolor(low=(0.60, 0.58, 0.56), high=(1.14, 1.12, 1.08), axis=z, ao=0.76, multiply=true)
+
+_csock_l = box(0.042, 0.052, 0.036) | move(0.175, 0.052, 1.355)
+eye_sockets = (_csock_l | mirror(y))
+  | smooth(30, weighted=true)
+  | mat("socket_dark", color=(0.12, 0.12, 0.14), metallic=0.10, roughness=0.82)
+  | vcolor(low=(0.62, 0.62, 0.62), high=(0.94, 0.94, 0.94), axis=z, ao=0.82, multiply=true)
+
+# Carved stone crown circlet with glowing amber forehead diamond
+_cbase = torus(0.138, 0.024, segs=16, rings=6) | move(0.05, 0.0, 1.44)
+_ctooth = box(0.048, 0.055, 0.095) | bevel("all", 0.006, segs=1) | move(0.135, 0.0, 0.0)
+_ct_list = [_ctooth | rot(0, 0, k * 72) | move(0.05, 0.0, 1.46) for k in range(5)]
+stone_crown = (_cbase | add(_ct_list))
+  | smooth(34, weighted=true)
+  | mat("rune_stone_dark", color=(0.40, 0.39, 0.36), metallic=0.12, roughness=0.74)
+  | vcolor(low=(0.60, 0.58, 0.56), high=(1.12, 1.10, 1.06), axis=z, ao=0.74, multiply=true)
+
+crown_gem = loft([
+  (0.00, [(0.022, 0.0), (0.0, 0.018), (-0.022, 0.0), (0.0, -0.018)]),
+  (0.045, [(0.036, 0.0), (0.0, 0.030), (-0.036, 0.0), (0.0, -0.030)]),
+  (0.09, [(0.014, 0.0), (0.0, 0.012), (-0.014, 0.0), (0.0, -0.012)])
+])
+  | move(0.20, 0.0, 1.42)
+  | smooth(36, weighted=true)
+  | mat("flame_gold", color=(1.00, 0.62, 0.16), metallic=0.14, roughness=0.14, emissive=(0.98, 0.52, 0.10))
+  | vcolor(low=(0.86, 0.68, 0.48), high=(1.14, 1.06, 0.90), axis=z, ao=0.30, multiply=true)
+
+# Crown of ROARING SCULPTED FLAME TONGUES (separate meshes -> zero CSG slivers!)
+def flame_tongue(dx, dy, dz, h, r, tilt_x, tilt_y) = (
+  sweep(hex_ring(r, r * 0.72), bezier([
+    (dx, dy, dz),
+    (dx - tilt_x * 0.4, dy + tilt_y * 0.4, dz + h * 0.42),
+    (dx - tilt_x, dy + tilt_y, dz + h * 0.76),
+    (dx - tilt_x * 1.4, dy + tilt_y * 0.7, dz + h)
+  ], segs=10), scale_end=0.18)
+)
+flame_o1 = flame_tongue(0.04, 0.0, 1.46, 0.34, 0.095, 0.06, 0.02) | smooth(48, weighted=true) | mat("flame_orange", color=(0.98, 0.42, 0.10), metallic=0.06, roughness=0.22, emissive=(0.96, 0.36, 0.06)) | vcolor(low=(0.84, 0.56, 0.38), high=(1.16, 1.04, 0.86), axis=z, ao=0.32, multiply=true)
+flame_o2 = flame_tongue(0.06, 0.09, 1.45, 0.27, 0.070, 0.05, 0.06) | smooth(48, weighted=true) | mat("flame_orange", color=(0.98, 0.42, 0.10), metallic=0.06, roughness=0.22, emissive=(0.96, 0.36, 0.06)) | vcolor(low=(0.84, 0.56, 0.38), high=(1.16, 1.04, 0.86), axis=z, ao=0.32, multiply=true)
+flame_o3 = flame_tongue(0.06, -0.09, 1.45, 0.27, 0.070, 0.05, -0.06) | smooth(48, weighted=true) | mat("flame_orange", color=(0.98, 0.42, 0.10), metallic=0.06, roughness=0.22, emissive=(0.96, 0.36, 0.06)) | vcolor(low=(0.84, 0.56, 0.38), high=(1.16, 1.04, 0.86), axis=z, ao=0.32, multiply=true)
+flame_o4 = flame_tongue(-0.02, 0.05, 1.46, 0.30, 0.076, 0.08, 0.04) | smooth(48, weighted=true) | mat("flame_orange", color=(0.98, 0.42, 0.10), metallic=0.06, roughness=0.22, emissive=(0.96, 0.36, 0.06)) | vcolor(low=(0.84, 0.56, 0.38), high=(1.16, 1.04, 0.86), axis=z, ao=0.32, multiply=true)
+flame_o5 = flame_tongue(-0.02, -0.05, 1.46, 0.29, 0.074, 0.08, -0.04) | smooth(48, weighted=true) | mat("flame_orange", color=(0.98, 0.42, 0.10), metallic=0.06, roughness=0.22, emissive=(0.96, 0.36, 0.06)) | vcolor(low=(0.84, 0.56, 0.38), high=(1.16, 1.04, 0.86), axis=z, ao=0.32, multiply=true)
+
+flame_i1 = flame_tongue(0.05, 0.0, 1.47, 0.24, 0.060, 0.04, 0.01) | smooth(48, weighted=true) | mat("flame_gold", color=(1.00, 0.78, 0.22), metallic=0.06, roughness=0.16, emissive=(0.98, 0.68, 0.14)) | vcolor(low=(0.90, 0.76, 0.48), high=(1.16, 1.10, 0.90), axis=z, ao=0.26, multiply=true)
+flame_i2 = flame_tongue(0.04, 0.06, 1.47, 0.20, 0.046, 0.03, 0.04) | smooth(48, weighted=true) | mat("flame_gold", color=(1.00, 0.78, 0.22), metallic=0.06, roughness=0.16, emissive=(0.98, 0.68, 0.14)) | vcolor(low=(0.90, 0.76, 0.48), high=(1.16, 1.10, 0.90), axis=z, ao=0.26, multiply=true)
+flame_i3 = flame_tongue(0.04, -0.06, 1.47, 0.20, 0.046, 0.03, -0.04) | smooth(48, weighted=true) | mat("flame_gold", color=(1.00, 0.78, 0.22), metallic=0.06, roughness=0.16, emissive=(0.98, 0.68, 0.14)) | vcolor(low=(0.90, 0.76, 0.48), high=(1.16, 1.10, 0.90), axis=z, ao=0.26, multiply=true)

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Cairnfall | Planet Caldera 3D Mazing TD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d12'/%3E%3Crect x='14' y='44' width='36' height='10' rx='3' fill='%23302c36' stroke='%236c6358' stroke-width='1.5'/%3E%3Crect x='19' y='32' width='26' height='10' rx='3' fill='%23433d46' stroke='%238c7e68' stroke-width='1.5'/%3E%3Crect x='23' y='21' width='18' height='9' rx='2.5' fill='%2359525a' stroke='%23b89b6a' stroke-width='1.5'/%3E%3Cpolygon points='32,6 40,16 32,23 24,16' fill='%23f5b847' stroke='%23ffe39a' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%23fff6d6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="top-hud">
+      <div class="hud-stats">
+        <span class="stat stat-gold" title="Shards">◆ <strong id="hud-gold">95s</strong></span>
+        <span class="stat stat-lives" title="Keystone Seals">▲ <strong id="hud-lives">20</strong></span>
+        <span class="stat stat-wave" title="Wave">⚔ <strong id="hud-wave">0/32</strong></span>
+        <span class="stat stat-path" title="Average Maze Path Length">◈ <strong id="hud-path">18</strong></span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-speed" class="hud-btn" type="button" title="Game speed">1×</button>
+        <button id="btn-reset-cam" class="hud-btn" type="button" title="Reset 3D camera">Cam</button>
+        <button id="btn-mute" class="hud-btn" type="button">Audio</button>
+        <button id="btn-mods" class="hud-btn" type="button" title="Systems Lab">Mods</button>
+        <button id="btn-versus" class="hud-btn" type="button" title="Versus AI and Online">Versus</button>
+        <button id="btn-faction-menu" class="hud-btn" type="button">Order</button>
+      </div>
+    </header>
+
+    <main id="canvas-stack" aria-label="3D Cairnfall Arena">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="hud-canvas"></canvas>
+      <div id="wave-toast" class="wave-toast" aria-live="polite" hidden>
+        <span id="wave-toast-kicker" class="toast-kicker"></span>
+        <strong id="wave-toast-title" class="toast-title"></strong>
+      </div>
+
+      <div id="confirm-bar" class="confirm-bar" hidden>
+        <span id="confirm-label">Place tower?</span>
+        <div class="confirm-actions">
+          <button id="btn-confirm-place" class="cta-btn" type="button">Build</button>
+          <button id="btn-cancel-place" class="cta-btn cta-secondary" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div id="tower-inspector" class="tower-inspector" hidden>
+        <div class="insp-top">
+          <div class="insp-info">
+            <div class="insp-title-row">
+              <strong id="insp-title">Tower</strong>
+              <span id="insp-abc" class="insp-abc-badge" hidden>0-0-0</span>
+            </div>
+            <span id="insp-stats">DMG -</span>
+          </div>
+          <div class="insp-actions">
+            <button id="btn-targeting" class="insp-mini-btn" type="button" hidden>Target: First</button>
+            <button id="btn-upgrade" class="cta-btn" type="button">Upgrade</button>
+            <button id="btn-sell" class="cta-btn cta-danger" type="button">Sell</button>
+            <button id="btn-close-insp" class="cta-btn cta-secondary" type="button">×</button>
+          </div>
+        </div>
+        <div id="insp-paths" class="insp-paths" hidden></div>
+        <div id="insp-mods-row" class="insp-mods-row" hidden>
+          <div class="insp-badges">
+            <span id="insp-rank" class="insp-chip" hidden>Recruit</span>
+            <span id="insp-forms" class="insp-chip insp-chip-form" hidden></span>
+            <span id="insp-branch" class="insp-chip insp-chip-branch" hidden></span>
+            <span id="insp-chimera" class="insp-chip insp-chip-chimera" hidden></span>
+            <span id="insp-anomaly" class="insp-chip insp-chip-anomaly" hidden></span>
+            <span id="insp-chimera-hint" class="insp-chip insp-chip-hint" hidden></span>
+          </div>
+          <div id="insp-branches" class="insp-branches" hidden>
+            <button id="btn-branch-1" class="insp-branch-btn" type="button">Branch A</button>
+            <button id="btn-branch-2" class="insp-branch-btn" type="button">Branch B</button>
+          </div>
+          <button id="btn-fuse" class="insp-fuse-btn" type="button" hidden>Fuse Chimera</button>
+          <div class="insp-mod-controls">
+            <button id="btn-siphon" class="insp-mini-btn" type="button" hidden>Siphon</button>
+          </div>
+          <div id="insp-sockets" class="insp-sockets" hidden>
+            <button id="btn-socket-0" class="insp-socket-btn" type="button">+ Socket</button>
+            <button id="btn-socket-1" class="insp-socket-btn" type="button">+ Socket</button>
+          </div>
+          <div id="mod-picker" class="mod-picker" hidden></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="control-panel">
+      <div id="mp-roster" class="mp-roster" aria-label="Versus Roster" hidden></div>
+
+      <div id="tower-dock" class="tower-dock" role="toolbar" aria-label="Work Build Dock"></div>
+
+      <div id="mutator-pill" class="mutator-pill" hidden>
+        <strong id="mutator-name" class="mutator-name">Clear Rim</strong>
+        <span id="mutator-desc" class="mutator-desc">Steady pass conditions</span>
+      </div>
+
+      <div id="merc-tray" class="merc-tray" role="toolbar" aria-label="Mercenary Send Tray" hidden>
+        <div class="merc-head">
+          <span>SEND MERC</span>
+          <strong id="merc-target-label">vs AI</strong>
+        </div>
+        <div id="merc-buttons" class="merc-buttons"></div>
+      </div>
+
+      <div id="powers-bar" class="powers-bar" role="toolbar" aria-label="Rim Warden Powers" hidden></div>
+
+      <div id="wave-preview" class="wave-preview" aria-label="Upcoming wave preview">
+        <div class="wave-preview-top">
+          <span id="wp-meta" class="wp-meta">W1 | The Rim Watch</span>
+          <span id="wp-tag" class="wp-tag">Mazing</span>
+        </div>
+        <strong id="wp-name" class="wp-name">First Scree</strong>
+      </div>
+
+      <button id="btn-wave" class="cta-btn" type="button">Start Wave 1</button>
+
+      <div class="desktop-hints">
+        <strong>Controls:</strong> Keys <code>1-5</code> select work • Click to build/inspect •
+        <code>Space</code> next wave • <code>U</code> upgrade • <code>S</code> salvage •
+        Right-drag orbit 3D • Wheel zoom • <code>R</code> reset camera
+      </div>
+    </aside>
+  </div>
+
+  <!-- Rim Order Selection Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="banner-frame">
+        <img class="banner-img" src="assets/cairnfall_banner.jpg" alt="Cairnfall Northern Rim Pass Banner" />
+      </div>
+      <div class="brass-divider" aria-hidden="true">
+        <span class="brass-rivet"></span>
+        <span class="brass-rail"></span>
+        <span class="brass-clasp"></span>
+        <span class="brass-rail"></span>
+        <span class="brass-rivet"></span>
+      </div>
+      <h1 class="modal-title">Cairnfall</h1>
+      <p class="modal-sub">
+        Hold the Fifth-Dynasty pass across 32 waves. Carve stone mazes, crosspath fortresses, and fuse Chimeras. Choose your Order:
+      </p>
+      <div id="start-presets" class="start-presets" role="group" aria-label="Starting ruleset preset">
+        <button id="btn-preset-classic" class="preset-pill is-active" type="button" title="Vanilla 32-wave balance (0 modules)">Classic</button>
+        <button id="btn-preset-chaos" class="preset-pill preset-chaos" type="button" title="Branches, Chimeras, Anomalies, Relics, Alchemy and Formations">Chaos 14</button>
+        <button id="btn-preset-brutal" class="preset-pill preset-brutal" type="button" title="All 14 modules including Brutal Crucible">Brutal Chaos</button>
+      </div>
+      <p id="preset-summary" class="preset-summary is-classic" aria-live="polite">Vanilla 32-wave balance and 4-2-0 crosspath upgrades.</p>
+      <div id="faction-grid" class="faction-grid"></div>
+    </div>
+  </div>
+
+  <!-- Victory / Defeat Modal -->
+  <div id="endgame-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h2 id="endgame-title" class="modal-title">Keystone Cairn Defended</h2>
+      <p id="endgame-summary" class="modal-sub"></p>
+      <div class="insp-actions">
+        <button id="btn-endless" class="cta-btn" type="button">Continue Endless Mode</button>
+        <button id="btn-restart" class="cta-btn cta-secondary" type="button">New Match</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Systems Lab (10 Pluggable Modules) Modal -->
+  <div id="mods-modal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="mods-head">
+        <div>
+          <h2 class="modal-title">Systems Lab</h2>
+          <p class="modal-sub">Toggle modular rulesets live. Default (0) matches vanilla balance.</p>
+        </div>
+        <button id="btn-close-mods" class="cta-btn cta-secondary mods-close-btn" type="button">×</button>
+      </div>
+      <div class="mods-presets">
+        <button id="btn-mods-all" class="cta-btn" type="button">Enable All 14</button>
+        <button id="btn-mods-vanilla" class="cta-btn cta-secondary" type="button">Vanilla (0)</button>
+      </div>
+      <div class="heat-row">
+        <label class="heat-label" for="heat-slider">Babel Heat</label>
+        <input id="heat-slider" class="heat-slider" type="range" min="0" max="10" step="1" value="0" />
+        <strong id="heat-val" class="heat-val">0</strong>
+      </div>
+      <div id="mods-list" class="mods-grid"></div>
+      <div class="mods-telemetry">
+        <span>Reactions: <strong id="mods-tel-reactions">0</strong></span>
+        <span>Formations: <strong id="mods-tel-formations">0</strong></span>
+        <span>Siphon: <strong id="mods-tel-siphon">0s</strong></span>
+        <span>Interest: <strong id="mods-tel-interest">0s</strong></span>
+      </div>
+      <div class="mods-engine-badges" aria-label="Engine runtime status">
+        <span id="hud-runtime" class="badge badge-js">WASM INIT</span>
+        <span id="hud-models" class="badge badge-glb">SCULTA GLB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Versus AI & Online Multiplayer Modal -->
+  <div id="versus-modal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="mods-head">
+        <div>
+          <h2 class="modal-title">Versus Pass</h2>
+          <p class="modal-sub">Outlast rival Wardens. Send mercenaries to raise income and break their defenses.</p>
+        </div>
+        <button id="btn-close-versus" class="cta-btn cta-secondary mods-close-btn" type="button">×</button>
+      </div>
+      <div class="vs-tabs">
+        <button id="btn-vs-tab-ai" class="vs-tab is-active" type="button">Play vs AI</button>
+        <button id="btn-vs-tab-online" class="vs-tab" type="button">Online Room</button>
+      </div>
+
+      <div id="vs-panel-ai" class="vs-panel">
+        <div class="vs-row">
+          <span class="vs-label">AI Rivals</span>
+          <div id="vs-opponents" class="vs-seg">
+            <button id="btn-vs-1ai" class="insp-mini-btn is-active" type="button">1 AI</button>
+            <button id="btn-vs-2ai" class="insp-mini-btn" type="button">2 AI</button>
+            <button id="btn-vs-3ai" class="insp-mini-btn" type="button">3 AI</button>
+          </div>
+        </div>
+        <div id="vs-ai-slots" class="vs-ai-slots"></div>
+        <div class="vs-checks">
+          <label class="vs-check"><input id="vs-all-mods" type="checkbox" checked /> All 14 Modules</label>
+          <label class="vs-check"><input id="vs-brutal" type="checkbox" /> Brutal Crucible</label>
+        </div>
+        <button id="btn-vs-start-ai" class="cta-btn" type="button">Start Versus Match</button>
+      </div>
+
+      <div id="vs-panel-online" class="vs-panel" hidden>
+        <div class="vs-online-actions">
+          <button id="btn-vs-create" class="cta-btn" type="button">Create Room</button>
+          <input id="vs-room-input" class="vs-input" type="text" maxlength="8" placeholder="ROOM CODE" />
+          <button id="btn-vs-join" class="cta-btn cta-secondary" type="button">Join</button>
+        </div>
+        <p id="vs-room-status" class="modal-sub">Not connected to room server.</p>
+        <div id="vs-lobby-players" class="vs-lobby-list"></div>
+        <div class="vs-online-footer">
+          <button id="btn-vs-add-ai" class="insp-mini-btn" type="button">Add AI</button>
+          <button id="btn-vs-online-mods" class="insp-mini-btn" type="button">Toggle All 14</button>
+          <button id="btn-vs-leave" class="insp-mini-btn" type="button">Leave</button>
+          <button id="btn-vs-online-start" class="cta-btn" type="button" disabled>Start Room Match</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Relic Draft Modal -->
+  <div id="relic-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h2 class="modal-title">Relic Draft</h2>
+      <p class="modal-sub">Choose one Caldera relic to bind for this run:</p>
+      <div id="relic-grid" class="relic-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/app/main.js"></script>
+</body>
+</html>

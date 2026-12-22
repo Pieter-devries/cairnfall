@@ -1,0 +1,1490 @@
+{
+  "version": "1.0.0",
+  "season": 1,
+  "rubric": {
+    "axes": [
+      "silhouette_craft",
+      "material_lighting",
+      "world_cohesion",
+      "clarity_readability",
+      "aaa_wow_factor"
+    ],
+    "max_per_axis": 20,
+    "max_total": 100
+  },
+  "reputation_rules": {
+    "verified_improvement": 100,
+    "verified_improvement_min_delta": 8,
+    "breakthrough_bonus": 150,
+    "breakthrough_min_score": 85,
+    "first_catch_severe": 20,
+    "first_catch_max_score": 50,
+    "vague_whining_penalty": -25,
+    "duplicate_spam_penalty": -25
+  },
+  "reports": [
+    {
+      "id": "CRIT-001",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/cairnfall-final-combat-1440x900.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 9,
+        "material_lighting": 4,
+        "world_cohesion": 3,
+        "clarity_readability": 13,
+        "aaa_wow_factor": 3
+      },
+      "total_score": 32,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Sterile flat grey chessboard arena inside primitive charcoal box cliffs with blinding neon-pink north fissure slabs fails completely to match Planet Caldera dark-fantasy art direction.",
+      "defects": [
+        "Top center north fissure slabs render as two jagged blown-out magenta strips (#ff4fd8 clipping white) plus a floating pink triangle wedge with zero rock fracture framing or heat haze",
+        "Entire 12x14 maze floor is a flat untextured light-grey checkerboard lacking limestone grain, cracks, edge bevels, ash buildup, or height stratification",
+        "Flanking basalt cliffs on left and right margins are primitive un-beveled dark slate boxes (#23212a) with random floating yellow flecks and zero volumetric depth mist or rim separation",
+        "Four basalt megaliths on the left and right board flanks crush to near-black silhouettes (#0d0d12) and the 12 perimeter dry-stacked cairns float with absent ground contact AO shadows",
+        "Keystone golden glow (bottom center) and North Flue magenta portals (top) cast zero colored bounce light onto adjacent floor tiles, leaving flat ambient lighting"
+      ],
+      "fixes": [
+        "Replace blown-out neon-pink fissure slabs with recessed fractured basalt rift geometry, dark-to-crimson-amber molten shader falloff (clamping luminance below bloom clip), and rising volumetric ash/steam billboards",
+        "Replace flat checkerboard tiles with procedural weathered limestone/basalt albedo + normal + roughness maps, subtle recessed grout seams, ash/soot vertex wear near edges, and 25-35% darker overall value range to match key art mood",
+        "Sculpt layered sloped volcanic cliff geometry with beveled basalt columns, add cool steel-blue exponential height/distance fog and rim lighting behind the north cliff ridge, and remove orphan floating yellow flecks",
+        "Bake soft dark contact AO rings (radius 0.55m, 0.45 opacity) under all 12 perimeter cairns, towers, and basalt megaliths, and lift megalith albedo/rim edges so stone facets read against dark borders",
+        "Add real-time or baked warm amber point-light bounce around the Keystone Cairn and muted magma-ember bounce around both North Flues onto surrounding grid tiles"
+      ],
+      "tags": [
+        "round1",
+        "live-arena",
+        "environment",
+        "lighting",
+        "pbr"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:11:56.312Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-002",
+      "critic": "critic-lighting",
+      "asset_id": "arena_closeup_1440",
+      "image_path": "renders/cairnfall-final-closeup-1440x900.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 10,
+        "material_lighting": 4,
+        "world_cohesion": 5,
+        "clarity_readability": 14,
+        "aaa_wow_factor": 4
+      },
+      "total_score": 37,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Close-up zoom brutally exposes flat untextured tile quads, virtually absent directional cast shadows, zero contact AO grounding, and blown-out yellow/cyan emissive surfaces.",
+      "defects": [
+        "High-angle close-up shows zero normal relief, roughness breakup, or grout crevices across alternating light-grey floor squares (#b4b3ba and #97969e), reading like a bare CSS checkerboard",
+        "Placed Crowbow, Brinewell, Slag-Bombard, Quartz-Lance, and crawling Scree-Runners cast almost zero directional key-light shadows across the bright ground plane, making assets appear pasted on",
+        "Tower plinth skirts and flanking basalt megaliths have zero contact AO darkening ring at the tile seam, destroying physical grounding weight",
+        "Center blocked placement ghost renders as a flat translucent red jelly cone (#d94f63) with crude horizontal contour bands and an unstyled 1px red range ring",
+        "Keystone Cairn core (bottom-left) blows out to solid lemon yellow (#ffe84a) with scattered soft white-yellow specks and minimal metallic specular response on its brass astrolabe rings"
+      ],
+      "fixes": [
+        "Enable high-resolution directional PCF soft shadows (2048px+ frustum fitted to arena bounds) driven by a cool moonlit directional key light at 35-45 deg elevation plus warm low fill bounce",
+        "Bake dark elliptical contact AO decals (opacity 0.42, soft radial falloff) directly under every tower plinth, basalt megalith, and creep root node so assets lock physically to stone tiles",
+        "Author seamless tiled PBR stone-flagstone normal, roughness, and cavity-AO maps for buildable tiles so close-up grazing angles catch subtle specular variation and bevel highlights",
+        "Replace solid red jelly ghost shader with fresnel rim-highlighted translucent silhouette, crisp dashed range boundary decal, and subtle animated hazard crosshatch projection on the blocked tile",
+        "Clamp Keystone emissive intensity below white clip, add radial golden point-light wrap onto nearby brass rings and stone flagstones, and shift tile midtones darker to restore lighting drama"
+      ],
+      "tags": [
+        "round1",
+        "live-arena",
+        "closeup",
+        "lighting",
+        "shadows"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:11:56.343Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-003",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/cairnfall-final-combat-390x844.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 9,
+        "material_lighting": 5,
+        "world_cohesion": 4,
+        "clarity_readability": 11,
+        "aaa_wow_factor": 3
+      },
+      "total_score": 32,
+      "grade": "F",
+      "verdict": "REJECT",
+      "summary": "Mobile 390x844 framing wastes ~35% vertical viewport on dead purple-black void and broken neon-pink fissure slabs while combat lacks projectile trails, impacts, sparks, or ambient motion.",
+      "defects": [
+        "Dead dark purple-grey void above the north parapet around two thick zigzag neon-pink fissure strips eats ~22% of the mobile viewport, plus ~12% wasted empty margin below the Keystone",
+        "Active combat shows zero projectile trails, zero muzzle flashes, zero impact sparks, zero brine splash decals, and zero drifting caldera ash/ember plumes across the entire board",
+        "Oversized floating cyan health bar with thick black outline dwarfs the left Scree-Runner creep, while flat yellow +4s text overlaps directly over the thin teal ripple ring on the right lane",
+        "Developer debug pills (RUST WASM and SCULTA 28 GLB) remain visible across the top player HUD bar, shattering dark-fantasy immersion on mobile",
+        "Thin 1-2px flat cyan and amber path lines lack subtle ground glow or stone-groove integration, while dark creeps disappear into tiny near-black ants against bright grey tiles"
+      ],
+      "fixes": [
+        "Tighten portrait camera pitch and FOV framing to crop excess dead void top and bottom, filling the upper backdrop with atmospheric basalt cliff ridges and moody fog instead of bare slabs",
+        "Ship full combat VFX stack: glowing bolt tracer streaks, cannon muzzle flash + smoke puff, brine ground-splash ripple rings, quartz beam impact sparks, hitstop white flash on creeps, and subtle drifting ash particles",
+        "Shrink creep health bars to crisp 24-28px scaled thin strips anchored tightly above head height, offset +4s reward popups upward with ease-out fade and dark drop shadow",
+        "Move RUST WASM and SCULTA 28 GLB badges into a collapsible dev-info drawer or hide behind a debug query flag so mobile HUD stays pure dark-fantasy diegesis",
+        "Add warm/cool rim lighting on creeps so their silhouettes pop against darkened stone tiles, and give dual path ribbons subtle soft feathered glow trails seated into the terrain"
+      ],
+      "tags": [
+        "round1",
+        "live-arena",
+        "mobile",
+        "vfx",
+        "hud"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:11:56.372Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-004",
+      "critic": "critic-ui-ux",
+      "asset_id": "modal_start_1440",
+      "image_path": "renders/cairnfall-final-modal-1440x900.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 11,
+        "material_lighting": 10,
+        "world_cohesion": 10,
+        "clarity_readability": 15,
+        "aaa_wow_factor": 9
+      },
+      "total_score": 55,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Start modal is legible and carried hard by its painterly banner, but flat SaaS-style order cards and tech-stack copy shatter dark-fantasy diegesis and set up a jarring 3D bait-and-switch.",
+      "defects": [
+        "Subtitle copy states 'powered by Rust/WASM and Sculta 3D', injecting developer tech-stack jargon directly inside player-facing dark-fantasy lore text",
+        "All four Rim Order cards (Drowned Oath, Arc-Saints, Briar-Graft, Black-Glass) use flat #16161d fills with plain 1px neon strokes, reading like generic SaaS dashboard toggles with zero stone/iron craft or Order crests",
+        "Zero explicit start-action affordance or hover/focus CTA state indicates whether clicking an Order card immediately launches Wave 1 or merely selects a loadout",
+        "Blurred arena background still leaks two bright magenta vertical blotches behind the top center of the modal card frame, distracting from the moody header banner"
+      ],
+      "fixes": [
+        "Rewrite subtitle to pure world-fiction flavor copy and relocate engine credits (Rust/WASM, Sculta) to a tiny muted footer note or info toggle",
+        "Upgrade Rim Order cards with subtle weathered basalt/parchment background texture, beveled inner metallic borders, custom monochrome SVG Order crest emblems, and distinct hover lift/glow states",
+        "Add a clear selection highlight plus concise 'Select an Order to Begin' prompt or dedicated primary gold Start Run CTA button beneath the 2x2 grid",
+        "Desaturate and darken the backdrop blur tint (or match north fissure color fix in 3D) so zero neon-magenta smears bleed directly behind the modal frame"
+      ],
+      "tags": [
+        "round1",
+        "ui",
+        "modal",
+        "ux",
+        "diegesis"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:11:56.412Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-005",
+      "critic": "critic-environment",
+      "asset_id": "key_art_banner",
+      "image_path": "assets/cairnfall_banner.jpg",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 16,
+        "world_cohesion": 17,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 84,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Strong atmospheric dark-fantasy mountain-pass key art that establishes Cairnfall's visual north star, held just below Studio Benchmark by magenta volcano plume clash and stiff midground prop integration.",
+      "defects": [
+        "Erupting volcano plume (upper-left caldera) glows saturated magenta-pink (#d92b8f to #ff5ab8), clashing against the warm natural amber-orange hearth fires on the right cairn and mid-pass slopes",
+        "Giant stone golem on the stone arch bridge has slightly symmetrical boxy proportions and weaker atmospheric valley mist wrap than adjacent cliff silhouettes",
+        "Patinated teal lightning spire (right-center) terminates abruptly onto the wet basalt ledge with minimal foundation stonework, rubble skirt, or grounding contact shadow",
+        "Foreground deck cannon sits awkwardly flat against the broken parapet crenellations with zero wheel chocks, crew gear, or subtle masonry recoil wear"
+      ],
+      "fixes": [
+        "Shift caldera eruption core toward incandescent molten crimson-orange with restrained dark-crimson rim smoke so fire color palette unifies across the whole vista (and stops inspiring neon-pink 3D slabs)",
+        "Break symmetry on the bridge golem silhouette with weathered cracks, asymmetric shoulder moss/ash, and slightly stronger cyan-grey valley mist wrap across its lower legs",
+        "Seat the lightning spire onto a chamfered stone bastion plinth ringed by loose wet basalt rubble, iron anchor cables, and subtle blue-white lightning ground bounce",
+        "Ground the parapet cannon with darker wheel contact occlusion, wooden recoil chocks, faint stacked cannonballs, and subtle wet scorch soot across the stone bridge deck"
+      ],
+      "tags": [
+        "round1",
+        "key-art",
+        "banner",
+        "north-star"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:11:56.454Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-006",
+      "critic": "critic-silhouette",
+      "asset_id": "forts_landmarks_12",
+      "image_path": "renders/contact_sheet_hero_forts.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 13,
+        "material_lighting": 6,
+        "world_cohesion": 9,
+        "clarity_readability": 15,
+        "aaa_wow_factor": 7
+      },
+      "total_score": 50,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Clean watertight WC3-style tower silhouettes across 12 forts and landmarks, but flat untextured plastic surfaces, sticker emissive discs, and weak placeholder props cap quality at Prototype.",
+      "defects": [
+        "All 12 meshes render with flat untextured matte color blocks lacking stone grain, iron hammering, brass verdigris, wood grain, cavity AO, or edge-wear highlights",
+        "Core liquid and energy openings read as flat painted neon stickers: Slag-Bombard muzzle (#ffea3a yellow disc), Brinewell/Tide-Cauldron water (#4bf2ff solid disc), and North Flue portal (#ff4fd8 flat pink strip)",
+        "Obsidian Oculum (848 tris) reads as a bare low-poly floating pyramid, Basalt Megalith (418 tris) reads as four flat slanted wedges, and Dry-Stacked Cairn (632 tris) reads as stacked smooth clay blobs rather than interlocking masonry",
+        "North Flue arch tops terminate in flat sliced-off planes, and rainbow neon accents (mint Thorn-Scorpion, pink Flue/Oculum, cyan Brinewell, yellow Keystone) fragment dark-fantasy faction cohesion"
+      ],
+      "fixes": [
+        "Add procedural/baked albedo, roughness, normal, and cavity-AO texture maps across stone, hammered iron, aged brass, and dark timber with subtle upper-edge bevel wear highlights",
+        "Recess Slag-Bombard bore with dark inner gradient + glowing ember depth, give Brinewell/Tide-Cauldron layered translucent foam-edged water shader, and frame North Flue with jagged lava-veined dark-crimson rock interior",
+        "Re-sculpt Obsidian Oculum with faceted floating crown fins and carved rune plinth, rebuild Dry-Stacked Cairn with crisp flat interlocking slate courses matching banner reference, and deepen Basalt Megalith cracks",
+        "Bevel and fracture North Flue upper horn crests to remove flat slice caps and tighten accent color temperature toward cohesive weathered brass, cold brine-cyan, and incandescent ember tones"
+      ],
+      "tags": [
+        "round1",
+        "3d-models",
+        "towers",
+        "landmarks",
+        "silhouette"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:11:56.484Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-007",
+      "critic": "critic-silhouette",
+      "asset_id": "creeps_act12",
+      "image_path": "renders/contact_sheet_hero_creeps_act12.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 10,
+        "material_lighting": 5,
+        "world_cohesion": 7,
+        "clarity_readability": 13,
+        "aaa_wow_factor": 5
+      },
+      "total_score": 40,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Act I-II creeps read like cute untextured clay figurines with sausage limbs, cartoon twin bead eyes, and plastic neon appendages rather than menacing Planet Caldera raiders.",
+      "defects": [
+        "Briar-Maw (creep_troll) upper back carries flat neon-lime lily-pad disc shapes on curved wire stems with zero organic bevel or texture, and Cinder-Kite (creep_hawk) wing edges terminate in rigid flat orange rectangular paddle feathers",
+        "Ash-Hound (creep_wolf) has smooth featureless tube legs with zero paws/hocks/claws and an intersecting jagged neck plate; Scree-Runner and Basalt-Back use smooth cylindrical limbs and blocky box feet",
+        "All 8 creeps share identical flat matte clay/plastic shading with zero cloth weave, leather grain, iron armor pitting, bone texture, or beetle carapace gloss",
+        "Seven of eight creeps rely on cute twin glowing bead-dot eyes (flat yellow or neon green spheres), stripping dark-fantasy menace compared to Shieldbearer's amber visor slit"
+      ],
+      "fixes": [
+        "Replace Briar-Maw's flat neon discs with layered jagged bark-and-moss fungus clusters in muted olive/emerald tones, and taper Cinder-Kite primary feathers with layered overlapping ember-edged silhouettes",
+        "Sculpt anatomical joint taper, claws/tarsi, knee armor, and shoulder traps on Ash-Hound, Scree-Runner, Basalt-Back, and Slag-Mite legs to eliminate uniform sausage-tube silhouettes",
+        "Differentiate PBR material roughness per zone: high-gloss dark chitin on Slag-Mite, matte woven hood fabric on Scree-Runner/Shaman, brushed dull iron on Shieldbearer, and rough stone hide on Basalt-Back",
+        "Recess eye sockets behind brow ridges/helm slits and shape fierce narrow glowing eyes instead of protruding round bead spheres, adding subtle rim shading for combat-zoom readability"
+      ],
+      "tags": [
+        "round1",
+        "3d-models",
+        "creeps",
+        "act12",
+        "silhouette"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:12:04.774Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-008",
+      "critic": "critic-lighting",
+      "asset_id": "creeps_act34_boss",
+      "image_path": "renders/contact_sheet_hero_creeps_act34.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 12,
+        "material_lighting": 4,
+        "world_cohesion": 7,
+        "clarity_readability": 13,
+        "aaa_wow_factor": 6
+      },
+      "total_score": 42,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Late-act and boss silhouettes show stronger ambition, but uniform matte plastic shading, zero cavity AO, and unshaded flat neon magenta/orange stickers kill all AAA threat and material hierarchy.",
+      "defects": [
+        "Obsidian Overlord (7,146t), Void Seraph (3,780t), and Lich (3,678t) render with solid flat neon-magenta sticker surfaces on cleaver edge, wing trims, and lollipop staff orb with zero falloff or internal bounce lighting",
+        "Broodmother (5,614t) abdomen looks like a smooth matte Halloween-orange balloon wrapped in flat chocolate straps with zero chitin gloss or ember-crack subsurface depth",
+        "Metal armor, brass halo rings, obsidian shards, stone golem ribs, and wyvern wing membranes all share identical flat diffuse shading with zero specular glint, metallic Fresnel, or cavity AO inside chest grates/ribcages",
+        "Golem cavity core glows flat lemon-yellow with zero warm bounce light wrapping onto its dark iron cage bars, while Dreadnought fists read as smooth rounded boxing gloves lacking knuckle/piston detail"
+      ],
+      "fixes": [
+        "Replace flat neon-magenta emissives on Overlord, Seraph, and Lich with dark-violet obsidian cores, bright narrow inner fissures, smooth radial falloff, and emissive bounce tinted onto surrounding metal ribs and hoods",
+        "Add high-gloss carapace roughness contrast, subtle dark-veined amber-to-charcoal gradient, and segmented plate bevels across Broodmother abdomen and Wyvern wing membranes",
+        "Author distinct PBR metallic/roughness values (metallic 0.85+ brushed brass/iron vs rough 0.75 stone vs glossy 0.25 chitin/obsidian) and bake dark cavity AO inside Dreadnought chest grates and Overlord ribcage",
+        "Add articulated armor knuckle plates and exhaust grime streaks onto Dreadnought fists/stacks, plus subtle rim lighting so dark charcoal late-act units never crush to flat silhouettes in combat"
+      ],
+      "tags": [
+        "round1",
+        "3d-models",
+        "creeps",
+        "act34",
+        "boss",
+        "lighting"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:12:04.808Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-009",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/cairnfall-loop-arena-1440x900.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 10,
+        "material_lighting": 8,
+        "world_cohesion": 7,
+        "clarity_readability": 13,
+        "aaa_wow_factor": 6
+      },
+      "total_score": 44,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Real step forward from R1 trash (32->44): white-clipped pink slabs and sterile grey chessboard are gone, replaced by mortared limestone flagstones and crimson-amber rifts, but neon-magenta North Flue portals, waffle-uniform tile seams, and flat box cliffs keep it in Prototype.",
+      "defects": [
+        "Both North Flue spawn portals inside the arena still glow hot neon-magenta, clashing violently against the new crimson-amber fissure rifts directly behind them",
+        "Procedural grout darkening draws a heavy uniform dark border on every single 12x14 tile, creating a repetitive waffle-iron grid pattern with zero crack decals, rubble, or ash drift variation",
+        "Flanking canyon cliffs remain flat un-beveled extruded charcoal boxes with orphan floating yellow flecks, and the billed rising mist plumes are visually imperceptible in the captured frame",
+        "Two vertical north fissure cracks still read like flat zigzag glowing tape strips mounted on dark rectangular wall panels rather than recessed fractured basalt gorge openings"
+      ],
+      "fixes": [
+        "Retint both North Flue GLB portal cores from neon-magenta to dark crimson-ember matching the north fissure palette so spawn landmarks unify with the caldera mood",
+        "Vary flagstone seam contrast organically with low-frequency ash/wear noise masks, scatter subtle crack decals and loose pebble clusters near megaliths, and soften inner grout alpha by 35%",
+        "Raise canyon mist billboard opacity and scale behind the north parapet ridge to create clear cool steel-blue valley fog separation, and bevel/cluster the extruded cliff wall silhouettes",
+        "Recess the magma rift strips behind overhanging dark basalt cliff lips with subtle heat-haze gradient falloff and remove orphan floating yellow flecks on left/right cliff faces"
+      ],
+      "tags": [
+        "round2",
+        "live-arena",
+        "environment",
+        "lighting",
+        "pbr"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:19:53.867Z",
+      "delta": 12
+    },
+    {
+      "id": "CRIT-010",
+      "critic": "critic-lighting",
+      "asset_id": "arena_closeup_1440",
+      "image_path": "renders/cairnfall-loop-closeup-1440x900.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 11,
+        "material_lighting": 9,
+        "world_cohesion": 8,
+        "clarity_readability": 14,
+        "aaa_wow_factor": 7
+      },
+      "total_score": 49,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Solid close-up leap (37->49): carved stone bevel relief, dual contact AO + oblique shadows, warmer Keystone amber bounce, and cleaner ghost readability lift the floor off bare CSS quads, though repetitive grout contrast and short soft shadows cap quality at D.",
+      "defects": [
+        "Uniform heavy dark grout channels border every square tile at identical thickness and opacity across the close-up plane, reading like a dark waffle-iron mat rather than varied natural stone paving",
+        "Cast shadows beneath Crowbow, Brinewell, Bombard, Quartz-Lance, and creeps remain short stubby blobs rather than crisp directional moonlit shadows reinforcing key-light elevation angle",
+        "Top-right North Flue spawn gate still clips bright neon-magenta onto surrounding stone tiles, breaking warm-ember vs cool-moonlight lighting cohesion",
+        "Placed dark basalt megaliths still read near-black across central rock faces with minimal wet specular rim contrast or moss/ash roughness breakup"
+      ],
+      "fixes": [
+        "Break up uniform tile grout darkness with world-space low-frequency wear modulation and micro-chipped corner bevels so paving reads organically at close-up zoom",
+        "Elongate and sharpen the oblique directional shadow projection opposite the moonlit key light direction (35-45 deg elevation) and soften only the outer penumbra edge",
+        "Swap North Flue portal emissive hue from neon-magenta to warm molten crimson-amber and project soft matching ember bounce across adjacent stone tiles",
+        "Boost cool steel-blue Fresnel rim response and roughness variation (wet patches vs dusty ash tops) across basalt megaliths so angled facets clearly pop in close-up lighting"
+      ],
+      "tags": [
+        "round2",
+        "live-arena",
+        "closeup",
+        "lighting",
+        "shadows"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:19:53.909Z",
+      "delta": 12
+    },
+    {
+      "id": "CRIT-011",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/cairnfall-loop-arena-390x844.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 10,
+        "material_lighting": 8,
+        "world_cohesion": 6,
+        "clarity_readability": 12,
+        "aaa_wow_factor": 5
+      },
+      "total_score": 41,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Honest mobile gain (32->41) from tighter 390x844 framing, single-line header with Mods button, mortared stone tiles, and muted crimson-amber fissures, yet combat itself remains virtually devoid of VFX punch.",
+      "defects": [
+        "Active combat capture still shows zero projectile streaks, zero muzzle flashes, zero impact sparks, zero brine splash rings, and zero visible mist or ash drift across the 390x844 frame",
+        "Developer debug pills (RUST WASM and SCULTA 28 GLB) remain bolted onto the top player HUD bar right beside Mods, breaking dark-fantasy immersion on mobile",
+        "Oversized green health bar with thick black outline floats ~2.5x wider than the left Scree-Runner creep, visually dominating the tiny dark unit silhouette",
+        "Both North Flue portals remain harsh neon-magenta inside the board, clashing against the crimson-amber north fissures directly above them"
+      ],
+      "fixes": [
+        "Add lively always-visible combat juice: bright tapered bolt/cannon tracer arcs, muzzle flash puffs, brine puddle ripple rings, hitstop white flashes on creep hit, and drifting ember/mist wisps",
+        "Hide RUST WASM and SCULTA 28 GLB pills behind a collapsible info icon or debug flag so the mobile top bar stays clean dark-fantasy HUD chrome",
+        "Shrink creep health bars to crisp 22-26px thin recessed bars tightly anchored above head height so unit silhouettes stay readable at 390px zoom",
+        "Re-tint North Flue portal emissives to crimson-amber and slightly widen north canyon mist behind them to remove the remaining magenta-vs-orange clash"
+      ],
+      "tags": [
+        "round2",
+        "live-arena",
+        "mobile",
+        "vfx",
+        "hud"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:19:53.940Z",
+      "delta": 9
+    },
+    {
+      "id": "CRIT-012",
+      "critic": "critic-ui-ux",
+      "asset_id": "ui_systems_lab_1440",
+      "image_path": "renders/cairnfall-loop-modules-combat-1440x900.png",
+      "round": 1,
+      "axes": {
+        "silhouette_craft": 12,
+        "material_lighting": 11,
+        "world_cohesion": 11,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 10
+      },
+      "total_score": 61,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Impressive information density and clarity: inspector, 5-work dock, mutator pill, 3 powers, wave preview, and CTA all fit 1440x900 cleanly with zero overflow, though flat SaaS styling and an unthemed slider undercut dark-fantasy polish.",
+      "defects": [
+        "Tower range ring on the left-flank Crowbow overlaps past the outer stone parapet border without ground fade clamping, while Siphoning shows no visual shard tether to the adjacent basalt megalith",
+        "In cairnfall-loop-mods-1440x900.png the Babel Heat slider displays a stark pure-white native track with a bright hot-pink thumb clashing sharply against the muted gold-and-basalt modal palette",
+        "Developer badges (RUST WASM and SCULTA 28 GLB) remain permanently displayed inside the top player HUD header next to the amber Mods button",
+        "Inspector badges (RECRUIT, KEYSTONE), modifier sockets, and Rim Power buttons (Barrage, Freeze, Overclock) use flat uniform dark SaaS fills lacking subtle icons or beveled stone/brass trim"
+      ],
+      "fixes": [
+        "Style the Babel Heat range slider track in muted charcoal-slate with an antique-brass fill gradient and warm amber thumb matching the Enable All 10 button palette",
+        "Render a subtle pulsing emerald-gold tether arc between Siphoning towers and their adjacent Basalt Megalith, and soft-fade range rings outside playable plateau bounds",
+        "Add compact monochrome SVG icons for Barrage, Freeze, Overclock, Targeting modes, and Socketed Runes with subtle inner bevel borders to elevate SaaS boxes into dark-fantasy UI",
+        "Relocate RUST WASM and SCULTA 28 GLB badges into the Systems Lab footer or a subtle muted info popover so player HUD stays pure game chrome"
+      ],
+      "tags": [
+        "round1",
+        "ui",
+        "systems-lab",
+        "modules",
+        "ux"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T07:19:53.969Z",
+      "delta": null
+    },
+    {
+      "id": "CRIT-013",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/cairnfall-arena-r3-1440x900.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 10,
+        "material_lighting": 10,
+        "world_cohesion": 12,
+        "clarity_readability": 14,
+        "aaa_wow_factor": 8
+      },
+      "total_score": 54,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Unified crimson-amber North Flues eliminate the glaring magenta clash (44->54), giving Planet Caldera real palette cohesion, though flat box canyon cliffs, vertical magma ribbons, uniform tile outlines, and absent mist/combat VFX cap the arena at D.",
+      "defects": [
+        "Flanking left and right canyon cliffs remain primitive un-beveled extruded charcoal boxes speckled with arbitrary orphan yellow ember flecks disconnected from any brazier or lava source",
+        "Two northern fissure cracks still read like flat vertical zigzag tape ribbons mounted on smooth dark wall panels instead of recessed fractured basalt gorge openings with rising mist plumes",
+        "Dark square tile borders still repeat at nearly uniform thickness and darkness across all 12x14 courtyard cells with zero crack decals, moss, or fallen rubble clusters breaking up repetition",
+        "Outer basalt megaliths still read as dark near-black chunks against shadowed perimeter tiles, and zero active projectile streaks, muzzle flashes, or billowing canyon fog appear in frame"
+      ],
+      "fixes": [
+        "Replace extruded rectangular cliff slabs with stepped sloped volcanic ridges ringed by layered cool steel-blue distance fog billboards that visibly frame the north parapet horizon",
+        "Recess both magma rift clefts behind overhanging fractured rock lips and remove orphan floating yellow flecks from empty cliff faces",
+        "Blend low-frequency organic stone-wear masks and 6-10 subtle crack/rubble decals across the 12x14 courtyard to kill residual grid uniformity while keeping mazing cells readable",
+        "Lift basalt megalith facet rim highlights with cool moonlit Fresnel and trigger subtle always-present ember smoke plus visible combat projectile trails"
+      ],
+      "tags": [
+        "round3",
+        "live-arena",
+        "environment",
+        "flues",
+        "palette"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:28.382Z",
+      "delta": 10
+    },
+    {
+      "id": "CRIT-014",
+      "critic": "critic-lighting",
+      "asset_id": "arena_closeup_1440",
+      "image_path": "renders/cairnfall-closeup-r3-1440x900.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 11,
+        "material_lighting": 11,
+        "world_cohesion": 11,
+        "clarity_readability": 14,
+        "aaa_wow_factor": 8
+      },
+      "total_score": 55,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Eliminating the top-right neon-magenta North Flue blow-out unifies warm ember lighting across the whole close-up (49->55), yet short stubby shadow blobs, heavy uniform tile seams, and dark megalith faces hold it below Grade C.",
+      "defects": [
+        "Cast shadows beneath Crowbow, Brinewell, Bombard, Quartz-Lance, and crawling creeps remain short centered blobs instead of crisp directional moonlit shadows expressing key-light elevation angle",
+        "Uniform dark grout seams still trace every square tile edge across the close-up plane with minimal natural fracture, moss, or wetness roughness variation",
+        "Shadowed central rock faces on placed basalt megaliths still crush dark with insufficient cool steel-blue rim separation against surrounding dim stone tiles",
+        "Blocked placement ghost uses a flat 1px red range ring and plain solid red pill label that feel detached from the weathered carved stone beneath them"
+      ],
+      "fixes": [
+        "Project longer sharper directional cast shadows opposite the cool moonlit key light (35-45 deg elevation) with soft outer penumbra fade so every tower and creep anchors dramatically onto the paving",
+        "Soften grout seam contrast by 25-35% across high-traffic central cells and add subtle specular dampness patches to break uniform tile roughness at close-up angles",
+        "Boost subtle wet-basalt rim highlights and edge dust along upper megalith ridges so rock facets separate crisply in dim perimeter lighting",
+        "Upgrade the placement ghost ring with a soft radial Fresnel falloff, subtle dashed rotation tick marks, and translucent slate-red framing on the BLOCKED indicator"
+      ],
+      "tags": [
+        "round3",
+        "live-arena",
+        "closeup",
+        "lighting",
+        "shadows"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:28.414Z",
+      "delta": 6
+    },
+    {
+      "id": "CRIT-015",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/cairnfall-mobile-r3-390x844.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 11,
+        "material_lighting": 10,
+        "world_cohesion": 10,
+        "clarity_readability": 14,
+        "aaa_wow_factor": 6
+      },
+      "total_score": 51,
+      "grade": "D",
+      "verdict": "REWORK",
+      "summary": "Strong mobile UX jump (41->51): crimson-amber North Flues match the cliff fissures, all 8 top-bar controls fit one crisp row, and the two-tap Build/Cancel bar shines, but lone pink Oculum trim, dev badges, and missing combat VFX keep wow factor low.",
+      "defects": [
+        "Active mobile frame still lacks visible combat VFX juice: zero glowing projectile streaks, zero muzzle flash puffs, zero impact sparks, zero brine splash rings, and zero drifting mist plumes",
+        "Developer debug pills (RUST WASM and SCULTA 28 GLB) still consume roughly 40% of the mobile top HUD bar width right beside gameplay buttons",
+        "Center Obsidian Oculum tower still emits a bright hot-pink halo ring that clashes awkwardly against the newly unified crimson-amber North Flues and cool cyan/amber path lines",
+        "Upper un-beveled dark cliff boxes and empty lower dark apron still occupy substantial vertical height above the north parapet and below the Keystone"
+      ],
+      "fixes": [
+        "Add crisp high-contrast combat FX visible even in single screenshots: tapered bolt tracers, cannon smoke flashes, brine ripple decals, hitstop white flashes on creeps, and subtle drifting ash wisps",
+        "Move RUST WASM and SCULTA 28 GLB out of the main mobile header bar into an info popover or dev query toggle to free horizontal breathing room and restore fantasy diegesis",
+        "Re-tint Obsidian Oculum accent halo from neon-pink to deep amethyst-violet or cold obsidian-gold matching the unified dark-fantasy Caldera palette",
+        "Add subtle cool mountain ridge silhouettes and rising canyon fog behind the north parapet so mobile vertical margins read as epic depth instead of dark dead boxes"
+      ],
+      "tags": [
+        "round3",
+        "live-arena",
+        "mobile",
+        "vfx",
+        "hud"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:28.449Z",
+      "delta": 10
+    },
+    {
+      "id": "CRIT-016",
+      "critic": "critic-ui-ux",
+      "asset_id": "modal_start_1440",
+      "image_path": "renders/cairnfall-modal-r3-1440x900.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 11,
+        "material_lighting": 11,
+        "world_cohesion": 14,
+        "clarity_readability": 16,
+        "aaa_wow_factor": 11
+      },
+      "total_score": 63,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Removing tech-stack jargon and magenta backdrop bleed lifts the start modal into Indie Passable (55->63): copy now sells Planet Caldera fantasy cleanly, though flat SaaS order cards still lack custom crests and stone/brass framing.",
+      "defects": [
+        "All four Rim Order cards (Drowned Oath, Arc-Saints, Briar-Graft, Black-Glass) remain flat #16161d rounded rectangles with plain 1px colored borders and zero custom SVG Order crests or tactile stone/brass framing",
+        "Modal lacks an explicit action affordance or selected-state CTA cue clarifying whether clicking a card launches Wave 1 immediately or opens setup options",
+        "Black-Glass card border and top-right label retain a bright hot-pink magenta hue that feels slightly detached from the newly unified crimson-amber and cool-cyan arena palette"
+      ],
+      "fixes": [
+        "Add compact monochrome SVG crest emblems and subtle inner metallic bevel gradients plus stone-grain noise overlays across all four Rim Order cards to elevate them above SaaS toggle styling",
+        "Add subtle hover glow lift and a concise muted 'Choose an Order to Enter the Pass' prompt beneath the 2x2 grid for instant first-time affordance",
+        "Shift Black-Glass accent tint from bright hot-pink to deeper smoky amethyst-violet matching a unified obsidian-and-ember fantasy palette"
+      ],
+      "tags": [
+        "round2",
+        "ui",
+        "modal",
+        "ux",
+        "lore"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:34.442Z",
+      "delta": 8
+    },
+    {
+      "id": "CRIT-017",
+      "critic": "critic-ui-ux",
+      "asset_id": "ui_systems_lab_1440",
+      "image_path": "renders/cairnfall-mods-r3-1440x900.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 13,
+        "material_lighting": 14,
+        "world_cohesion": 14,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 12
+      },
+      "total_score": 70,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Custom weathered-brass Babel Heat slider, symmetrical 14-module Systems Lab, live T3 Branches/Anomaly badges, and AI Peek raise UI/UX solidly to 70/100 (61->70, C), held back from B by ugly default light-grey scrollbars in Versus panels and persistent dev badges.",
+      "defects": [
+        "In cairnfall-versus-ai-1440x900.png both #mp-roster and #merc-tray render stark light-grey browser-default horizontal scrollbars that clash brutally with dark basalt UI and clip AI Brut and 4th merc button labels mid-word",
+        "Developer badges (RUST WASM and SCULTA 28 GLB) remain bolted permanently into the top player HUD header right next to Mods and Versus buttons",
+        "System Lab module rows, Rim Power buttons, and merc send chips lack compact monochrome SVG iconography or subtle metallic bevel borders to distinguish categories at a glance",
+        "Active Siphoning state still shows no subtle pulsing visual tether linking the tower directly to its adjacent basalt megalith inside the 3D arena"
+      ],
+      "fixes": [
+        "Replace raw browser-default scrollbars on #mp-roster and #merc-tray with thin styled dark obsidian/brass scrollbars or compact 2-row flex wrapping so all rival cards and merc buttons read cleanly without clipping",
+        "Relocate RUST WASM and SCULTA 28 GLB badges into the Systems Lab footer or a collapsed info icon so main HUD chrome stays pure dark-fantasy UI",
+        "Add crisp 14px monochrome SVG icons for Rim Powers (Barrage, Freeze, Overclock), Sockets, Targeting modes, and key merc archetypes plus subtle inner top-edge highlights",
+        "Wire a pulsing emerald-gold beam tether in the 3D renderer between every Siphoning tower and its adjacent basalt megalith whenever MOD_HARVESTERS is active"
+      ],
+      "tags": [
+        "round2",
+        "ui",
+        "systems-lab",
+        "modules",
+        "versus",
+        "ux"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T09:03:34.486Z",
+      "delta": 9
+    },
+    {
+      "id": "CRIT-018",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/v3_combat_1440.png",
+      "round": 4,
+      "axes": {
+        "silhouette_craft": 13,
+        "material_lighting": 14,
+        "world_cohesion": 15,
+        "clarity_readability": 16,
+        "aaa_wow_factor": 13
+      },
+      "total_score": 71,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Generational leap from R3 prototype (54->71, C): dark weathered slate flagstones, octagonal iron rune plinths, hollowed cauldron braziers, and restrained brine-cyan/amber paths deliver real dark-fantasy mood, held below B/A by blurry void-like flanking cliffs, flat coal X blobs, unbaked GLB textures, and dev badges.",
+      "defects": [
+        "Flanking canyon cliffs along left, right, and north outer borders dissolve into blurry featureless dark-indigo smudges with zero crisp architectural viaduct arches, rim-lit columnar basalt strata, or sharp ridge silhouettes",
+        "All six perimeter brazier cauldrons read from above as flat dark bowls with small orange X-shaped coal blobs, lacking vertical flickering flame tongues, thin rising smoke wisps, and warm orange spill onto outer rim iron",
+        "Playable courtyard flagstones still look uniformly clean and velvet-smooth with zero fracture crack decals, scattered ash/pebble drifts, damp specular puddles, or scorch marks around North Flues and Slag-Bombard",
+        "Developer debug pills (RUST WASM and 3D PBR 28/28) remain bolted onto the top player HUD bar, and the green Valid badge floats like a generic web pill over the left Crowbow"
+      ],
+      "fixes": [
+        "Sculpt crisp faceted basalt cliff terraces with modular flanking viaduct stone arches and add cool moonlit directional rim lighting so the canyon gorge frames the plateau with sharp depth contrast",
+        "Upgrade all six brazier bowls with visible multi-layered additive flame tongues, thin drifting charcoal smoke plumes, and warm tight orange point-light bounce across each iron rim and adjacent stone tile",
+        "Scatter 8-12 subtle ground crack, ash drift, pebble cluster, and damp puddle roughness-override decals across the 12x14 slate pass while keeping path ribbons sharp and readable",
+        "Move RUST WASM and 3D PBR 28/28 into a collapsed info popover or debug query flag, and restyle the Valid build indicator as a subtle diegetic brass-emerald rune badge"
+      ],
+      "tags": [
+        "round4",
+        "threejs",
+        "pbr",
+        "wotlk",
+        "environment"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T10:19:04.325Z",
+      "delta": 17
+    },
+    {
+      "id": "CRIT-019",
+      "critic": "critic-lighting",
+      "asset_id": "arena_closeup_1440",
+      "image_path": "renders/v3_closeup_1440.png",
+      "round": 4,
+      "axes": {
+        "silhouette_craft": 13,
+        "material_lighting": 15,
+        "world_cohesion": 15,
+        "clarity_readability": 16,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 74,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Massive close-up leap (55->74, C, 1 pt shy of B): live brine shard projectile, translucent frost-mist impact puff, real cast shadows, anti-aliased SDF double-ring range shader, and octagonal iron rune plinths shine, capped by unbaked smooth GLB surfaces, repetitive clean flagstones, and bright white blocked tile border.",
+      "defects": [
+        "Center BLOCKED placement cell renders a stark bright white-pink square outline that pops too harshly against dark weathered stone, paired with a flat rounded red web-pill label",
+        "Hero tower and creep GLBs (Crowbow, Brinewell, Bombard, Quartz-Lance, Scree-Runners) still shade as clean smooth untextured PBR materials lacking baked UV stone grain, hammered iron dents, timber grain, rust, or cavity AO wear",
+        "Playable slate flagstones around active combat lack wet specular puddle contrast, fracture cracks, rubble grit, and blast scorch marks, while the four outer basalt megaliths read as smooth matte dark triangles",
+        "Developer telemetry badges (RUST WASM and 3D PBR 28/28) stay visible in the top right player HUD header during gameplay"
+      ],
+      "fixes": [
+        "Tone down the BLOCKED cell footprint outline to a muted crimson hatched rune decal with subtle pulsing Fresnel edge fade, and style the BLOCKED tag with dark iron framing and crisp typography",
+        "Author Blender UV-unwrapped PBR texture sets (albedo, normal, roughness, metalness, baked cavity AO) for hero towers and Act I-IV creeps so grazing key light catches real weathered iron, wood, and stone wear",
+        "Break up close-up floor uniformity with damp roughness puddle patches (roughness 0.18-0.28 catching moonlit specular glint), scattered gravel pebbles, and dynamic Bombard scorch marks around impact sites",
+        "Hide RUST WASM and 3D PBR 28/28 behind a muted info icon or dev mode flag so clean dark-fantasy UI chrome matches the upgraded WebGL2 scene"
+      ],
+      "tags": [
+        "round4",
+        "threejs",
+        "pbr",
+        "closeup",
+        "lighting",
+        "vfx"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T10:19:04.360Z",
+      "delta": 19
+    },
+    {
+      "id": "CRIT-020",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/v3_combat_390.png",
+      "round": 4,
+      "axes": {
+        "silhouette_craft": 13,
+        "material_lighting": 14,
+        "world_cohesion": 14,
+        "clarity_readability": 12,
+        "aaa_wow_factor": 11
+      },
+      "total_score": 64,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Big mobile visual leap (51->64, C) with dark weathered slate, glowing cyan/amber rune paths, iron plinths, and mutator/powers dock, BUT penalized for a 2-row top header wrap regression where Versus and Order spill onto line 2.",
+      "defects": [
+        "Mobile 390x844 header regressed to 2 rows: RUST WASM and 3D PBR 28/28 badges push Versus and Order onto a second line, stealing roughly 44px of vertical viewport above the canyon",
+        "Left Scree-Runner creep carries an oversized thick black-bordered pink/green health bar wider than the unit silhouette itself, crowding the top-left Crowbow line of sight",
+        "Center Brinewell water surface blows slightly bright white-cyan at the core, while all six brazier bowls show tiny flat orange X blobs instead of visible flickering flames and drifting ember sparks",
+        "Flanking cliff edges outside the parapet fade into soft blurry dark-navy smudges lacking crisp silhouette ridges or atmospheric backlighting on portrait viewports"
+      ],
+      "fixes": [
+        "Hide RUST WASM and 3D PBR 28/28 behind an info button on viewports under 600px (or globally) so 1x, Cam, Audio, Mods, Versus, and Order fit comfortably on ONE single crisp header line",
+        "Shrink mobile creep health bars to sleek 20-24px thin recessed strips anchored snugly above each head with subtle 1px dark shadow instead of heavy black box frames",
+        "Clamp Brinewell inner core luminance slightly below bloom whiteout to retain visible swirling brine caustics, and add vertical flame tongues with rising ember motes on all six perimeter braziers",
+        "Raise flanking cliff ridge silhouette contrast and dial back portrait vignette/blur falloff slightly so north/side rock faces frame the glowing courtyard crisply"
+      ],
+      "tags": [
+        "round4",
+        "threejs",
+        "pbr",
+        "mobile",
+        "regression",
+        "hud"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T10:19:04.399Z",
+      "delta": 13
+    },
+    {
+      "id": "CRIT-021",
+      "critic": "critic-ui-ux",
+      "asset_id": "modal_start_1440",
+      "image_path": "renders/v3_start_modal_1440.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 15,
+        "material_lighting": 14,
+        "world_cohesion": 16,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 77,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "First UI screen hitting Strong Indie (63->77, B): riveted antique-brass outer frame, Classic / Chaos 14 / Brutal Chaos preset bar, 4 circular Order crests, and smoky amethyst Black-Glass accent look cohesive and inviting.",
+      "defects": [
+        "Interior fills of all four Rim Order cards (Drowned Oath, Arc-Saints, Briar-Graft, Black-Glass) remain flat solid #18171f panels lacking subtle stone-grain texture, inner bevel shading, or corner metallic accents",
+        "Ruleset preset pills (Classic, Chaos 14, Brutal Chaos) offer zero 1-line subtitle or tooltip clarifying what Chaos 14 unlocks (T3 branches, Chimera fusions, anomalies, relics) for first-time players",
+        "Key art banner ends in a hard rounded rectangle above the title with subtle dark margin mismatch rather than a thin brass divider rule or soft bottom vignette blend into the modal stone"
+      ],
+      "fixes": [
+        "Layer subtle low-opacity weathered slate grain, inner top-edge highlight bevel, and Order-colored corner hover glow onto all four Rim Order cards to match the riveted antique-brass outer modal frame",
+        "Display a crisp 1-line dynamic preset summary directly beneath the 3-pill toggle (for example, highlighting Chimera fusions and 14 modules when Chaos 14 is selected)",
+        "Add a soft bottom gradient vignette fading the banner edge smoothly into the modal background plus a thin 1px brushed-brass horizontal divider rule above CAIRNFALL"
+      ],
+      "tags": [
+        "round3",
+        "ui",
+        "modal",
+        "crests",
+        "presets",
+        "brass"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T10:19:04.432Z",
+      "delta": 14
+    },
+    {
+      "id": "CRIT-022",
+      "critic": "critic-ui-ux",
+      "asset_id": "modal_start_1440",
+      "image_path": "renders/v6_start_modal_1440.png",
+      "round": 4,
+      "axes": {
+        "silhouette_craft": 16,
+        "material_lighting": 16,
+        "world_cohesion": 17,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 16
+      },
+      "total_score": 82,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Sleek brushed-brass diamond divider and dynamic 1-line preset summary push the start modal to 82/100 (B), just 3 pts shy of Studio Benchmark due to flat card interiors, orphan subtitle wrap, and hard banner cut.",
+      "defects": [
+        "Subtitle text wraps a lone orphan word 'Order:' onto a third line beneath the diamond brass divider rule, disrupting balanced horizontal typography",
+        "Interior fills of all four Rim Order cards (Drowned Oath, Arc-Saints, Briar-Graft, Black-Glass) still render as flat matte dark boxes lacking subtle weathered slate grain or inner corner bevel sheen",
+        "Key art banner terminates in a hard rounded-bottom rectangle directly above the brushed-brass divider instead of feathering smoothly with a dark bottom vignette"
+      ],
+      "fixes": [
+        "Tighten subtitle copy by two words or widen max-width by 24px so the lore intro settles cleanly onto exactly two balanced lines with zero orphan word",
+        "Layer subtle low-opacity slate noise texture, soft inner top-edge specular bevel, and faint Order-colored radial glow inside all four Rim Order cards",
+        "Add a soft vertical bottom-edge gradient vignette fading the lower 14px of the banner smoothly into the modal frame behind the brushed-brass diamond divider"
+      ],
+      "tags": [
+        "round4",
+        "ui",
+        "modal",
+        "brass",
+        "presets"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.615Z",
+      "delta": 5
+    },
+    {
+      "id": "CRIT-023",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/v6_combat_1440.png",
+      "round": 5,
+      "axes": {
+        "silhouette_craft": 15,
+        "material_lighting": 14,
+        "world_cohesion": 15,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 76,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Strong leap into B (71->76): flickering vertical brazier flames, gridless slate courtyard, faceted cliffs, and icon-rich 3x3 tower dock impress, blocked from 85+ by white square pads under rocks/towers, crushed black cliffs, and Voronoi wallpaper north lava.",
+      "defects": [
+        "Bright pale-cyan white square guide pads protrude harshly beneath Crowbow, Slag-Bombard, and all four dark Basalt Megaliths, making assets read like stickers on white Post-it coasters",
+        "Left and right basalt cliff faces crush almost pure #050608 black underneath abrupt flat pale-blue snow caps lacking gradual stone-to-frost blending or moonlit rim highlights",
+        "Northern canyon backwall displays a flat symmetric Voronoi crack-net magma wallpaper repeating directly behind the parapet instead of recessed volcanic gorge depth and drifting mist",
+        "Yellow NEED 25s preview ghost blows out overly bright in the center lane, and RUST WASM plus 3D PBR 28/28 dev pills remain visible in the top right player bar"
+      ],
+      "fixes": [
+        "Replace bright white-cyan square footprint pads under placed towers and megaliths with subtle dark-iron recessed rims or faint edge-only rune corners matching the dark slate ground",
+        "Lift flanking basalt cliff shadow albedo above #1c202b with cool moonlit Fresnel rim lighting and feather snow/frost caps organically into rock crevices using slope noise blending",
+        "Replace repeating Voronoi crack-net north wall with darker layered basalt crags, narrower recessed magma rivers, and soft drifting cool steel-blue valley mist plumes",
+        "Lower NEED 25s placement ghost opacity/emissive to show internal turret silhouettes clearly, and tuck RUST WASM / 3D PBR 28/28 behind a compact info popover on desktop too"
+      ],
+      "tags": [
+        "round5",
+        "threejs",
+        "wave2",
+        "environment",
+        "cliffs"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.669Z",
+      "delta": 5
+    },
+    {
+      "id": "CRIT-024",
+      "critic": "critic-lighting",
+      "asset_id": "arena_closeup_1440",
+      "image_path": "renders/v6_closeup_1440.png",
+      "round": 5,
+      "axes": {
+        "silhouette_craft": 16,
+        "material_lighting": 15,
+        "world_cohesion": 15,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 78,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Hero-grade Crowbow and Slag-Bombard silhouettes plus golden impact burst lift close-up to 78/100 (B), held 7 pts below A by white square footprint coasters, crushed black Bombard barrel with sparkle noise, and soft velvety ground.",
+      "defects": [
+        "Stark bright pale-cyan white square pads stick out sharply around the octagonal base plinths of Crowbow, Slag-Bombard, and north Basalt Megaliths, breaking physical grounding",
+        "Slag-Bombard iron barrel and chassis crush into near-pure #050608 black speckled with bright high-frequency aliasing dots along brass curvature edge-wear highlights",
+        "Translucent mint-green BUILD ghost and range ring glow overly bright white-mint, washing out the underlying stone surface detail across a wide center radius",
+        "Gridless slate floor reads soft and velvety smooth at close-up zoom lacking sharp micro-pebble grit, sparse hairline fracture cracks, and damp specular puddle breakup"
+      ],
+      "fixes": [
+        "Swap solid white-cyan square pads for subtle darkened contact AO skirts with delicate muted edge-only corner ticks under placed towers and megaliths",
+        "Clamp fwidth curvature edge-wear intensity and normal-map strength on metallic surfaces while lifting dark-iron albedo floor to #222630 so Bombard barrel curvature shades smoothly without sparkle noise",
+        "Dial back BUILD ghost luminance/opacity by 35% with crisp Fresnel edge outline so the carved tower interior and ground texture stay readable beneath the range indicator",
+        "Sharpen close-up flagstone normal strength and blend subtle pebble grit, hairline cracks, and damp roughness puddles (roughness 0.22-0.32) for tactile close-up relief"
+      ],
+      "tags": [
+        "round5",
+        "threejs",
+        "wave2",
+        "closeup",
+        "lighting",
+        "sparkle"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.728Z",
+      "delta": 4
+    },
+    {
+      "id": "CRIT-025",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/v6_combat_390.png",
+      "round": 5,
+      "axes": {
+        "silhouette_craft": 15,
+        "material_lighting": 14,
+        "world_cohesion": 14,
+        "clarity_readability": 16,
+        "aaa_wow_factor": 14
+      },
+      "total_score": 73,
+      "grade": "C",
+      "verdict": "HOLD",
+      "summary": "Massive mobile leap (64->73, C): dev badges removed, crisp balanced resource/button bar, awesome 5-card 3x3 icon dock, and flickering brazier flames transform usability, held below B/A by loud Voronoi north magma wall, white rock coasters, and missing live combat FX.",
+      "defects": [
+        "Loud bright Voronoi magma crack-net wallpaper stretches high across the top ~20% of the mobile portrait viewport, overpowering the twin North Flues and actual lane threats",
+        "All four Basalt Megaliths sit on glaring bright pale-cyan white square coaster pads that pop loudly against the calm mid-grey slate highland floor",
+        "Flanking dark basalt cliff blocks crush into near-black silhouettes topped by flat pasted pale-blue ice caps, while center BUILD ghost reads overly washed bright mint-white",
+        "Captured mobile frame shows zero active combat projectiles, muzzle flashes, sparks, or drifting canyon ember motes across the combat pass"
+      ],
+      "fixes": [
+        "Darken and dial back the northern Voronoi magma wallpaper height/emissive by ~50%, framing the upper portrait ridge with moody recessed crags and subtle cool fog so North Flues lead the eye",
+        "Eliminate bright white-cyan square pads beneath all four Basalt Megaliths in favor of soft dark contact AO shadows and faint recessed rune bevels",
+        "Lift dark cliff shadow albedo above #1e222d, feather snow/ice caps softly down angled slopes, and tone down BUILD ghost brightness to expose underlying stone grain",
+        "Ensure lively continuous combat VFX (bolt tracer arcs, cannon smoke flashes, subtle rising brazier ember trails, and gentle mist drift) punctuate mobile gameplay frames"
+      ],
+      "tags": [
+        "round5",
+        "threejs",
+        "wave2",
+        "mobile",
+        "hud",
+        "vfx"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.794Z",
+      "delta": 9
+    },
+    {
+      "id": "CRIT-026",
+      "critic": "critic-silhouette",
+      "asset_id": "forts_landmarks_12",
+      "image_path": "renders/v6_forts_landmarks_12.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 13,
+        "world_cohesion": 16,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 78,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Extraordinary Wave 2 sculpt jump (50->78, B): all 12 forts and landmarks look genuinely heroic (recessed Bombard bore, claw-cage Oculum, iron-strapped Cairn, layered Brinewell), blocked from 88+ strictly by glittery fwidth sparkle noise and crushed black metal.",
+      "defects": [
+        "Dark metallic surfaces on Slag-Bombard rim, Tide-Cauldron body, Arc-Crown base, and Obsidian Oculum shaft show busy glittery TV-static sparkle noise caused by fwidth curvature edge-wear compounding normal-map aliasing",
+        "Obsidian Oculum upper shaft crushes almost pure #020206 black above its magenta plinth ring, obscuring its sculpted four talon claws and bronze iris bezel",
+        "Ink outline thickness reads slightly heavy and uneven along inner basalt facets of Dry-Stacked Cairn, Brinewell rim, and Basalt Megalith compared to sleek edges on Crowbow",
+        "Keystone Cairn floating gold diamond and Quartz-Lance amethyst crystal lack subtle internal facet gradient depth, reading slightly flat against highly textured ironwork"
+      ],
+      "fixes": [
+        "Smooth/attenuate fwidth curvature edge-wear using mip-filtered normals or lowered gain (0.45-0.65x) and reduce metal_stone normalScale on small high-contrast bevels to eliminate glittery pixel sparkle",
+        "Lift dark obsidian/iron albedo floor to #222532 and add stronger cool moonlit rim bounce so Obsidian Oculum's four talons, Arc-Crown struts, and Bombard iron chassis read cleanly",
+        "Normalize screen-space inverted-hull outline thickness (slightly thinner ~0.65-0.8x on rock landmarks) so silhouettes stay crisp without chunky black ink banding",
+        "Add subtle vertical core-to-tip emissive gradient and specular facet glint inside Keystone Cairn's crystal and Quartz-Lance's amethyst shard"
+      ],
+      "tags": [
+        "round2",
+        "3d-models",
+        "wave2",
+        "forts",
+        "sparkle",
+        "ao"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.852Z",
+      "delta": 28
+    },
+    {
+      "id": "CRIT-027",
+      "critic": "critic-silhouette",
+      "asset_id": "creeps_act12",
+      "image_path": "renders/v6_creeps_act12.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 14,
+        "world_cohesion": 17,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 80,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Biggest glow-up in Cairnfall history (40->80, B): Briar-Maw bark-thorn overhaul, Cinder-Kite raptor feathers, and armored obsidian Slag-Mite look awesome, held 5 pts shy of A strictly by Rivet-Bulwark crushed black shield and glittery metal/chitin sparkle.",
+      "defects": [
+        "Rivet-Bulwark front shield crushes nearly pure #030407 black speckled with harsh glittery white pixel noise, and Slag-Mite chitin carapace breaks up into busy specular sparkle dots",
+        "Briar-Maw torso and arm olive-green skin reads noticeably smoother and flatter than its richly carved bark pauldrons, curved thorn horns, and stone war-club",
+        "Scree-Runner, Ash-Hound, and Censer-Bearer still show tiny rounded bead-dot eyes that look slightly softer and less menacing than Briar-Maw and Rivet-Bulwark slit visors"
+      ],
+      "fixes": [
+        "Lift Rivet-Bulwark dark-iron albedo to #232732, soften fwidth edge-wear gain on curved metal/chitin, and slightly raise minimum roughness (0.36-0.44) on Slag-Mite to replace glitter noise with broad clean specular sheen",
+        "Deepen fibrous bark/muscle normal relief and subtle dark-moss cavity AO gradient across Briar-Maw chest, shoulders, and forearms to match its heroic sculpted armor plates",
+        "Narrow recessed glowing eye geometry slightly on Scree-Runner, Ash-Hound, and Censer-Bearer beneath angled brow ridges for fiercer cohesive dark-fantasy menace"
+      ],
+      "tags": [
+        "round2",
+        "3d-models",
+        "wave2",
+        "creeps",
+        "act12",
+        "sparkle"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.907Z",
+      "delta": 40
+    },
+    {
+      "id": "CRIT-028",
+      "critic": "critic-lighting",
+      "asset_id": "creeps_act34_boss",
+      "image_path": "renders/v6_creeps_act34_boss.png",
+      "round": 2,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 12,
+        "world_cohesion": 16,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 77,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Menacing WotLK raid-boss silhouettes leap +35 pts (42->77, B), held solidly below 87+ A by the worst dark-metal TV-static sparkle noise and crushed #030306 black clipping across Furnace-Titan, Obsidian Overlord, and Glass-Harrier.",
+      "defects": [
+        "Furnace-Titan chest plate, Obsidian Overlord ribcage/arms, Glass-Harrier wings, and Ember-Brood chitin legs exhibit intense glittery TV-static sparkle noise from fwidth edge-wear compounding high organic_chitin normalScale on dark metals",
+        "Shadowed iron flanks of Obsidian Overlord, Ash-Lich lower robe, Furnace-Titan exhaust stacks, and Slag-Reaver blade face crush straight to near-pure #030306 black, swallowing beveled detail",
+        "Ember-Brood glowing abdomen reads slightly flat salmon-orange without dark-to-molten-amber subsurface gradient, while Gargolith stone torso looks pale matte clay beside hyper-glossy metal peers"
+      ],
+      "fixes": [
+        "Dial organic_chitin normalScale down (0.32-0.45), soften fwidth curvature edge-wear with smoothstep clamping plus lower gain (0.45x), and raise minimum roughness on dark alloys to 0.34-0.46 to yield broad brushed WotLK steel highlights instead of glitter static",
+        "Raise dark obsidian/iron albedo floor to #222634 with crisp cool steel-blue rim light so Obsidian Overlord, Furnace-Titan, and Ash-Lich silhouette armor reads effortlessly from all angles",
+        "Deepen Ember-Brood abdomen with dark charred chitin seam ribs around a crimson-to-amber molten core, and enrich Gargolith stone ribs with darker volcanic crevice AO and warm glowing iron grate bounce"
+      ],
+      "tags": [
+        "round2",
+        "3d-models",
+        "wave2",
+        "creeps",
+        "act34",
+        "boss",
+        "sparkle"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:09:29.960Z",
+      "delta": 35
+    },
+    {
+      "id": "CRIT-029",
+      "critic": "critic-silhouette",
+      "asset_id": "forts_landmarks_12",
+      "image_path": "renders/v7_forts_landmarks_12.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 18,
+        "material_lighting": 18,
+        "world_cohesion": 18,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 89,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Wave 3 v6 silky Fresnel shader + dark toe lift launches all 12 forts and landmarks cleanly into Studio Benchmark (78->89, A): zero sparkle noise, Obsidian Oculum talon cage fully legible, brushed gunmetal and warm brass unify the entire set.",
+      "defects": [
+        "Dry-Stacked Cairn and Basalt Megalith rock surfaces sit slightly pale matte grey relative to the darker basalt gorge walls in live combat framing",
+        "Keystone Cairn floating gold diamond and Quartz-Lance amethyst shard show relatively uniform flat emissive faces compared to the finely brushed ironwork cradling them"
+      ],
+      "fixes": [
+        "Add a subtle dark-slate soot gradient toward the lower stone base courses of Dry-Stacked Cairn and Basalt Megalith for deeper live-scene grounding",
+        "Give Keystone Cairn and Quartz-Lance crystals subtle vertical core-to-tip emissive gradients with crisp specular facet highlights"
+      ],
+      "tags": [
+        "round3",
+        "3d-models",
+        "wave3",
+        "forts",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.052Z",
+      "delta": 11
+    },
+    {
+      "id": "CRIT-030",
+      "critic": "critic-silhouette",
+      "asset_id": "creeps_act12",
+      "image_path": "renders/v7_creeps_act12.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 18,
+        "material_lighting": 18,
+        "world_cohesion": 18,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 89,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Studio Benchmark achieved (80->89, A): Rivet-Bulwark steel shield and Slag-Mite carapace now display silky hammered Warcraft sheen with zero TV-static glitter or crushed black shadows across all 8 Act I-II raiders.",
+      "defects": [
+        "Censer-Bearer plum robe and Briar-Maw olive skin lift slightly pastel under the global gunmetal dark toe lift compared to darker recessed cloth folds and bark armor",
+        "Scree-Runner, Ash-Hound, and Censer-Bearer still retain small round bead-dot eyes that look slightly softer than the sharper recessed visors on Briar-Maw and Rivet-Bulwark"
+      ],
+      "fixes": [
+        "Bias dark toe lift slightly lower on matte fabric and organic skin materials so Censer-Bearer robe creases and Briar-Maw torso retain rich saturated shadow depth",
+        "Taper glowing eye geometry slightly beneath angled brow ridges on Scree-Runner, Ash-Hound, and Censer-Bearer for tighter stylistic consistency"
+      ],
+      "tags": [
+        "round3",
+        "3d-models",
+        "wave3",
+        "creeps",
+        "act12",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.107Z",
+      "delta": 9
+    },
+    {
+      "id": "CRIT-031",
+      "critic": "critic-lighting",
+      "asset_id": "creeps_act34_boss",
+      "image_path": "renders/v7_creeps_act34_boss.png",
+      "round": 3,
+      "axes": {
+        "silhouette_craft": 18,
+        "material_lighting": 18,
+        "world_cohesion": 17,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 88,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Spectacular shader turnaround clears Studio Benchmark (77->88, A): ALL glittery TV-static sparkle noise is dead across Furnace-Titan, Obsidian Overlord, Glass-Harrier, and Ember-Brood, revealing crisp WotLK brushed gunmetal and burnished brass.",
+      "defects": [
+        "Ember-Brood abdomen cavity still reads slightly flat glowing coral-salmon inside its iron rib straps without a darker charred-edge to molten-amber subsurface gradient",
+        "Gargolith stone torso reads cleaner and paler matte grey next to the richly burnished gunmetal alloys and warm gold trims of the other seven Act III-IV bosses"
+      ],
+      "fixes": [
+        "Deepen Ember-Brood abdomen core with dark-crimson edge falloff framing a narrow bright amber molten center band for richer organic depth",
+        "Add subtle soot-darkened crevice AO and faint warm furnace bounce wrapping onto Gargolith stone chest ribs and inner shoulder bevels"
+      ],
+      "tags": [
+        "round3",
+        "3d-models",
+        "wave3",
+        "creeps",
+        "act34",
+        "boss",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.174Z",
+      "delta": 11
+    },
+    {
+      "id": "CRIT-032",
+      "critic": "critic-ui-ux",
+      "asset_id": "modal_start_1440",
+      "image_path": "renders/v7_start_modal_1440.png",
+      "round": 5,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 17,
+        "world_cohesion": 18,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 87,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Start modal hits Studio Benchmark (82->87, A): orphan Order wrap eliminated, bottom banner vignette blends seamlessly into the riveted brass diamond divider, and hammered-slate cross-hatch sheen elevates all 4 Rim Order plaques.",
+      "defects": [
+        "Key art banner side edges still show subtle thin dark vertical margins beside the rounded outer frame border before meeting the brushed-brass bottom rule",
+        "Resting state of the four Rim Order plaques shows identical dark fill contrast until hovered, with minimal ambient Order-color atmospheric vignette behind each circular crest"
+      ],
+      "fixes": [
+        "Extend banner image edge bleed 2px with a faint dark inner-shadow border so left and right flanks seat cleanly into the riveted antique-brass frame",
+        "Add a subtle low-opacity radial glow halo behind each circular Order crest at rest (cyan, blue-teal, emerald, smoky amethyst) for instant faction signature"
+      ],
+      "tags": [
+        "round5",
+        "ui",
+        "modal",
+        "brass",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.227Z",
+      "delta": 5
+    },
+    {
+      "id": "CRIT-033",
+      "critic": "critic-lighting",
+      "asset_id": "arena_closeup_1440",
+      "image_path": "renders/v7_closeup_1440.png",
+      "round": 6,
+      "axes": {
+        "silhouette_craft": 18,
+        "material_lighting": 17,
+        "world_cohesion": 16,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 86,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Close-up crosses Studio Benchmark (78->86, A): silky brushed gunmetal Crowbow and Slag-Bombard, golden impact shockwave, clean dev-free HUD, and softened BUILD ghost shine; minor pale corner brackets and velvety floor leave room for S.",
+      "defects": [
+        "Thin pale-cyan corner bracket ticks protruding around Crowbow and Slag-Bombard octagonal plinths remain slightly bright relative to the dark weathered stone paving beneath them",
+        "Gridless center slate surface reads slightly velvety and uniform at close-up zoom lacking sparse hairline cracks, subtle gravel grit, and damp specular puddle breakup"
+      ],
+      "fixes": [
+        "Lower placed-tower footprint corner tick alpha and desaturate toward muted iron-slate so active towers ground cleanly without neon-white corner marks",
+        "Layer subtle close-up micro-normal grit, sparse hairline rock cracks, and faint damp roughness puddle patches (roughness 0.24-0.36) around high-traffic lanes"
+      ],
+      "tags": [
+        "round6",
+        "threejs",
+        "wave3",
+        "closeup",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.289Z",
+      "delta": 8
+    },
+    {
+      "id": "CRIT-034",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/v7_combat_1440.png",
+      "round": 6,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 16,
+        "world_cohesion": 16,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 16
+      },
+      "total_score": 83,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Strong climb to 83/100 (76->83, B, 2 pts shy of A): dev pills gone, white rock coasters dead, lifted gunmetal rocks/cliffs, silky Crowbow/Bombard, and muted frost impress, held just shy of 85 by flat bare center pass, dark cliff pockets, and sparse VFX.",
+      "defects": [
+        "Broad pale-grey center courtyard reads noticeably smooth and barren between the twin North Flues and Keystone Cairn, lacking sparse hairline cracks, ash drifts, scorch marks, or pebble tufts",
+        "Outer vertical cliff pockets on the far-left and far-right basalt flanks drop into deep near-black shadow wells, and the north chasm backwall still shows a slightly uniform orange Voronoi crack-net band",
+        "Right sidebar cards and control buttons retain plain matte flat fills lacking the subtle hammered-slate texture and brass rivet sheen achieved on the start modal",
+        "Captured full-pass combat frame displays zero mid-flight projectile streaks, muzzle smoke, or drifting ember motes across the central pass"
+      ],
+      "fixes": [
+        "Scatter 10-14 restrained non-grid terrain decals (hairline fractures, subtle soot/scorch halos near North Flues and Keystone, pebble clusters, and faint damp patches) across the central slate pass",
+        "Lift deepest cliff-crevice ambient fill slightly and layer soft drifting cool steel-blue canyon mist along the north backwall to break up the repeating orange Voronoi vein pattern",
+        "Bring subtle slate grain and delicate warm-brass top-edge highlight styling from modal_start_1440 into the right-side tower dock and Wave CTA button",
+        "Ensure active combat captures feature glowing bolt streaks, subtle muzzle flashes, and gentle drifting brazier ember motes for living diorama energy"
+      ],
+      "tags": [
+        "round6",
+        "threejs",
+        "wave3",
+        "environment",
+        "plateau"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.350Z",
+      "delta": 7
+    },
+    {
+      "id": "CRIT-035",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/v7_combat_390.png",
+      "round": 6,
+      "axes": {
+        "silhouette_craft": 16,
+        "material_lighting": 16,
+        "world_cohesion": 15,
+        "clarity_readability": 17,
+        "aaa_wow_factor": 15
+      },
+      "total_score": 79,
+      "grade": "B",
+      "verdict": "HOLD",
+      "summary": "Clean mobile glow-up (73->79, B, 6 pts shy of A): rock coasters eliminated, silky gunmetal Bombard, balanced dev-free HUD, and crisp Build/Cancel dock shine, held below 85 by missing live combat VFX, loud tall Voronoi north wall, and bare center slate.",
+      "defects": [
+        "Captured mobile combat frame shows zero mid-flight projectiles, zero muzzle flashes, zero impact rings, zero brine puffs, and zero drifting brazier ember streaks despite creeps marching directly past Slag-Bombard",
+        "Repeating vertical orange Voronoi magma crack-net pattern spans prominently across the upper portrait band directly above both North Flues, competing for focal attention on 390x844",
+        "Wide central slate pass lacks subtle rock crack decals, ash wear, rubble clusters, or damp specular breakup, reading softer and flatter than the crisp surrounding cliffs",
+        "Thin pale-cyan corner bracket ticks around Slag-Bombard's base pad pop slightly brighter than the stone shadow directly beneath it"
+      ],
+      "fixes": [
+        "Capture and verify active mobile combat with live Bombard smoke/shell arc, glowing muzzle flash, ground scorch ring, and drifting brazier ember motes across the portrait pass",
+        "Break up the northern Voronoi vein band with overlapping dark basalt ridge silhouettes and soft rising cool blue-grey mist plumes so twin North Flues command the upper focal zone",
+        "Add subtle hairline rock cracks, faint ash smudges near spawn gates, and micro-pebble grit across the central pass to match close-up craft at mobile zoom",
+        "Mute placed-tower footprint corner ticks to subtle iron-slate tones so towers seat seamlessly onto the dark weathered highland pass"
+      ],
+      "tags": [
+        "round6",
+        "threejs",
+        "wave3",
+        "mobile",
+        "vfx",
+        "plateau"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:17:37.407Z",
+      "delta": 6
+    },
+    {
+      "id": "CRIT-036",
+      "critic": "critic-environment",
+      "asset_id": "arena_combat_1440",
+      "image_path": "renders/v8_combat_1440_b.png",
+      "round": 7,
+      "axes": {
+        "silhouette_craft": 18,
+        "material_lighting": 17,
+        "world_cohesion": 18,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 88,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Wave 4 closes the desktop pass cleanly into Studio Benchmark (83->88, A): stepped basalt north ridges push lava fissures deep, 14 non-grid decals enrich the slate pass, hammered-brass sidebar unifies the frame, and live shockwave VFX brings the diorama to life.",
+      "defects": [
+        "Outer recessed crevices along the far-left and far-right basalt cliff flanks drop slightly darker than the mid-slate courtyard, losing subtle internal rock strata separation",
+        "Procedural hairline crack decals near the central lane read slightly soft-edged and organic-squiggly at close-up zoom compared to crisp faceted basalt geometry around the perimeter"
+      ],
+      "fixes": [
+        "Lift far-outer cliff crevice ambient bounce slightly (cool slate fill) so deep lateral folds reveal subtle stratified basalt planes",
+        "Sharpen crack decal alpha edges with linear rock-fracture masks and slightly reduce branch curl so ground cracks match the angular volcanic slate aesthetic"
+      ],
+      "tags": [
+        "round7",
+        "threejs",
+        "wave4",
+        "environment",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:22:15.243Z",
+      "delta": 5
+    },
+    {
+      "id": "CRIT-037",
+      "critic": "critic-vfx-juice",
+      "asset_id": "arena_combat_390",
+      "image_path": "renders/v8_combat_390.png",
+      "round": 7,
+      "axes": {
+        "silhouette_craft": 17,
+        "material_lighting": 17,
+        "world_cohesion": 17,
+        "clarity_readability": 18,
+        "aaa_wow_factor": 17
+      },
+      "total_score": 86,
+      "grade": "A",
+      "verdict": "PASS",
+      "summary": "Mobile portrait hits Studio Benchmark (79->86, A): live multi-ring golden shockwave, bright impact flash, smoke puff, and +4s kill pops verify real combat juice across both v8 frames, framed by stepped north basalt ridges and a hammered-brass mobile dock.",
+      "defects": [
+        "Simultaneous +4s floating kill popups and damaged creep health bar overlap slightly inside the center Bombard blast radius when two creeps die on closely spaced frames",
+        "Thin remaining orange Voronoi magma glow visible between the stepped north ridge silhouettes repeats slightly symmetrically at portrait top zoom"
+      ],
+      "fixes": [
+        "Stagger concurrent floating +4s popup spawn offsets slightly left/right and upward by index so multi-kill rewards never collide over damaged health bars",
+        "Vary north rift glow brightness asymmetrically between the left and right gorge gaps for natural volcanic depth"
+      ],
+      "tags": [
+        "round7",
+        "threejs",
+        "wave4",
+        "mobile",
+        "vfx",
+        "studio-benchmark"
+      ],
+      "penalty": null,
+      "createdAt": "2026-12-22T11:22:15.312Z",
+      "delta": 7
+    }
+  ]
+}

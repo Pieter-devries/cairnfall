@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CairnfallGameplayCritiqueReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "critic",
+    "system_id",
+    "evidence",
+    "round",
+    "axes",
+    "total_score",
+    "grade",
+    "verdict",
+    "summary",
+    "defects",
+    "fixes",
+    "tags",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^GAME-[0-9]{3,}$"
+    },
+    "critic": {
+      "type": "string",
+      "enum": [
+        "critic-fun",
+        "critic-brutality",
+        "critic-mazing",
+        "critic-synergy",
+        "critic-multiplayer"
+      ]
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 2,
+      "pattern": "^[a-z0-9][a-z0-9_.:/-]*$"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fun_addiction",
+        "brutality_tension",
+        "mazing_depth",
+        "synergy_wackiness",
+        "multiplayer_replay"
+      ],
+      "properties": {
+        "fun_addiction": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "brutality_tension": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "mazing_depth": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "synergy_wackiness": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "multiplayer_replay": { "type": "integer", "minimum": 0, "maximum": 20 }
+      }
+    },
+    "total_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "grade": {
+      "type": "string",
+      "enum": ["F", "D", "C", "B", "A", "S"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["REJECT", "REWORK", "HOLD", "PASS", "LEGENDARY"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 15
+    },
+    "defects": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 15 }
+    },
+    "fixes": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 15 }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "delta": {
+      "type": ["integer", "null"]
+    },
+    "penalty": {
+      "type": ["string", "null"],
+      "enum": ["vague", "duplicate", null]
+    },
+    "model": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  }
+}

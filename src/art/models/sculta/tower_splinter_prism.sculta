@@ -1,0 +1,70 @@
+# Cairnfall WC3/WotLK Hero Fort - Splinter Prism (Black-Glass Fast Obsidian Gimbal Needle)
+# Floating tilted obsidian needle prism inside split antique-gold gimbal cradle with magenta focus facet
+units("m")
+smooth(38)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Sharp faceted hexagonal obsidian plinth (stationary base <= 0.36)
+plinth = loft([
+    (0.0, poly(6, 0.44, 0)),
+    (0.10, poly(6, 0.41, 0)),
+    (0.18, poly(6, 0.32, 0)),
+    (0.28, poly(6, 0.26, 30)),
+  ])
+  | bevel("top_rim", 0.012, segs=1)
+  | flat()
+  | mat("obsidian_glass", color=(0.20, 0.18, 0.28), metallic=0.60, roughness=0.14)
+  | vcolor(low=(0.50, 0.48, 0.60), high=(1.14, 1.10, 1.20), axis=z, ao=0.62, multiply=true)
+
+gold_collar = torus(0.285, 0.022, segs=22, rings=8)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.24)
+
+# Twin sweeping Precursor antique-gold cradle arcs locking directly into outer gimbal
+_arc = bezier([(0.24, 0.0, 0.22), (0.37, 0.0, 0.52), (0.35, 0.0, 0.76), (0.28, 0.0, 0.84)], segs=12)
+cradle_l = sweep(poly(6, 0.038), _arc, scale_end=0.72) | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20) | vcolor(low=(0.56,0.50,0.42), high=(1.14,1.08,1.00), axis=z, ao=0.64, multiply=true) | rot(0, 0, 90)
+cradle_r = sweep(poly(6, 0.038), _arc, scale_end=0.72) | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20) | vcolor(low=(0.56,0.50,0.42), high=(1.14,1.08,1.00), axis=z, ao=0.64, multiply=true) | rot(0, 0, -90)
+trun_l = sphere(0.044, segs=8, rings=6) | mat("weathered_brass", color=(0.90, 0.72, 0.36), metallic=0.90, roughness=0.18) | move(0.0, 0.28, 0.84)
+trun_r = sphere(0.044, segs=8, rings=6) | mat("weathered_brass", color=(0.90, 0.72, 0.36), metallic=0.90, roughness=0.18) | move(0.0, -0.28, 0.84)
+
+# Outer split golden gimbal ring tilted around the prism waist
+gimbal_outer = torus(0.28, 0.022, segs=24, rings=8)
+  | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | rot(24, -18, 0) | move(0, 0, 0.84)
+
+# Inner gold ring framing the prism cross-axis
+gimbal_inner = torus(0.20, 0.017, segs=20, rings=6)
+  | mat("oxidized_copper", color=(0.76, 0.50, 0.28), metallic=0.86, roughness=0.22)
+  | rot(-28, 22, 35) | move(0, 0, 0.84)
+
+# Floating tilted faceted void-black obsidian needle prism aiming +X & skyward
+needle = revolve([
+    (0.0, -0.48), (0.018, -0.44), (0.135, -0.08), (0.140, 0.06),
+    (0.018, 0.52), (0.0, 0.56)
+  ], segs=4)
+  | flat()
+  | mat("obsidian_glass", color=(0.24, 0.21, 0.36), metallic=0.66, roughness=0.09)
+  | vcolor(low=(0.56, 0.52, 0.68), high=(1.18, 1.12, 1.26), axis=z, ao=0.64, multiply=true)
+  | rot(0, 68, 0) | move(0.04, 0, 0.86)
+
+# Glowing magenta-violet focus facet diamond hovering at the needle's forward tip
+focus_gem = revolve([
+    (0.0, 0.0), (0.014, 0.02), (0.088, 0.14), (0.014, 0.26), (0.0, 0.28)
+  ], segs=6)
+  | flat()
+  | mat("glass_magenta", color=(0.86, 0.28, 0.72), metallic=0.22, roughness=0.06, emissive=(0.84, 0.20, 0.68))
+  | vcolor(low=(0.64, 0.46, 0.64), high=(1.18, 1.06, 1.22), axis=z, ao=0.66, multiply=true)
+  | rot(0, 68, 0) | move(0.46, 0, 1.03)
+
+# Two flanking hovering obsidian splinter fins spaced cleanly outside gimbal
+_fin = loft([(0.0, poly(4, 0.022, 45)), (0.15, poly(4, 0.056, 45)), (0.34, poly(4, 0.012, 45))])
+fin_l = _fin | flat() | mat("obsidian_glass", color=(0.24, 0.22, 0.36), metallic=0.64, roughness=0.10) | rot(0, 68, 0) | move(-0.18, 0.28, 0.90)
+fin_r = _fin | flat() | mat("obsidian_glass", color=(0.24, 0.22, 0.36), metallic=0.64, roughness=0.10) | rot(0, 68, 0) | move(-0.18, -0.28, 0.90)
+
+# Base rune-lit magenta anchor ring
+rune_base = torus(0.32, 0.016, segs=20, rings=6)
+  | mat("glass_magenta", color=(0.76, 0.24, 0.64), metallic=0.24, roughness=0.14, emissive=(0.72, 0.16, 0.56))
+  | move(0, 0, 0.18)

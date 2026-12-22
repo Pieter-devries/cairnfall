@@ -1,0 +1,74 @@
+# Cairnfall WC3/WotLK Hero Fort - Tide-Cauldron (Drowned Oath Hero Cistern)
+# Wave 2 Polish: Full vcolor AO, stepped abyssal teal->cyan brine depth, verdigris manifolds, riveted iron straps
+units("m")
+smooth(44)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Monumental stepped octagonal basalt foundation w/ rich bottom->top AO
+base = loft([
+    (0.0, poly(8, 0.46, 22.5)),
+    (0.12, poly(8, 0.44, 22.5)),
+    (0.17, poly(8, 0.40, 22.5)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.29, 0.34), metallic=0.12, roughness=0.78)
+  | vcolor(low=(0.46, 0.44, 0.48), high=(1.10, 1.06, 1.02), axis=z, ao=0.62, multiply=true)
+
+# Lathe-turned double-tiered carved iron caldera cauldron body
+cauldron = revolve([
+    (0.0, 0.14), (0.38, 0.14), (0.43, 0.24), (0.42, 0.36),
+    (0.39, 0.42), (0.46, 0.50), (0.46, 0.60), (0.42, 0.64),
+    (0.35, 0.64), (0.32, 0.58), (0.30, 0.44), (0.0, 0.44)
+  ], segs=22)
+  | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.82, roughness=0.34)
+  | vcolor(low=(0.48, 0.46, 0.50), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+
+hoop_mid = torus(0.428, 0.024, segs=24, rings=8) | mat("weathered_brass", color=(0.80, 0.62, 0.28), metallic=0.88, roughness=0.24) | vcolor(low=(0.56,0.50,0.40), high=(1.10,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(0, 0, 0.34)
+hoop_top = torus(0.458, 0.025, segs=24, rings=8) | mat("cast_iron", color=(0.34, 0.32, 0.34), metallic=0.86, roughness=0.28) | vcolor(low=(0.54,0.52,0.56), high=(1.12,1.08,1.04), axis=z, ao=0.66, multiply=true) | move(0, 0, 0.56)
+
+# Four sweeping arched verdigris-bronze manifold buttress pipes w/ vcolor AO
+_p_a = bezier([(0.44, 0.0, 0.12), (0.52, 0.0, 0.36), (0.49, 0.0, 0.64), (0.38, 0.0, 0.69), (0.31, 0.0, 0.60)], segs=14)
+pipe_a = sweep(poly(8, 0.046), _p_a, scale_end=0.84) | mat("verdigris_bronze", color=(0.30, 0.50, 0.44), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.10,1.10,1.04), axis=z, ao=0.64, multiply=true) | rot(0, 0, 45)
+pipe_b = sweep(poly(8, 0.046), _p_a, scale_end=0.84) | mat("verdigris_bronze", color=(0.30, 0.50, 0.44), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.10,1.10,1.04), axis=z, ao=0.64, multiply=true) | rot(0, 0, 135)
+pipe_c = sweep(poly(8, 0.046), _p_a, scale_end=0.84) | mat("verdigris_bronze", color=(0.30, 0.50, 0.44), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.10,1.10,1.04), axis=z, ao=0.64, multiply=true) | rot(0, 0, 225)
+pipe_d = sweep(poly(8, 0.046), _p_a, scale_end=0.84) | mat("verdigris_bronze", color=(0.30, 0.50, 0.44), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.10,1.10,1.04), axis=z, ao=0.64, multiply=true) | rot(0, 0, 315)
+
+elb_a = sphere(0.058, segs=8, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(0.32, 0.32, 0.645)
+elb_b = sphere(0.058, segs=8, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(-0.32, 0.32, 0.645)
+elb_c = sphere(0.058, segs=8, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(-0.32, -0.32, 0.645)
+elb_d = sphere(0.058, segs=8, rings=6) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(0.32, -0.32, 0.645)
+
+# Front ornate brass pressure gauge dial (+X) w/ indicator needle bar
+gauge_neck = cyl(0.028, 0.14, segs=8, axis="x") | mat("verdigris_bronze", color=(0.32, 0.52, 0.46), metallic=0.74, roughness=0.34) | move(0.45, 0, 0.42)
+gauge_bezel = torus(0.084, 0.019, segs=16, rings=6) | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20) | rot(0, 90, 0) | move(0.51, 0, 0.45)
+gauge_face = cyl(0.072, 0.030, segs=14, axis="x") | mat("brine_core", color=(0.24, 0.78, 0.84), metallic=0.14, roughness=0.14, emissive=(0.12, 0.62, 0.74)) | move(0.50, 0, 0.45)
+
+# Stepped abyssal-teal -> luminous cyan churning brine surface (NO flat sticker disc!)
+pool_rim = torus(0.336, 0.030, segs=22, rings=8)
+  | mat("verdigris_rim", color=(0.12, 0.46, 0.50), metallic=0.18, roughness=0.16, emissive=(0.08, 0.38, 0.46))
+  | move(0, 0, 0.58)
+
+pool_outer = revolve([(0.0, 0.535), (0.348, 0.535), (0.325, 0.582), (0.20, 0.590), (0.0, 0.582)], segs=22)
+  | mat("brine_deep", color=(0.10, 0.58, 0.64), metallic=0.12, roughness=0.06, emissive=(0.10, 0.54, 0.66))
+  | vcolor(low=(0.48, 0.64, 0.68), high=(1.12, 1.10, 1.08), axis=z, ao=0.66, multiply=true)
+
+pool_ripple = torus(0.185, 0.018, segs=20, rings=6)
+  | mat("brine_core", color=(0.30, 0.90, 0.92), metallic=0.08, roughness=0.05, emissive=(0.20, 0.86, 0.96))
+  | move(0, 0, 0.592)
+
+pool_core = sphere(0.10, segs=12, rings=8)
+  | scale(1.0, 1.0, 0.38)
+  | mat("brine_core", color=(0.36, 0.96, 0.96), metallic=0.08, roughness=0.04, emissive=(0.24, 0.92, 1.00))
+  | move(0, 0, 0.592)
+
+# Low weathered salt-mineral crust shelves along rear lip
+shelf_a = loft([(0.60, poly(6, 0.095)), (0.68, poly(6, 0.072, 14)), (0.75, poly(6, 0.030, 28))])
+  | mat("salt_crust", color=(0.40, 0.78, 0.82), metallic=0.18, roughness=0.20, emissive=(0.12, 0.54, 0.64))
+  | vcolor(low=(0.56, 0.66, 0.70), high=(1.10, 1.08, 1.06), axis=z, ao=0.66, multiply=true)
+  | move(-0.34, 0.14, 0.0)
+
+shelf_b = loft([(0.60, poly(5, 0.085)), (0.67, poly(5, 0.064, 18)), (0.73, poly(5, 0.026, 32))])
+  | mat("salt_crust", color=(0.40, 0.78, 0.82), metallic=0.18, roughness=0.20, emissive=(0.12, 0.54, 0.64))
+  | vcolor(low=(0.56, 0.66, 0.70), high=(1.10, 1.08, 1.06), axis=z, ao=0.66, multiply=true)
+  | move(-0.34, -0.14, 0.0)

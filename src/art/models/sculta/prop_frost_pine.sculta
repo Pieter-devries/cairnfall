@@ -1,0 +1,41 @@
+# Cairnfall WC3/WotLK Hero Landmark - Dry-Stacked Stone Cairn (zero pine, zero snow)
+# Wave 2 Polish: Full vcolor AO, wrought-iron vertical strapwork, riveted brass collar, carved finial
+units("m")
+smooth(36)
+
+def stone_poly(n, rx, ry, rot_deg=0) = [
+    ((rx * (0.90 + 0.12*sin(i*2.1)))*cos((i*360/n + rot_deg)*pi/180),
+     (ry * (0.90 + 0.12*cos(i*1.9)))*sin((i*360/n + rot_deg)*pi/180))
+    for i in range(n)
+  ]
+
+# 9 irregular chiseled weathered limestone fieldstone courses w/ deep crevice AO
+slab_0 = loft([(0.0, stone_poly(8, 0.37, 0.34, 8)), (0.11, stone_poly(8, 0.33, 0.30, 14))]) | bevel("top_rim", 0.020, segs=1) | mat("fieldstone_mid", color=(0.54, 0.52, 0.48), roughness=0.86) | vcolor(low=(0.48,0.46,0.44), high=(1.10,1.06,1.00), axis=z, ao=0.62, multiply=true)
+slab_1 = loft([(0.10, stone_poly(7, 0.31, 0.28, 34)), (0.22, stone_poly(7, 0.29, 0.26, 40))]) | bevel("top_rim", 0.020, segs=1) | mat("fieldstone_light", color=(0.62, 0.60, 0.55), roughness=0.84) | vcolor(low=(0.50,0.48,0.46), high=(1.10,1.06,1.00), axis=z, ao=0.62, multiply=true) | rot(1.5, -1.0, 0) | move(0.015, -0.010, 0)
+slab_2 = loft([(0.21, stone_poly(7, 0.28, 0.26, 66)), (0.33, stone_poly(7, 0.25, 0.23, 72))]) | bevel("top_rim", 0.018, segs=1) | mat("fieldstone_dark", color=(0.46, 0.44, 0.41), roughness=0.88) | vcolor(low=(0.48,0.46,0.44), high=(1.08,1.04,1.00), axis=z, ao=0.62, multiply=true) | rot(-1.2, 1.6, 0) | move(-0.012, 0.012, 0)
+slab_3 = loft([(0.32, stone_poly(6, 0.25, 0.23, 18)), (0.44, stone_poly(6, 0.22, 0.21, 24))]) | bevel("top_rim", 0.018, segs=1) | mat("fieldstone_light", color=(0.62, 0.60, 0.55), roughness=0.84) | vcolor(low=(0.52,0.50,0.46), high=(1.10,1.06,1.00), axis=z, ao=0.62, multiply=true) | rot(1.0, 1.8, 0) | move(0.010, 0.008, 0)
+
+# Wrought-iron vertical strapwork brackets + riveted brass ward collar + recessed ember slits
+strap_a = box(0.46, 0.038, 0.34) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.34) | vcolor(low=(0.52,0.50,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.66, multiply=true) | move(0, 0, 0.50)
+strap_b = box(0.038, 0.46, 0.34) | mat("cast_iron", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.34) | vcolor(low=(0.52,0.50,0.54), high=(1.10,1.06,1.02), axis=z, ao=0.66, multiply=true) | move(0, 0, 0.50)
+
+ward_band = torus(0.225, 0.025, segs=22, rings=8)
+  | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.56, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.50)
+
+hearth_f = box(0.044, 0.11, 0.036) | mat("ember_hearth", color=(0.98, 0.48, 0.14), metallic=0.08, roughness=0.12, emissive=(1.00, 0.44, 0.10)) | move(0.238, 0, 0.50)
+hearth_b = box(0.044, 0.11, 0.036) | mat("ember_hearth", color=(0.98, 0.48, 0.14), metallic=0.08, roughness=0.12, emissive=(1.00, 0.44, 0.10)) | move(-0.238, 0, 0.50)
+hearth_l = box(0.095, 0.044, 0.036) | mat("ember_hearth", color=(0.98, 0.48, 0.14), metallic=0.08, roughness=0.12, emissive=(1.00, 0.44, 0.10)) | move(0, 0.238, 0.50)
+hearth_r = box(0.095, 0.044, 0.036) | mat("ember_hearth", color=(0.98, 0.48, 0.14), metallic=0.08, roughness=0.12, emissive=(1.00, 0.44, 0.10)) | move(0, -0.238, 0.50)
+
+slab_4 = loft([(0.44, stone_poly(7, 0.22, 0.20, 44)), (0.57, stone_poly(7, 0.19, 0.18, 52))]) | bevel("top_rim", 0.018, segs=1) | mat("fieldstone_mid", color=(0.55, 0.53, 0.49), roughness=0.86) | vcolor(low=(0.52,0.50,0.46), high=(1.10,1.06,1.00), axis=z, ao=0.62, multiply=true)
+slab_5 = loft([(0.56, stone_poly(6, 0.195, 0.18, 22)), (0.69, stone_poly(6, 0.17, 0.155, 28))]) | bevel("top_rim", 0.018, segs=1) | mat("fieldstone_dark", color=(0.48, 0.46, 0.43), roughness=0.88) | vcolor(low=(0.54,0.52,0.48), high=(1.10,1.06,1.00), axis=z, ao=0.62, multiply=true) | rot(2.0, -1.5, 0) | move(0.010, -0.008, 0)
+slab_6 = loft([(0.68, stone_poly(7, 0.17, 0.155, 58)), (0.81, stone_poly(7, 0.142, 0.132, 64))]) | bevel("top_rim", 0.016, segs=1) | mat("fieldstone_light", color=(0.64, 0.62, 0.57), roughness=0.84) | vcolor(low=(0.56,0.54,0.50), high=(1.12,1.08,1.02), axis=z, ao=0.62, multiply=true) | rot(-1.8, 1.2, 0) | move(-0.008, 0.008, 0)
+slab_7 = loft([(0.80, stone_poly(6, 0.142, 0.13, 12)), (0.93, stone_poly(6, 0.115, 0.105, 20))]) | bevel("top_rim", 0.014, segs=1) | mat("fieldstone_mid", color=(0.56, 0.54, 0.50), roughness=0.86) | vcolor(low=(0.58,0.56,0.52), high=(1.12,1.08,1.02), axis=z, ao=0.62, multiply=true)
+
+# Sculpted brass-capped cairn finial stone
+capstone = loft([(0.92, stone_poly(5, 0.11, 0.10, 28)), (1.08, stone_poly(5, 0.048, 0.042, 42))]) | bevel("top_rim", 0.012, segs=1) | mat("fieldstone_light", color=(0.66, 0.64, 0.59), roughness=0.84) | vcolor(low=(0.62,0.60,0.56), high=(1.14,1.10,1.04), axis=z, ao=0.62, multiply=true) | rot(5.5, -4.5, 0) | move(0.008, 0.006, 0)
+
+cob_a = loft([(0.0, stone_poly(5, 0.095, 0.075, 10)), (0.07, stone_poly(5, 0.055, 0.042, 22))]) | mat("fieldstone_dark", color=(0.44, 0.42, 0.40), roughness=0.90) | vcolor(low=(0.52,0.50,0.48), high=(1.06,1.04,1.00), axis=z, ao=0.66, multiply=true) | move(0.31, 0.16, 0.0)
+cob_b = loft([(0.0, stone_poly(5, 0.082, 0.068, 42)), (0.06, stone_poly(5, 0.045, 0.036, 54))]) | mat("fieldstone_mid", color=(0.52, 0.50, 0.46), roughness=0.90) | vcolor(low=(0.52,0.50,0.48), high=(1.06,1.04,1.00), axis=z, ao=0.66, multiply=true) | move(-0.28, -0.20, 0.0)

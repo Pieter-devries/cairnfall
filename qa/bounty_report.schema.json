@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrostmaulQABountyLedger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "season", "scoring", "bounties"],
+  "properties": {
+    "version": { "type": "string" },
+    "season": { "type": "integer", "minimum": 1 },
+    "scoring": {
+      "type": "object",
+      "required": ["severity", "bonuses", "penalties"],
+      "properties": {
+        "severity": {
+          "type": "object",
+          "required": ["S0", "S1", "S2", "S3"],
+          "properties": {
+            "S0": { "type": "integer" },
+            "S1": { "type": "integer" },
+            "S2": { "type": "integer" },
+            "S3": { "type": "integer" }
+          }
+        },
+        "bonuses": {
+          "type": "object",
+          "properties": {
+            "first-blood": { "type": "integer" },
+            "poc-test": { "type": "integer" },
+            "lockstep-diff": { "type": "integer" },
+            "cross-dept": { "type": "integer" }
+          }
+        },
+        "penalties": {
+          "type": "object",
+          "properties": {
+            "invalid": { "type": "integer" },
+            "scope-violation": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "bounties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "hunter",
+          "severity",
+          "status",
+          "title",
+          "target",
+          "repro",
+          "tags",
+          "points",
+          "createdAt",
+          "triagedAt",
+          "notes"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^BUG-[0-9]{3,}$" },
+          "hunter": { "type": "string", "pattern": "^qa-[a-z0-9-]+$" },
+          "severity": { "type": "string", "enum": ["S0", "S1", "S2", "S3"] },
+          "status": { "type": "string", "enum": ["submitted", "confirmed", "fixed", "duplicate", "invalid"] },
+          "title": { "type": "string", "minLength": 1 },
+          "target": { "type": "string", "minLength": 1 },
+          "repro": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "points": { "type": "integer" },
+          "createdAt": { "type": "string" },
+          "triagedAt": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

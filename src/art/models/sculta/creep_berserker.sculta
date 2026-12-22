@@ -1,0 +1,169 @@
+# Act III - Arcwinder (REAL Critter Crucible coiled obsidian horned viper!)
+# Faces +X, Z-up, grounded cleanly at z=0. Thick stacked ground coils, flared hooded
+# strike neck with dorsal crest spines, horned snout w/ fangs, segmented bone rattle!
+units("m")
+
+def oct_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 45 * pi / 180), dy + ry * sin(k * 45 * pi / 180))
+  for k in range(8)
+]
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+
+# Outer thick ground coil looping around the base (resting firmly on z=0)
+coil_outer = sweep(oct_ring(0.115, 0.135), bezier([
+  (-0.34, -0.22, 0.14),
+  (-0.44, 0.18, 0.14),
+  (-0.14, 0.44, 0.14),
+  (0.28, 0.34, 0.14),
+  (0.42, -0.02, 0.14),
+  (0.22, -0.34, 0.14),
+  (-0.14, -0.32, 0.15)
+], segs=28), scale_end=0.88)
+  | smooth(52, weighted=true)
+  | mat("obsidian_scale", color=(0.24, 0.30, 0.37), metallic=0.38, roughness=0.42)
+  | vcolor(low=(0.56, 0.62, 0.70), high=(1.14, 1.18, 1.22), axis=z, ao=0.76, multiply=true)
+
+# Inner rising S-body curving smoothly from the ground coils up into the strike neck!
+body_rise = sweep(oct_ring(0.13, 0.12), bezier([
+  (-0.12, -0.22, 0.13),
+  (-0.26, 0.08, 0.24),
+  (-0.12, 0.14, 0.42),
+  (-0.02, 0.02, 0.64),
+  (0.08, 0.0, 0.86),
+  (0.24, 0.0, 0.94)
+], segs=24), scale_end=0.76)
+  | smooth(52, weighted=true)
+  | mat("obsidian_scale", color=(0.25, 0.31, 0.38), metallic=0.40, roughness=0.40)
+  | vcolor(low=(0.58, 0.64, 0.72), high=(1.16, 1.20, 1.24), axis=z, ao=0.76, multiply=true)
+
+# Flared cobra-like ventral belly scales hugging front of rising neck
+belly_plate = sweep(hex_ring(0.038, 0.115), bezier([
+  (0.04, 0.0, 0.30),
+  (0.08, 0.0, 0.52),
+  (0.14, 0.0, 0.72),
+  (0.21, 0.0, 0.87)
+], segs=14), scale_end=0.72)
+  | smooth(48, weighted=true)
+  | mat("belly_slate", color=(0.35, 0.44, 0.52), metallic=0.28, roughness=0.48)
+  | vcolor(low=(0.66, 0.72, 0.78), high=(1.16, 1.20, 1.22), axis=z, ao=0.70, multiply=true)
+
+# Swept spiked dorsal crest scales fanning dramatically behind the strike hood!
+_hood_l = extrude2d([
+  (0.0, 0.0), (0.14, 0.05), (0.16, 0.14), (0.04, 0.18), (-0.10, 0.12), (-0.14, 0.04)
+], -0.022, 0.022)
+  | bevel("all", 0.005, segs=1)
+  | rot(72, -16, 22)
+  | move(0.04, 0.13, 0.74)
+  | smooth(38, weighted=true)
+  | mat("obsidian_scale", color=(0.26, 0.34, 0.42), metallic=0.42, roughness=0.38)
+  | vcolor(low=(0.60, 0.66, 0.74), high=(1.18, 1.22, 1.26), axis=z, ao=0.74, multiply=true)
+hood_flares = _hood_l | mirror(y)
+
+# 6 Swept jagged dorsal hood spines arcing down the back of the neck
+def dspine(dx, dz, len_s, pitch) = (
+  extrude2d([(-0.04, 0.0), (0.05, 0.0), (-0.09, len_s), (-0.13, len_s * 0.55)], -0.018, 0.018)
+  | bevel("all", 0.004, segs=1)
+  | rot(90, pitch, 0)
+  | move(dx, 0.0, dz)
+)
+dorsal_spines = (
+  dspine(0.18, 1.00, 0.15, -18)
+  | add(dspine(0.08, 0.96, 0.17, -28))
+  | add(dspine(-0.01, 0.88, 0.18, -36))
+  | add(dspine(-0.07, 0.77, 0.16, -42))
+  | add(dspine(-0.10, 0.65, 0.14, -48))
+  | add(dspine(-0.11, 0.53, 0.12, -52))
+)
+  | smooth(36, weighted=true)
+  | mat("crest_slate", color=(0.28, 0.38, 0.46), metallic=0.44, roughness=0.36)
+  | vcolor(low=(0.60, 0.68, 0.76), high=(1.18, 1.22, 1.28), axis=z, ao=0.72, multiply=true)
+
+# Electric cyan & gold lightning seams hugging the rising coiled neck tightly!
+_arc_cyan_l = sweep(hex_ring(0.013, 0.011), bezier([
+  (-0.22, 0.16, 0.24),
+  (-0.12, 0.19, 0.42),
+  (-0.02, 0.13, 0.64),
+  (0.09, 0.11, 0.85)
+], segs=12), scale_end=0.75)
+arc_cyan = (_arc_cyan_l | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("arc_cyan", color=(0.28, 0.88, 0.96), metallic=0.18, roughness=0.16, emissive=(0.26, 0.85, 0.95))
+  | vcolor(low=(0.76, 0.90, 0.94), high=(1.12, 1.12, 1.14), axis=z, ao=0.35, multiply=true)
+
+_arc_gold_l = sweep(hex_ring(0.012, 0.010), bezier([
+  (-0.06, 0.19, 0.36),
+  (0.02, 0.15, 0.56),
+  (0.10, 0.12, 0.78),
+  (0.22, 0.10, 0.93)
+], segs=12), scale_end=0.75)
+arc_gold = (_arc_gold_l | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("arc_gold", color=(0.98, 0.82, 0.28), metallic=0.20, roughness=0.18, emissive=(0.90, 0.72, 0.20))
+  | vcolor(low=(0.84, 0.78, 0.56), high=(1.14, 1.10, 0.96), axis=z, ao=0.35, multiply=true)
+
+# Fierce triangular angular viper skull facing +X
+head = loft([
+  (0.00, oct_ring(0.11, 0.135)),
+  (0.16, oct_ring(0.095, 0.115)),
+  (0.32, oct_ring(0.056, 0.068)),
+  (0.40, oct_ring(0.028, 0.036))
+])
+  | rot(0, 96, 0)
+  | move(0.12, 0.0, 0.94)
+  | smooth(38, weighted=true)
+  | mat("obsidian_scale", color=(0.25, 0.32, 0.40), metallic=0.42, roughness=0.38)
+  | vcolor(low=(0.60, 0.66, 0.74), high=(1.18, 1.22, 1.26), axis=z, ao=0.72, multiply=true)
+
+# Swept viper brow horns
+_horn_l = sweep(hex_ring(0.024, 0.018), bezier([
+  (0.22, 0.088, 1.00),
+  (0.12, 0.135, 1.06),
+  (-0.02, 0.155, 1.11)
+], segs=8), scale_end=0.16)
+head_horns = (_horn_l | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("crest_slate", color=(0.30, 0.39, 0.48), metallic=0.44, roughness=0.36)
+  | vcolor(low=(0.62, 0.70, 0.78), high=(1.18, 1.22, 1.26), axis=z, ao=0.70, multiply=true)
+
+# Glowing slit amber viper eyes
+_eye_l = box(0.052, 0.028, 0.026) | bevel("all", 0.004, segs=1) | rot(0, 8, -18) | move(0.32, 0.088, 0.965)
+eyes = (_eye_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("amber_eye", color=(1.00, 0.80, 0.18), metallic=0.10, roughness=0.12, emissive=(0.98, 0.74, 0.14))
+  | vcolor(low=(0.86, 0.78, 0.52), high=(1.14, 1.10, 0.94), axis=z, ao=0.30, multiply=true)
+
+# Long sharp curved ivory fangs descending from upper snout
+_fang_l = sweep(hex_ring(0.018, 0.015), bezier([
+  (0.42, 0.044, 0.89),
+  (0.43, 0.048, 0.81),
+  (0.40, 0.042, 0.73)
+], segs=8), scale_end=0.14)
+fangs = (_fang_l | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("ivory_fang", color=(0.86, 0.82, 0.70), metallic=0.08, roughness=0.36)
+  | vcolor(low=(0.68, 0.64, 0.58), high=(1.12, 1.10, 1.00), axis=z, ao=0.68, multiply=true)
+
+# Rising whip tail ending in 6 segmented tan-olive bone rattle rings!
+tail_stalk = sweep(oct_ring(0.088, 0.080), bezier([
+  (-0.34, -0.22, 0.11),
+  (-0.54, -0.18, 0.18),
+  (-0.62, -0.06, 0.36),
+  (-0.66, 0.02, 0.54)
+], segs=12), scale_end=0.52)
+  | smooth(48, weighted=true)
+  | mat("obsidian_scale", color=(0.24, 0.30, 0.37), metallic=0.38, roughness=0.42)
+  | vcolor(low=(0.58, 0.64, 0.72), high=(1.16, 1.20, 1.24), axis=z, ao=0.74, multiply=true)
+
+rattle = revolve([
+  (0.0, 0.0), (0.042, 0.0), (0.056, 0.025), (0.040, 0.048),
+  (0.054, 0.072), (0.036, 0.095), (0.049, 0.118), (0.032, 0.140),
+  (0.042, 0.162), (0.026, 0.182), (0.032, 0.200), (0.014, 0.225), (0.0, 0.240)
+], segs=10)
+  | rot(0, -16, 0)
+  | move(-0.66, 0.02, 0.52)
+  | smooth(40, weighted=true)
+  | mat("bone_rattle", color=(0.64, 0.58, 0.44), metallic=0.10, roughness=0.58)
+  | vcolor(low=(0.60, 0.54, 0.46), high=(1.12, 1.06, 0.96), axis=z, ao=0.74, multiply=true)

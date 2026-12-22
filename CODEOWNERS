@@ -1,0 +1,92 @@
+# Cairnfall - Strict Department & Specialist Ownership
+# Enforced automatically via: npm run check:hierarchy
+
+# Executive
+/package.json                                @studio-director
+/Cargo.toml                                  @studio-director
+/Cargo.lock                                  @studio-director
+/.agents/                                    @studio-director
+/.gitignore                                  @studio-director
+
+# Art Department (@art-manager)
+/src/art/renderer.js                         @art-manager
+/docs/art/                                   @art-manager
+/src/art/background/                         @art-background
+/src/art/models/                             @art-models
+/crates/cairnfall-forge/                     @art-models
+/assets/models/                              @art-models
+/src/art/vfx/                                @art-vfx
+/src/art/palette.js                          @art-vfx
+/assets/cairnfall_banner.jpg                 @art-vfx
+
+# Coding Department (@coding-manager)
+/src/shared/                                 @coding-manager
+/src/main.js                                 @coding-manager
+/scripts/                                    @coding-manager
+/tests/                                      @coding-manager
+/crates/cairnfall-sim/tests/                 @coding-manager
+/src/code/engine/                            @code-engine
+/crates/cairnfall-sim/src/grid.rs            @code-engine
+/crates/cairnfall-sim/src/pathfinding.rs     @code-engine
+/crates/cairnfall-sim/src/wasm_abi.rs        @code-engine
+/crates/cairnfall-sim/src/bin/               @code-engine
+/src/code/gameplay/                          @code-gameplay
+/crates/cairnfall-sim/Cargo.toml             @code-gameplay
+/crates/cairnfall-sim/src/lib.rs             @code-gameplay
+/crates/cairnfall-sim/src/factions.rs        @code-gameplay
+/crates/cairnfall-sim/src/towers.rs          @code-gameplay
+/crates/cairnfall-sim/src/waves.rs           @code-gameplay
+/crates/cairnfall-sim/src/sim.rs             @code-gameplay
+/crates/cairnfall-sim/src/modules/           @code-gameplay
+/crates/cairnfall-sim/src/multiplayer.rs     @code-gameplay
+/crates/cairnfall-sim/src/ai_opponent.rs     @code-gameplay
+/src/code/ui/                                @code-ui
+/index.html                                  @code-ui
+/styles/                                     @code-ui
+
+# Documentation Department (@doc-manager)
+/docs/INDEX.md                               @doc-manager
+/docs/gdd/                                   @doc-gdd
+/docs/architecture/                          @doc-arch
+/docs/org/                                   @doc-org
+/org/                                        @doc-org
+/CODEOWNERS                                  @doc-org
+/README.md                                   @doc-org
+
+# Research Department (@research-manager)
+# Note: research-* leaf specialists are strictly read-only (owns: [], plan/sandbox mode).
+/docs/research/                              @research-manager
+
+# QA & Red-Team Department (@qa-manager)
+# Strict separation of powers: QA roles may NEVER own or edit production code.
+/docs/qa/                                    @qa-manager
+/qa/bounties.json                            @qa-manager
+/qa/LEADERBOARD.md                           @qa-manager
+/qa/bounty_report.schema.json                @qa-manager
+/qa/BOUNTY_PROGRAM.md                        @qa-manager
+/qa/redteam/sim/                             @qa-sim-breaker
+/qa/redteam/economy/                         @qa-economy-exploiter
+/qa/redteam/mobile/                          @qa-mobile-chaos
+/qa/redteam/render/                          @qa-render-breaker
+/qa/redteam/security/                        @qa-security-chaos
+
+# Art Critic Department (@critic-manager)
+# Strict two-way firewall: ALL 10 critics may NEVER own/edit production or art-direction files; art/coding production roles may NEVER own/edit critics/**.
+/critics/CRITIC_CHARTER.md                   @critic-manager
+/critics/critique_report.schema.json         @critic-manager
+/critics/rankings.json                       @critic-manager
+/critics/RANKINGS.md                         @critic-manager
+/critics/GAMEPLAY_CRITIC_CHARTER.md          @critic-manager
+/critics/gameplay_report.schema.json         @critic-manager
+/critics/gameplay_rankings.json              @critic-manager
+/critics/GAMEPLAY_RANKINGS.md                @critic-manager
+/critics/reports/silhouette/                 @critic-silhouette
+/critics/reports/lighting/                   @critic-lighting
+/critics/reports/environment/                @critic-environment
+/critics/reports/vfx/                        @critic-vfx-juice
+/critics/reports/ui/                         @critic-ui-ux
+/critics/reports/gameplay/fun/               @critic-fun
+/critics/reports/gameplay/brutality/         @critic-brutality
+/critics/reports/gameplay/mazing/            @critic-mazing
+/critics/reports/gameplay/synergy/           @critic-synergy
+/critics/reports/gameplay/multiplayer/       @critic-multiplayer

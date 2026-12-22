@@ -1,0 +1,64 @@
+# Cairnfall WC3/WotLK Hero Fort - Basalt Lobber (Black-Glass 3x3 Altar Sphere Siege)
+# Broad terraced obsidian altar-ring holding a hovering glowing magma-glass sphere between 3 slanted claw pylons
+units("m")
+smooth(38)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Broad terraced octagonal obsidian altar-ring (stationary base <= 0.24)
+tier_0 = loft([
+    (0.0, poly(8, 0.53, 22.5)),
+    (0.11, poly(8, 0.50, 22.5)),
+    (0.18, poly(8, 0.44, 22.5)),
+  ])
+  | bevel("top_rim", 0.016, segs=1)
+  | flat()
+  | mat("obsidian_glass", color=(0.20, 0.18, 0.28), metallic=0.58, roughness=0.14)
+  | vcolor(low=(0.50, 0.48, 0.60), high=(1.14, 1.10, 1.20), axis=z, ao=0.62, multiply=true)
+
+altar_gold_ring = torus(0.45, 0.026, segs=24, rings=8)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.18)
+
+# Upper hollowed altar bowl cradling magma vents
+altar_bowl = revolve([
+    (0.0, 0.18), (0.37, 0.18), (0.40, 0.28), (0.33, 0.36),
+    (0.24, 0.34), (0.20, 0.24), (0.0, 0.24)
+  ], segs=16)
+  | flat()
+  | mat("basalt_deep", color=(0.26, 0.24, 0.32), metallic=0.24, roughness=0.62)
+  | vcolor(low=(0.48, 0.46, 0.56), high=(1.12, 1.08, 1.16), axis=z, ao=0.62, multiply=true)
+
+# Glowing magma-glass pool seated inside the altar bowl
+bowl_glow = revolve([(0.0, 0.25), (0.21, 0.25), (0.19, 0.31), (0.0, 0.32)], segs=14)
+  | mat("magma_glass", color=(0.94, 0.34, 0.38), metallic=0.16, roughness=0.08, emissive=(0.90, 0.26, 0.28))
+  | vcolor(low=(0.64, 0.42, 0.46), high=(1.18, 1.04, 1.06), axis=z, ao=0.66, multiply=true)
+
+# Three massive slanted obsidian claw pylons rising around the hovering magma sphere
+_pylon = bezier([(0.40, 0.0, 0.16), (0.48, 0.0, 0.54), (0.40, 0.0, 0.96), (0.24, 0.0, 1.24)], segs=12)
+pylon_a = sweep(poly(5, 0.072), _pylon, scale_end=0.34) | flat() | mat("obsidian_glass", color=(0.22, 0.20, 0.32), metallic=0.62, roughness=0.10) | vcolor(low=(0.54,0.50,0.66), high=(1.18,1.12,1.24), axis=z, ao=0.64, multiply=true) | rot(0, 0, 0)
+pylon_b = sweep(poly(5, 0.072), _pylon, scale_end=0.34) | flat() | mat("obsidian_glass", color=(0.22, 0.20, 0.32), metallic=0.62, roughness=0.10) | vcolor(low=(0.54,0.50,0.66), high=(1.18,1.12,1.24), axis=z, ao=0.64, multiply=true) | rot(0, 0, 120)
+pylon_c = sweep(poly(5, 0.072), _pylon, scale_end=0.34) | flat() | mat("obsidian_glass", color=(0.22, 0.20, 0.32), metallic=0.62, roughness=0.10) | vcolor(low=(0.54,0.50,0.66), high=(1.18,1.12,1.24), axis=z, ao=0.64, multiply=true) | rot(0, 0, 240)
+
+# Antique-gold claw shoulder clamps gripping each pylon snugly
+clamp_a = torus(0.068, 0.019, segs=14, rings=6) | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18) | move(0.435, 0.0, 0.54)
+clamp_b = torus(0.068, 0.019, segs=14, rings=6) | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18) | move(-0.218, 0.377, 0.54)
+clamp_c = torus(0.068, 0.019, segs=14, rings=6) | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18) | move(-0.218, -0.377, 0.54)
+
+# Hovering glowing magma-glass bombard sphere trapped inside the 3 claw pylons
+magma_orb = sphere(0.225, segs=14, rings=10)
+  | flat()
+  | mat("magma_glass", color=(0.98, 0.38, 0.30), metallic=0.18, roughness=0.06, emissive=(0.96, 0.30, 0.24))
+  | vcolor(low=(0.68, 0.42, 0.44), high=(1.20, 1.06, 1.02), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.84)
+
+# Tilted Precursor gold containment ring + orbiting obsidian crust shards spaced clear of sphere
+orbit_gold = torus(0.30, 0.020, segs=24, rings=8)
+  | mat("weathered_brass", color=(0.88, 0.70, 0.34), metallic=0.90, roughness=0.18)
+  | rot(22, -16, 0) | move(0, 0, 0.84)
+
+_shard = loft([(0.0, poly(4, 0.024, 45)), (0.10, poly(4, 0.060, 45)), (0.22, poly(4, 0.014, 45))])
+shard_1 = _shard | flat() | mat("obsidian_glass", color=(0.24, 0.22, 0.36), metallic=0.62, roughness=0.10) | rot(30, -18, 60) | move(0.25, 0.26, 0.96)
+shard_2 = _shard | flat() | mat("glass_magenta", color=(0.82, 0.26, 0.68), metallic=0.28, roughness=0.10, emissive=(0.76, 0.18, 0.58)) | rot(-26, 22, 180) | move(-0.29, 0.21, 0.80)
+shard_3 = _shard | flat() | mat("obsidian_glass", color=(0.24, 0.22, 0.36), metallic=0.62, roughness=0.10) | rot(-20, -28, 300) | move(0.10, -0.32, 0.92)

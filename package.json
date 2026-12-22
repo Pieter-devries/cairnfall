@@ -1,0 +1,47 @@
+{
+  "name": "cairnfall",
+  "version": "2.0.0",
+  "description": "Cairnfall: Planet Caldera dark-fantasy 3D mazing tower defense game powered by Rust/WASM simulation and Forma/Sculta declarative 3D models.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.ts",
+    "build:models": "node scripts/build-models.ts",
+    "build:models:sculta": "node scripts/build-models.ts --engine sculta",
+    "bake:textures": "node scripts/bake-unit-textures.ts --size 512",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "build:ts": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "bench:rust": "cargo run --release -p cairnfall-sim --bin bench",
+    "gauntlet:rust": "cargo run --release -p cairnfall-sim --bin gauntlet",
+    "test:rust": "cargo test --workspace",
+    "test:ts": "node --test tests/*.test.ts",
+    "check:hierarchy": "node scripts/verify-hierarchy.ts",
+    "doctor": "node scripts/doctor.ts",
+    "research:scout": "node scripts/research-scout.ts",
+    "qa:bounty": "node scripts/qa-bounty.ts",
+    "qa:leaderboard": "node scripts/qa-bounty.ts leaderboard",
+    "qa:verify": "node scripts/qa-bounty.ts verify",
+    "qa:redteam": "node --test qa/redteam/*/*.test.ts",
+    "critics:rank": "node scripts/art-critic-judge.ts rank",
+    "critics:verify": "node scripts/art-critic-judge.ts verify",
+    "critics:judge": "node scripts/art-critic-judge.ts judge",
+    "critics:loop": "node scripts/art-critic-judge.ts loop",
+    "critics:game:rank": "node scripts/game-critic-judge.ts rank",
+    "critics:game:verify": "node scripts/game-critic-judge.ts verify",
+    "critics:game:judge": "node scripts/game-critic-judge.ts judge",
+    "critics:game:loop": "node scripts/game-critic-judge.ts loop",
+    "test": "cargo test --workspace && node --test tests/*.test.ts",
+    "check": "node scripts/verify-hierarchy.ts && npm run typecheck && npm run build:ts && cargo test --workspace && node --test tests/*.test.ts && node scripts/qa-bounty.ts verify && node --test qa/redteam/*/*.test.ts && node scripts/art-critic-judge.ts verify && node scripts/game-critic-judge.ts verify"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2"
+  }
+}

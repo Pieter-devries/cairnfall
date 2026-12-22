@@ -1,0 +1,639 @@
+{
+  "version": "2.0.0",
+  "studio": "Cairnfall Studio",
+  "root": "studio-director",
+  "roles": {
+    "studio-director": {
+      "title": "Studio Director",
+      "tier": "executive",
+      "reportsTo": null,
+      "manages": ["art-manager", "coding-manager", "doc-manager", "research-manager", "qa-manager", "critic-manager"],
+      "owns": ["package.json", "package-lock.json", "tsconfig.json", "tsconfig.build.json", "Cargo.toml", "Cargo.lock", ".agents/**", ".gitignore"],
+      "allowedImports": [],
+      "responsibilities": [
+        "Approves cross-department interface changes",
+        "Resolves escalations between Art, Coding, and Documentation managers",
+        "Owns release sign-off, Rust workspace governance, and hierarchy integrity"
+      ]
+    },
+    "art-manager": {
+      "title": "Art Manager",
+      "tier": "manager",
+      "department": "art",
+      "reportsTo": "studio-director",
+      "manages": ["art-background", "art-models", "art-vfx"],
+      "owns": ["src/art/renderer.ts", "docs/art/**"],
+      "allowedImports": [
+        "src/art/background/**",
+        "src/art/models/**",
+        "src/art/vfx/**",
+        "src/art/palette.ts",
+        "src/shared/**",
+        "three",
+        "three/addons/**"
+      ],
+      "responsibilities": [
+        "Composes 3D WebGL2 instanced terrain, Forma/Sculta GLB models, and VFX into a deterministic 60fps pipeline",
+        "Enforces visual readability on mobile screens first, desktop second",
+        "Guarantees zero game-state mutation inside src/art/**"
+      ]
+    },
+    "art-background": {
+      "title": "Background & Terrain Specialist",
+      "tier": "specialist",
+      "department": "art",
+      "reportsTo": "art-manager",
+      "manages": [],
+      "owns": ["src/art/background/**"],
+      "allowedImports": [
+        "src/art/background/**",
+        "src/art/palette.ts",
+        "src/shared/**",
+        "three",
+        "three/addons/**"
+      ],
+      "responsibilities": [
+        "Builds 3D Caldera pale limestone plateau geometry, basalt cliff borders, dynamic maze path ribbons, and environmental instancing",
+        "Maintains crisp tile contrast for 11x16 mobile portrait grids"
+      ]
+    },
+    "art-models": {
+      "title": "3D Models & Forma/Sculta Pipeline Specialist",
+      "tier": "specialist",
+      "department": "art",
+      "reportsTo": "art-manager",
+      "manages": [],
+      "owns": ["src/art/models/**", "crates/cairnfall-forge/**", "assets/models/**", "assets/textures/**"],
+      "allowedImports": [
+        "src/art/models/**",
+        "src/art/palette.ts",
+        "src/shared/**",
+        "three",
+        "three/addons/**"
+      ],
+      "responsibilities": [
+        "Authors declarative Forma-Pipe / Sculta-Pipe (.sculta) scripts for all towers, creeps, and alpine props",
+        "Maintains the pure-Rust Sculta-Pipe -> GLB compiler (cairnfall-forge) and WebGL2 binary glTF 2.0 loader"
+      ]
+    },
+    "art-vfx": {
+      "title": "VFX & UI Art Specialist",
+      "tier": "specialist",
+      "department": "art",
+      "reportsTo": "art-manager",
+      "manages": [],
+      "owns": ["src/art/vfx/**", "src/art/palette.ts", "assets/cairnfall_banner.jpg"],
+      "allowedImports": [
+        "src/art/vfx/**",
+        "src/art/palette.ts",
+        "src/shared/**",
+        "three",
+        "three/addons/**"
+      ],
+      "responsibilities": [
+        "Owns color palette tokens, title banner art, 3D projectiles, brine vapor shockwaves, arc-crown lightning, and placement ghosts"
+      ]
+    },
+    "coding-manager": {
+      "title": "Coding Manager",
+      "tier": "manager",
+      "department": "coding",
+      "reportsTo": "studio-director",
+      "manages": ["code-engine", "code-gameplay", "code-ui"],
+      "owns": ["src/shared/**", "src/main.ts", "scripts/**", "tests/**", "crates/cairnfall-sim/tests/**"],
+      "allowedImports": [
+        "src/shared/**",
+        "src/code/engine/**",
+        "src/code/gameplay/**",
+        "src/code/ui/**",
+        "src/art/renderer.ts"
+      ],
+      "responsibilities": [
+        "Owns shared contracts (src/shared/**), composition root (src/main.ts), build/verification scripts, and automated test suite",
+        "Enforces headless engine/gameplay purity and strict department boundaries"
+      ]
+    },
+    "code-engine": {
+      "title": "Rust Engine & Pathfinding Specialist",
+      "tier": "specialist",
+      "department": "coding",
+      "reportsTo": "coding-manager",
+      "manages": [],
+      "owns": [
+        "src/code/engine/**",
+        "crates/cairnfall-sim/src/grid.rs",
+        "crates/cairnfall-sim/src/pathfinding.rs",
+        "crates/cairnfall-sim/src/wasm_abi.rs",
+        "crates/cairnfall-sim/src/bin/**"
+      ],
+      "allowedImports": [
+        "src/code/engine/**",
+        "src/code/gameplay/**",
+        "src/shared/**"
+      ],
+      "forbiddenGlobals": ["document", "window", "HTMLElement", "CanvasRenderingContext2D"],
+      "responsibilities": [
+        "Implements zero-allocation Rust 11x16 open-grid, BFS flow-field pathfinding, and strict Cairnfall anti-blocking validation",
+        "Implements Rust-to-WASM flat C-ABI linear-memory bridge and deterministic fixed-timestep loop"
+      ]
+    },
+    "code-gameplay": {
+      "title": "Rust Gameplay & Combat Specialist",
+      "tier": "specialist",
+      "department": "coding",
+      "reportsTo": "coding-manager",
+      "manages": [],
+      "owns": [
+        "src/code/gameplay/**",
+        "crates/cairnfall-sim/Cargo.toml",
+        "crates/cairnfall-sim/src/lib.rs",
+        "crates/cairnfall-sim/src/factions.rs",
+        "crates/cairnfall-sim/src/towers.rs",
+        "crates/cairnfall-sim/src/waves.rs",
+        "crates/cairnfall-sim/src/sim.rs",
+        "crates/cairnfall-sim/src/modules/**",
+        "crates/cairnfall-sim/src/multiplayer.rs",
+        "crates/cairnfall-sim/src/ai_opponent.rs"
+      ],
+      "allowedImports": [
+        "src/code/gameplay/**",
+        "src/code/engine/**",
+        "src/shared/**"
+      ],
+      "forbiddenGlobals": ["document", "window", "HTMLElement", "CanvasRenderingContext2D"],
+      "responsibilities": [
+        "Implements Cairnfall Rim Orders, 8 tower works with 3 upgrade tiers, 32 waves + endless scaling, flying creeps, status effects, economy, and combat simulation in Rust"
+      ]
+    },
+    "code-ui": {
+      "title": "Mobile-First UI & Input Specialist",
+      "tier": "specialist",
+      "department": "coding",
+      "reportsTo": "coding-manager",
+      "manages": [],
+      "owns": ["src/code/ui/**", "index.html", "styles/**"],
+      "allowedImports": [
+        "src/code/ui/**",
+        "src/shared/**",
+        "src/code/gameplay/**",
+        "src/code/engine/**"
+      ],
+      "responsibilities": [
+        "Builds mobile-first touch UX (thumb-zone dock, two-tap placement confirm, 3D pinch-zoom/pan/orbit, haptics, Web Audio)",
+        "Builds desktop-second enhancements (hover path preview, right-click cancel, keyboard shortcuts, wide sidebar layout)"
+      ]
+    },
+    "doc-manager": {
+      "title": "Documentation Manager",
+      "tier": "manager",
+      "department": "documentation",
+      "reportsTo": "studio-director",
+      "manages": ["doc-gdd", "doc-arch", "doc-org"],
+      "owns": ["docs/INDEX.md"],
+      "allowedImports": [],
+      "responsibilities": [
+        "Maintains single source of truth across GDD, Architecture Contracts, and Org Governance",
+        "Verifies documentation stays synchronized with implemented mechanics and directory structure"
+      ]
+    },
+    "doc-gdd": {
+      "title": "Game Design Doc Specialist",
+      "tier": "specialist",
+      "department": "documentation",
+      "reportsTo": "doc-manager",
+      "manages": [],
+      "owns": ["docs/gdd/**"],
+      "allowedImports": [],
+      "responsibilities": [
+        "Documents Cairnfall mazing rules, Rim Order passives, tower balance tables, and wave progression"
+      ]
+    },
+    "doc-arch": {
+      "title": "Architecture & Contracts Specialist",
+      "tier": "specialist",
+      "department": "documentation",
+      "reportsTo": "doc-manager",
+      "manages": [],
+      "owns": ["docs/architecture/**"],
+      "allowedImports": [],
+      "responsibilities": [
+        "Documents Rust/WASM simulation ABI, Forma/Sculta 3D asset pipeline, WebGL2 instancing, RenderSnapshot schema, and mobile-first responsive spec"
+      ]
+    },
+    "doc-org": {
+      "title": "Org & Governance Specialist",
+      "tier": "specialist",
+      "department": "documentation",
+      "reportsTo": "doc-manager",
+      "manages": [],
+      "owns": ["docs/org/**", "org/**", "CODEOWNERS", "README.md"],
+      "allowedImports": [],
+      "responsibilities": [
+        "Maintains org/hierarchy.json, CODEOWNERS, department charters, and escalation workflows"
+      ]
+    },
+    "research-manager": {
+      "title": "Research Manager",
+      "tier": "manager",
+      "department": "research",
+      "reportsTo": "studio-director",
+      "manages": [
+        "research-td-mechanics",
+        "research-mobile-ux",
+        "research-rust-wasm",
+        "research-sculta-3d",
+        "research-local-systems"
+      ],
+      "owns": ["docs/research/**"],
+      "allowedImports": [],
+      "modelTier": "cheap",
+      "effort": "low",
+      "maxConcurrent": 3,
+      "responsibilities": [
+        "Synthesizes cheap read-only scout JSON reports into concise actionable briefs for Art, Coding, and Documentation managers",
+        "Enforces read-only plan/sandbox execution and schema-validated outputs across all research scouts",
+        "Tracks failed or timed-out scouts explicitly as not_run rather than assuming no findings"
+      ]
+    },
+    "research-td-mechanics": {
+      "title": "TD Mechanics & Meta Scout",
+      "tier": "specialist",
+      "department": "research",
+      "reportsTo": "research-manager",
+      "manages": [],
+      "owns": [],
+      "allowedImports": [],
+      "readOnly": true,
+      "executionMode": "plan",
+      "sandbox": true,
+      "modelTier": "cheap",
+      "model": "gemini-4-hydrogen-medium",
+      "effort": "low",
+      "fallbackModel": "ollama:gemma4",
+      "responsibilities": [
+        "Read-only research into open-grid mazing TD, Infinitode 2, Elemental TD 2, Gem TD, BTD6, and Kingdom Rush mechanics",
+        "Collects mazing patterns, armor/damage matrices, targeting modes, wave pacing, and risk-reward economy ideas"
+      ]
+    },
+    "research-mobile-ux": {
+      "title": "Mobile-First Touch UX Scout",
+      "tier": "specialist",
+      "department": "research",
+      "reportsTo": "research-manager",
+      "manages": [],
+      "owns": [],
+      "allowedImports": [],
+      "readOnly": true,
+      "executionMode": "plan",
+      "sandbox": true,
+      "modelTier": "cheap",
+      "model": "gemini-4-hydrogen-medium",
+      "effort": "low",
+      "fallbackModel": "ollama:gemma4",
+      "responsibilities": [
+        "Read-only research into mobile touch mazing ergonomics (two-tap confirm, finger-offset drag walling, blueprint stamps, thumb-zone HUDs)",
+        "Studies Infinitode 2, Mindustry, and Thronefall mobile-first camera, selection, and clarity patterns"
+      ]
+    },
+    "research-rust-wasm": {
+      "title": "Rust-WASM & WebGL2 Performance Scout",
+      "tier": "specialist",
+      "department": "research",
+      "reportsTo": "research-manager",
+      "manages": [],
+      "owns": [],
+      "allowedImports": [],
+      "readOnly": true,
+      "executionMode": "plan",
+      "sandbox": true,
+      "modelTier": "cheap",
+      "model": "gemini-4-hydrogen-medium",
+      "effort": "low",
+      "fallbackModel": "ollama:gemma4",
+      "responsibilities": [
+        "Read-only research into Rust cdylib WASM optimization, zero-copy linear-memory snapshot ABIs, and WebGL2 instancing",
+        "Tracks iOS Safari/mobile Chrome WebGL2 context loss, DPR, and thermal throttling mitigations"
+      ]
+    },
+    "research-sculta-3d": {
+      "title": "Sculta 3D Asset Pipeline Scout",
+      "tier": "specialist",
+      "department": "research",
+      "reportsTo": "research-manager",
+      "manages": [],
+      "owns": [],
+      "allowedImports": [],
+      "readOnly": true,
+      "executionMode": "plan",
+      "sandbox": true,
+      "modelTier": "cheap",
+      "model": "gemini-4-hydrogen-medium",
+      "effort": "low",
+      "fallbackModel": "ollama:gemma4",
+      "responsibilities": [
+        "Read-only research into Forma/Sculta (wrong-nebula/sculta) Sculta-Pipe idioms, semantic selectors, and multi-node --scene GLB exports",
+        "Documents compatibility boundaries between upstream Sculta CLI and the local cairnfall-forge fallback"
+      ]
+    },
+    "research-local-systems": {
+      "title": "Local Systems & Tooling Scout",
+      "tier": "specialist",
+      "department": "research",
+      "reportsTo": "research-manager",
+      "manages": [],
+      "owns": [],
+      "allowedImports": [],
+      "readOnly": true,
+      "executionMode": "plan",
+      "sandbox": true,
+      "modelTier": "cheap",
+      "model": "gemini-4-hydrogen-medium",
+      "effort": "low",
+      "fallbackModel": "ollama:gemma4",
+      "responsibilities": [
+        "Read-only scanning of local workspace references for reusable balancer harnesses, visual inspection gates, mobile guards, and dev tooling",
+        "Flags reuse opportunities so coding and art teams avoid reinventing proven workflows"
+      ]
+    },
+    "qa-manager": {
+      "title": "QA & Red-Team Manager (Bounty Judge)",
+      "tier": "manager",
+      "department": "qa",
+      "reportsTo": "studio-director",
+      "manages": [
+        "qa-sim-breaker",
+        "qa-economy-exploiter",
+        "qa-mobile-chaos",
+        "qa-render-breaker",
+        "qa-security-chaos"
+      ],
+      "owns": [
+        "docs/qa/**",
+        "qa/bounties.json",
+        "qa/LEADERBOARD.md",
+        "qa/bounty_report.schema.json",
+        "qa/BOUNTY_PROGRAM.md"
+      ],
+      "allowedImports": [],
+      "adversarial": true,
+      "responsibilities": [
+        "Triages adversarial red-team bug bounty submissions and verifies deterministic PoCs",
+        "Awards bounty points, enforces anti-gaming penalties, and publishes qa/LEADERBOARD.md",
+        "Routes confirmed bugs to Art/Coding managers without ever modifying production code"
+      ]
+    },
+    "qa-sim-breaker": {
+      "title": "Simulation & WASM Breaker",
+      "tier": "specialist",
+      "department": "qa",
+      "reportsTo": "qa-manager",
+      "manages": [],
+      "owns": ["qa/redteam/sim/**"],
+      "allowedImports": [],
+      "adversarial": true,
+      "responsibilities": [
+        "Fuzzes Rust cairnfall-sim, WASM C-ABI boundaries, BFS anti-blocking/creep trapping, and NaN/Inf/overflow edge cases",
+        "Hunts Rust/WASM vs JS-fallback lockstep desyncs with deterministic PoC tests"
+      ]
+    },
+    "qa-economy-exploiter": {
+      "title": "Economy & Balance Exploiter",
+      "tier": "specialist",
+      "department": "qa",
+      "reportsTo": "qa-manager",
+      "manages": [],
+      "owns": ["qa/redteam/economy/**"],
+      "allowedImports": [],
+      "adversarial": true,
+      "responsibilities": [
+        "Hunts infinite gold/lives exploits, sell/upgrade/refund glitches, and post-defeat mutation bugs",
+        "Stress-tests unbeatable maze cheese, flying wave counters, and combat DPS/aura math exploits"
+      ]
+    },
+    "qa-mobile-chaos": {
+      "title": "Mobile UX & Touch Chaos Tester",
+      "tier": "specialist",
+      "department": "qa",
+      "reportsTo": "qa-manager",
+      "manages": [],
+      "owns": ["qa/redteam/mobile/**"],
+      "allowedImports": [],
+      "adversarial": true,
+      "responsibilities": [
+        "Runs live browser audits across mobile portrait (390x844) and desktop (1440x900) verifying in-browser dist/cairnfall_sim.wasm execution",
+        "Stress-tests touch gestures, multi-finger pinch/orbit/drag races, stale confirm bars, and viewport overflow defects"
+      ]
+    },
+    "qa-render-breaker": {
+      "title": "3D Asset & Renderer Breaker",
+      "tier": "specialist",
+      "department": "qa",
+      "reportsTo": "qa-manager",
+      "manages": [],
+      "owns": ["qa/redteam/render/**"],
+      "allowedImports": [],
+      "adversarial": true,
+      "responsibilities": [
+        "Runs live GPU WebGL2 visual rendering audits (shaders, 3D model silhouettes, Canvas2D fallback)",
+        "Attacks malformed .sculta/.glb payloads, degenerate geometry, camera orbit seams, and WebGL2 context loss"
+      ]
+    },
+    "qa-security-chaos": {
+      "title": "Security & Governance Red-Teamer",
+      "tier": "specialist",
+      "department": "qa",
+      "reportsTo": "qa-manager",
+      "manages": [],
+      "owns": ["qa/redteam/security/**"],
+      "allowedImports": [],
+      "adversarial": true,
+      "responsibilities": [
+        "Attacks dev-server.ts traversal/encoding and fuzzes studio CLI scripts",
+        "Attempts boundary/hook bypasses against agent-hook-guard.ts and verify-hierarchy.ts"
+      ]
+    },
+    "critic-manager": {
+      "title": "Art Critic Manager (Visual Judge)",
+      "tier": "manager",
+      "department": "art-critic",
+      "reportsTo": "studio-director",
+      "manages": [
+        "critic-silhouette",
+        "critic-lighting",
+        "critic-environment",
+        "critic-vfx-juice",
+        "critic-ui-ux",
+        "critic-fun",
+        "critic-brutality",
+        "critic-mazing",
+        "critic-synergy",
+        "critic-multiplayer"
+      ],
+      "owns": [
+        "critics/CRITIC_CHARTER.md",
+        "critics/critique_report.schema.json",
+        "critics/rankings.json",
+        "critics/RANKINGS.md",
+        "critics/GAMEPLAY_CRITIC_CHARTER.md",
+        "critics/gameplay_report.schema.json",
+        "critics/gameplay_rankings.json",
+        "critics/GAMEPLAY_RANKINGS.md"
+      ],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Maintains the GTA-6-bar 100-point rubric charter, schema, Hall of Shame, and Critic Reputation Leaderboard",
+        "Enforces anti-whining specificity rules and routes actionable visual teardowns to Art without ever editing production or art-direction files"
+      ]
+    },
+    "critic-silhouette": {
+      "title": "Silhouette & Form Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/silhouette/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges tower/creep/prop silhouette readability, proportional weight, negative space, and instant class recognition at mobile zoom"
+      ]
+    },
+    "critic-lighting": {
+      "title": "Materials & Lighting Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/lighting/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges PBR roughness/metalness contrast, key/rim/fill separation, shadow grounding, contact occlusion, and specular discipline"
+      ]
+    },
+    "critic-environment": {
+      "title": "Environment & World Cohesion Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/environment/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges limestone plateau framing, basalt cliff integration, horizon atmosphere, sky mood, and cohesive dark-fantasy worldbuilding"
+      ]
+    },
+    "critic-vfx-juice": {
+      "title": "VFX, Motion & Juice Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/vfx/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges projectile punch, impact hitstop/flash, brine/lightning/ember contrast, bloom restraint, and AAA visual spectacle"
+      ]
+    },
+    "critic-ui-ux": {
+      "title": "UI, Framing & Readability Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/ui/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges <200ms mobile HUD legibility, thumb-zone clutter, path contrast, camera sightlines, placement ghosts, and visual hierarchy"
+      ]
+    },
+    "critic-fun": {
+      "title": "Fun & Addiction Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "division": "gameplay",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/gameplay/fun/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges core loop addiction, first-5-minute hook, dopamine pacing, risk-reward spikes, and 'one more run' compulsion"
+      ]
+    },
+    "critic-brutality": {
+      "title": "Brutality & Tension Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "division": "gameplay",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/gameplay/brutality/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges wave lethality, boss dread, economy squeeze, punishment for sloppy play, and sweaty comeback tension"
+      ]
+    },
+    "critic-mazing": {
+      "title": "Mazing & Spatial Puzzle Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "division": "gameplay",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/gameplay/mazing/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges 11x16 open-grid path-lengthening payoffs, choke-point mastery, obstacle synergy, and anti-cheese puzzle integrity"
+      ]
+    },
+    "critic-synergy": {
+      "title": "Synergy & Wackiness Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "division": "gameplay",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/gameplay/synergy/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges T3 branch builds, Chimera fusions, Anomaly mutations, Alchemy detonations, and wild emergent combo hijinks"
+      ]
+    },
+    "critic-multiplayer": {
+      "title": "Multiplayer & Replayability Critic",
+      "tier": "specialist",
+      "department": "art-critic",
+      "division": "gameplay",
+      "reportsTo": "critic-manager",
+      "manages": [],
+      "owns": ["critics/reports/gameplay/multiplayer/**"],
+      "allowedImports": [],
+      "independent": true,
+      "adversarial": true,
+      "responsibilities": [
+        "Judges versus/co-op rivalry, mercenary send counterplay, AI opponent fairness, desync safety, and long-term replay value"
+      ]
+    }
+  },
+  "sharedBoundaryRules": {
+    "src/shared/**": ["src/shared/**"]
+  }
+}

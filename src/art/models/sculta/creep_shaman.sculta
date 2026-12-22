@@ -1,0 +1,120 @@
+# Act II - Mycelis (creep_shaman.sculta — V10 Sprite-Faithful Polish)
+# Sculpted faithfully from critter_mycelis_sprite.png:
+# Plump rounded domed teal-blue mushroom cap w/ cream-yellow spotted bumps & rich
+# golden-yellow underside gills, thick friendly cream-tan stalk body w/ rounded cheeks,
+# large warm expressive amber eyes, delicate little arms, and soft rounded stubby root feet!
+# Faces +X, Z-up, z=0 grounded.
+units("m")
+
+def ring(rx, ry, n=14, ox=0, oy=0, pinch=0.0, flute=0.0) = [
+  (
+    ox + rx * cos(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n) + flute*cos(6*i*2*pi/n)),
+    oy + ry * sin(i*2*pi/n) * (1.0 + pinch*cos(2*i*2*pi/n) + flute*cos(6*i*2*pi/n))
+  )
+  for i in range(n)
+]
+
+# Thick friendly cream-tan mushroom stalk body flaring smoothly into plump round face cheeks!
+stalk = loft([
+  (0.05, ring(0.145, 0.145, 16, flute=0.05)),
+  (0.18, ring(0.132, 0.134, 16, flute=0.04)),
+  (0.32, ring(0.128, 0.132, 16)),
+  (0.45, ring(0.178, 0.184, 16, ox=0.015)),
+  (0.56, ring(0.205, 0.212, 16, ox=0.015)),
+  (0.68, ring(0.182, 0.188, 16, ox=-0.01))
+])
+  | subsurf(levels=1)
+  | smooth(angle=54, weighted=true)
+  | vcolor(low=(0.76, 0.72, 0.56), high=(1.0, 0.99, 0.90), axis=z, ao=0.28, multiply=true)
+  | mat("mycelis_stalk", color=(0.90, 0.86, 0.72), metallic=0.04, roughness=0.72)
+
+# Soft rounded stubby splayed root feet (NOT thin spider-tentacle sticks!) planted at z=0
+def root_toe(deg, reach) = sweep(ring(0.052, 0.044, 10), bezier([(0.06*cos(deg*pi/180), 0.06*sin(deg*pi/180), 0.12), (0.14*cos(deg*pi/180), 0.14*sin(deg*pi/180), 0.048), (reach*cos(deg*pi/180), reach*sin(deg*pi/180), 0.024)], segs=12), scale_end=0.52) | smooth(angle=50, weighted=true) | vcolor(low=(0.72, 0.68, 0.52), high=(1.0, 0.98, 0.86), axis=z, ao=0.30, multiply=true) | mat("mycelis_stalk", color=(0.86, 0.82, 0.68), metallic=0.04, roughness=0.74)
+
+rt1 = root_toe(25, 0.23)
+rt2 = root_toe(95, 0.21)
+rt3 = root_toe(165, 0.23)
+rt4 = root_toe(225, 0.22)
+rt5 = root_toe(295, 0.21)
+rt6 = root_toe(345, 0.23)
+
+# Rounded little belly-side leg cushions connecting feet smoothly
+base_pad = icosphere(0.148, subdiv=2) | scale(1.06, 1.06, 0.42) | move(0, 0, 0.062)
+  | smooth(angle=50, weighted=true)
+  | vcolor(low=(0.74, 0.70, 0.54), high=(1.0, 0.98, 0.88), axis=z, ao=0.28, multiply=true)
+  | mat("mycelis_stalk", color=(0.88, 0.84, 0.70), metallic=0.04, roughness=0.74)
+
+# Soft plump drooping mushroom arm buds
+arm_l = sweep(ring(0.048, 0.044, 10), bezier([(0.01, 0.125, 0.34), (0.02, 0.195, 0.26), (0.04, 0.188, 0.17)], segs=10), scale_end=0.62)
+  | smooth(angle=50, weighted=true) | vcolor(low=(0.76, 0.72, 0.56), high=(1.0, 0.99, 0.90), axis=z, ao=0.26, multiply=true)
+  | mat("mycelis_stalk", color=(0.90, 0.86, 0.72), metallic=0.04, roughness=0.72)
+arm_r = sweep(ring(0.048, 0.044, 10), bezier([(0.01, -0.125, 0.34), (0.02, -0.195, 0.26), (0.04, -0.188, 0.17)], segs=10), scale_end=0.62)
+  | smooth(angle=50, weighted=true) | vcolor(low=(0.76, 0.72, 0.56), high=(1.0, 0.99, 0.90), axis=z, ao=0.26, multiply=true)
+  | mat("mycelis_stalk", color=(0.90, 0.86, 0.72), metallic=0.04, roughness=0.72)
+
+# Large warm expressive round amber eyes w/ soft rim framing (matches cute sprite!)
+eye_l = icosphere(0.056, subdiv=2) | scale(0.72, 0.95, 1.05) | move(0.186, 0.078, 0.525)
+  | smooth(angle=50, weighted=true)
+  | mat("mycelis_eye", color=(0.96, 0.62, 0.14), metallic=0.06, roughness=0.14, emissive=(0.56, 0.32, 0.05))
+eye_r = icosphere(0.056, subdiv=2) | scale(0.72, 0.95, 1.05) | move(0.186, -0.078, 0.525)
+  | smooth(angle=50, weighted=true)
+  | mat("mycelis_eye", color=(0.96, 0.62, 0.14), metallic=0.06, roughness=0.14, emissive=(0.56, 0.32, 0.05))
+
+# Bright tiny warm-white pupil glints tucked flush on warm amber eyes
+glint_l = icosphere(0.016, subdiv=1) | move(0.212, 0.072, 0.544)
+  | mat("mycelis_glint", color=(1.0, 0.98, 0.88), metallic=0.02, roughness=0.10, emissive=(0.75, 0.70, 0.52))
+glint_r = icosphere(0.016, subdiv=1) | move(0.212, -0.072, 0.544)
+  | mat("mycelis_glint", color=(1.0, 0.98, 0.88), metallic=0.02, roughness=0.10, emissive=(0.75, 0.70, 0.52))
+
+# Soft friendly curved smile crease seated flush on rounded cheek
+smile = sweep(ring(0.008, 0.007, 8), bezier([(0.184, -0.052, 0.452), (0.200, 0.0, 0.436), (0.184, 0.052, 0.452)], segs=10), scale_end=0.85)
+  | smooth(angle=45, weighted=true)
+  | mat("mycelis_crease", color=(0.46, 0.38, 0.28), metallic=0.04, roughness=0.80)
+
+# PLUMP ROUNDED DOMED teal-blue mushroom cap (NOT a flat saucer!) tilted gently back!
+cap = revolve([
+  (0.0,   0.385),
+  (0.11,  0.375),
+  (0.22,  0.340),
+  (0.32,  0.275),
+  (0.395, 0.175),
+  (0.425, 0.075),
+  (0.415, 0.008),
+  (0.385, -0.012),
+  (0.310, 0.015),
+  (0.160, 0.048),
+  (0.0,   0.048)
+], segs=24)
+  | rot(0, -16, 0)
+  | move(-0.04, 0, 0.61)
+  | smooth(angle=54, weighted=true)
+  | vcolor(low=(0.24, 0.50, 0.56), high=(0.86, 0.98, 0.98), axis=z, ao=0.28, multiply=true)
+  | mat("mycelis_cap", color=(0.22, 0.52, 0.58), metallic=0.06, roughness=0.44)
+
+# Warm golden-yellow radial underside gill skirt tucked cleanly under the rounded dome rim
+gills = revolve([
+  (0.15,  0.052),
+  (0.35,  0.018),
+  (0.395, 0.000),
+  (0.375, -0.012),
+  (0.15,  0.028),
+  (0.15,  0.052)
+], segs=22)
+  | rot(0, -16, 0)
+  | move(-0.04, 0, 0.608)
+  | smooth(angle=45, weighted=true)
+  | vcolor(low=(0.82, 0.66, 0.22), high=(1.0, 0.96, 0.62), axis=z, ao=0.24, multiply=true)
+  | mat("mycelis_gills", color=(0.96, 0.80, 0.30), metallic=0.04, roughness=0.60)
+
+# Raised cream-yellow spotted bumps seated cleanly flush on the plump rounded dome!
+def spot(px, py, pz, r) = icosphere(r, subdiv=1) | scale(1.0, 1.0, 0.62) | move(px, py, pz) | smooth(angle=46, weighted=true) | mat("mycelis_spot", color=(0.96, 0.94, 0.62), metallic=0.04, roughness=0.50, emissive=(0.24, 0.24, 0.08))
+
+sp1 = spot(-0.14, 0.00, 0.976, 0.058)
+sp2 = spot(0.04, 0.14, 0.955, 0.048)
+sp3 = spot(0.04, -0.14, 0.955, 0.048)
+sp4 = spot(-0.24, 0.17, 0.922, 0.050)
+sp5 = spot(-0.24, -0.17, 0.922, 0.050)
+sp6 = spot(0.18, 0.00, 0.925, 0.044)
+sp7 = spot(-0.34, 0.00, 0.885, 0.048)
+sp8 = spot(-0.08, 0.29, 0.878, 0.044)
+sp9 = spot(-0.08, -0.29, 0.878, 0.044)

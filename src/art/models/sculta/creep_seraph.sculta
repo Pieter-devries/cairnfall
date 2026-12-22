@@ -1,0 +1,94 @@
+# Act IV - Fulgoray (V10 P0: Explicit sine-wave S-curve serpentine lamprey eel!)
+# Faces +X, Z-up, hovering cleanly above z=0 (y~0.16..0.92).
+# Uses explicit sin/cos path so the dramatic S-curve NEVER averages out!
+units("m")
+
+def oct_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 45 * pi / 180), dy + ry * sin(k * 45 * pi / 180))
+  for k in range(8)
+]
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+
+# Explicit high-amplitude S-curve path (15 points, zero Bernstein averaging!)
+_N = 14
+_eel_pts = [
+  (0.68 - i * 1.62 / _N,
+   0.38 * sin(i * 2.15 * pi / _N),
+   0.68 - i * 0.42 / _N + 0.12 * cos(i * 1.6 * pi / _N))
+  for i in range(_N + 1)
+]
+_str_l_pts = [
+  (0.58 - i * 1.42 / _N,
+   0.38 * sin(i * 2.15 * pi / _N) + 0.085 * (1.0 - i * 0.72 / _N),
+   0.68 - i * 0.42 / _N + 0.12 * cos(i * 1.6 * pi / _N) + 0.02)
+  for i in range(_N - 2)
+]
+_str_r_pts = [
+  (0.58 - i * 1.42 / _N,
+   0.38 * sin(i * 2.15 * pi / _N) - 0.085 * (1.0 - i * 0.72 / _N),
+   0.68 - i * 0.42 / _N + 0.12 * cos(i * 1.6 * pi / _N) + 0.02)
+  for i in range(_N - 2)
+]
+_fin_pts = [
+  (0.50 - i * 1.38 / _N,
+   0.38 * sin(i * 2.15 * pi / _N),
+   0.68 - i * 0.42 / _N + 0.12 * cos(i * 1.6 * pi / _N) + 0.135 * (1.0 - i * 0.58 / _N))
+  for i in range(_N)
+]
+
+eel_body = sweep(oct_ring(0.145, 0.135), _eel_pts, scale_end=0.22)
+  | smooth(55, weighted=true)
+  | mat("lamprey_gold", color=(0.64, 0.49, 0.26), metallic=0.18, roughness=0.46)
+  | vcolor(low=(0.60, 0.50, 0.38), high=(1.20, 1.12, 0.94), axis=z, ao=0.72, multiply=true)
+
+electric_stripes = (sweep(hex_ring(0.024, 0.018), _str_l_pts, scale_end=0.42)
+  | add(sweep(hex_ring(0.024, 0.018), _str_r_pts, scale_end=0.42)))
+  | smooth(48, weighted=true)
+  | mat("eel_lightning", color=(1.00, 0.80, 0.24), metallic=0.12, roughness=0.14, emissive=(1.00, 0.72, 0.14))
+  | vcolor(low=(0.86, 0.74, 0.48), high=(1.16, 1.12, 0.94), axis=z, ao=0.28, multiply=true)
+
+dorsal_fin = sweep(hex_ring(0.056, 0.018), _fin_pts, scale_end=0.45)
+  | smooth(42, weighted=true)
+  | mat("lamprey_fin", color=(0.74, 0.56, 0.28), metallic=0.14, roughness=0.44, emissive=(0.24, 0.16, 0.04))
+  | vcolor(low=(0.64, 0.54, 0.40), high=(1.18, 1.12, 0.94), axis=z, ao=0.66, multiply=true)
+
+tail_fin = extrude2d([(-0.24, 0.0), (0.04, -0.14), (0.16, 0.0), (0.04, 0.14)], -0.018, 0.018)
+  | bevel("all", 0.004, segs=1)
+  | rot(86, 14, -22)
+  | move(-0.94, 0.17, 0.30)
+  | smooth(40, weighted=true)
+  | mat("lamprey_fin", color=(0.74, 0.56, 0.28), metallic=0.14, roughness=0.44, emissive=(0.22, 0.14, 0.04))
+  | vcolor(low=(0.64, 0.54, 0.40), high=(1.18, 1.12, 0.94), axis=z, ao=0.66, multiply=true)
+
+# Wide flared circular lamprey suction mouth facing +X!
+mouth_funnel = revolve([
+  (0.004, 0.0), (0.14, 0.0), (0.175, 0.08), (0.198, 0.18),
+  (0.172, 0.215), (0.128, 0.195), (0.102, 0.09), (0.004, 0.06)
+], segs=18)
+  | rot(0, 94, 0)
+  | move(0.62, 0.0, 0.80)
+  | smooth(48, weighted=true)
+  | mat("lamprey_gold", color=(0.68, 0.52, 0.28), metallic=0.16, roughness=0.44)
+  | vcolor(low=(0.62, 0.52, 0.40), high=(1.18, 1.12, 0.94), axis=z, ao=0.70, multiply=true)
+
+gullet = cyl(0.110, 0.04, segs=14)
+  | rot(0, 94, 0)
+  | move(0.72, 0.0, 0.79)
+  | smooth(45, weighted=true)
+  | mat("gullet_dark", color=(0.24, 0.13, 0.10), metallic=0.06, roughness=0.80)
+  | vcolor(low=(0.62, 0.54, 0.50), high=(0.94, 0.88, 0.84), axis=z, ao=0.80, multiply=true)
+
+_tooth = cone(0.020, 0.004, 0.062, segs=6)
+  | rot(0, 94, 0)
+  | move(0.04, 0.148, 0.0)
+_teeth_list = [
+  _tooth | rot(k * (360 / 14), 0, 0) | move(0.78, 0.0, 0.785)
+  for k in range(14)
+]
+mouth_teeth = add(_teeth_list)
+  | smooth(38, weighted=true)
+  | mat("ivory_teeth", color=(0.90, 0.82, 0.60), metallic=0.08, roughness=0.38)
+  | vcolor(low=(0.72, 0.66, 0.54), high=(1.14, 1.10, 0.98), axis=z, ao=0.64, multiply=true)

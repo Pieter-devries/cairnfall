@@ -1,0 +1,141 @@
+# Cairnfall WC3/WotLK Hero Fort - Crowbow (Core Repeating Quarrel Battery)
+# Wave 2 Polish: Full vcolor AO on all parts, riveted strapwork, quiver rack, tension cams, ember-steel quarrel
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Stepped battered octagonal masonry bastion footing w/ ashlar plinth lip
+plinth_foot = loft([
+    (0.0, poly(8, 0.46, 22.5)),
+    (0.09, poly(8, 0.44, 22.5)),
+    (0.18, poly(8, 0.37, 22.5)),
+    (0.25, poly(8, 0.35, 22.5)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("ash_stone", color=(0.54, 0.51, 0.47), metallic=0.05, roughness=0.84)
+  | vcolor(low=(0.48, 0.46, 0.44), high=(1.10, 1.06, 1.00), axis=z, ao=0.64, multiply=true)
+
+base_band = torus(0.375, 0.024, segs=24, rings=8)
+  | mat("cast_iron", color=(0.30, 0.28, 0.29), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.54, 0.52, 0.56), high=(1.12, 1.08, 1.04), axis=z, ao=0.68, multiply=true)
+  | move(0, 0, 0.19)
+
+# Four angled swept heartwood watch-frame legs w/ riveted iron collar shoes
+_leg_nw = bezier([(-0.25, 0.25, 0.19), (-0.21, 0.21, 0.47), (-0.17, 0.17, 0.74)], segs=8)
+leg_nw = sweep(poly(6, 0.062), _leg_nw, scale_end=0.80)
+  | mat("heartwood", color=(0.40, 0.28, 0.20), metallic=0.05, roughness=0.80)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.08, 1.03, 0.96), axis=z, ao=0.62, multiply=true)
+
+_leg_ne = bezier([(0.25, 0.25, 0.19), (0.21, 0.21, 0.47), (0.17, 0.17, 0.74)], segs=8)
+leg_ne = sweep(poly(6, 0.062), _leg_ne, scale_end=0.80)
+  | mat("heartwood", color=(0.40, 0.28, 0.20), metallic=0.05, roughness=0.80)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.08, 1.03, 0.96), axis=z, ao=0.62, multiply=true)
+
+_leg_sw = bezier([(-0.25, -0.25, 0.19), (-0.21, -0.21, 0.47), (-0.17, -0.17, 0.74)], segs=8)
+leg_sw = sweep(poly(6, 0.062), _leg_sw, scale_end=0.80)
+  | mat("heartwood", color=(0.40, 0.28, 0.20), metallic=0.05, roughness=0.80)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.08, 1.03, 0.96), axis=z, ao=0.62, multiply=true)
+
+_leg_se = bezier([(0.25, -0.25, 0.19), (0.21, -0.21, 0.47), (0.17, -0.17, 0.74)], segs=8)
+leg_se = sweep(poly(6, 0.062), _leg_se, scale_end=0.80)
+  | mat("heartwood", color=(0.40, 0.28, 0.20), metallic=0.05, roughness=0.80)
+  | vcolor(low=(0.50, 0.46, 0.42), high=(1.08, 1.03, 0.96), axis=z, ao=0.62, multiply=true)
+
+# Forged-iron diagonal cross-bracing & brass mid-frame gusset plate
+br_n1 = tube([(-0.22, 0.22, 0.28), (0.18, 0.18, 0.66)], r=0.023, segs=6) | mat("cast_iron", color=(0.32, 0.30, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.55,0.52,0.55), high=(1.08,1.06,1.02), axis=z, ao=0.66, multiply=true)
+br_n2 = tube([(0.22, 0.22, 0.28), (-0.18, 0.18, 0.66)], r=0.023, segs=6) | mat("cast_iron", color=(0.32, 0.30, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.55,0.52,0.55), high=(1.08,1.06,1.02), axis=z, ao=0.66, multiply=true)
+br_s1 = tube([(-0.22, -0.22, 0.28), (0.18, -0.18, 0.66)], r=0.023, segs=6) | mat("cast_iron", color=(0.32, 0.30, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.55,0.52,0.55), high=(1.08,1.06,1.02), axis=z, ao=0.66, multiply=true)
+br_s2 = tube([(0.22, -0.22, 0.28), (-0.18, -0.18, 0.66)], r=0.023, segs=6) | mat("cast_iron", color=(0.32, 0.30, 0.31), metallic=0.84, roughness=0.32) | vcolor(low=(0.55,0.52,0.55), high=(1.08,1.06,1.02), axis=z, ao=0.66, multiply=true)
+
+gusset_n = sphere(0.036, segs=6, rings=5) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24) | move(0.0, 0.205, 0.47)
+gusset_s = sphere(0.036, segs=6, rings=5) | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24) | move(0.0, -0.205, 0.47)
+
+# Riveted iron deck + hollow crenellated basalt parapet w/ merlons
+deck_floor = box(0.58, 0.58, 0.08)
+  | bevel("vertical", 0.04, segs=1)
+  | mat("cast_iron", color=(0.32, 0.30, 0.31), metallic=0.82, roughness=0.34)
+  | vcolor(low=(0.54, 0.52, 0.54), high=(1.08, 1.05, 1.02), axis=z, ao=0.64, multiply=true)
+  | move(0, 0, 0.72)
+
+parapet_ring = extrude2d(
+    [(-0.31, -0.31), (0.31, -0.31), (0.31, 0.31), (-0.31, 0.31)],
+    0.75, 0.90,
+    holes=[[(-0.22, -0.22), (0.22, -0.22), (0.22, 0.22), (-0.22, 0.22)]]
+  )
+  | bevel("top_rim", 0.012, segs=1)
+  | mat("basalt_mid", color=(0.34, 0.33, 0.38), metallic=0.14, roughness=0.72)
+  | vcolor(low=(0.52, 0.50, 0.54), high=(1.10, 1.06, 1.02), axis=z, ao=0.64, multiply=true)
+
+# Verdigris-brass parapet strapwork corner caps
+merlon_nw = box(0.115, 0.115, 0.095) | bevel("top_rim", 0.012, segs=1) | mat("ash_stone", color=(0.56, 0.53, 0.49), roughness=0.80) | vcolor(low=(0.62,0.58,0.54), high=(1.12,1.08,1.02), axis=z, ao=0.66, multiply=true) | move(-0.26, 0.26, 0.935)
+merlon_sw = box(0.115, 0.115, 0.095) | bevel("top_rim", 0.012, segs=1) | mat("ash_stone", color=(0.56, 0.53, 0.49), roughness=0.80) | vcolor(low=(0.62,0.58,0.54), high=(1.12,1.08,1.02), axis=z, ao=0.66, multiply=true) | move(-0.26, -0.26, 0.935)
+merlon_ne = box(0.115, 0.115, 0.085) | bevel("top_rim", 0.012, segs=1) | mat("ash_stone", color=(0.56, 0.53, 0.49), roughness=0.80) | vcolor(low=(0.62,0.58,0.54), high=(1.12,1.08,1.02), axis=z, ao=0.66, multiply=true) | move(0.26, 0.26, 0.93)
+merlon_se = box(0.115, 0.115, 0.085) | bevel("top_rim", 0.012, segs=1) | mat("ash_stone", color=(0.56, 0.53, 0.49), roughness=0.80) | vcolor(low=(0.62,0.58,0.54), high=(1.12,1.08,1.02), axis=z, ao=0.66, multiply=true) | move(0.26, -0.26, 0.93)
+
+# Lathe-revolved brass swivel turret pedestal
+swivel = revolve([
+    (0.0, 0.76), (0.145, 0.76), (0.145, 0.82), (0.09, 0.86),
+    (0.115, 0.94), (0.13, 1.02), (0.0, 1.02)
+  ], segs=16)
+  | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.58, 0.50, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+
+# Carved timber quarrel stock + iron rail cheek straps aiming +X
+stock = box(0.66, 0.17, 0.11)
+  | bevel("all", 0.016, segs=1)
+  | mat("heartwood", color=(0.42, 0.29, 0.20), metallic=0.06, roughness=0.76)
+  | vcolor(low=(0.54, 0.48, 0.44), high=(1.10, 1.04, 0.96), axis=z, ao=0.64, multiply=true)
+  | rot(0, -6, 0) | move(0.10, 0, 1.04)
+
+# Side quiver rack holding 3 spare steel bolts vertically on rear-left parapet
+quiver = box(0.11, 0.11, 0.22)
+  | bevel("top_rim", 0.010, segs=1)
+  | mat("ash_leather", color=(0.38, 0.28, 0.20), metallic=0.08, roughness=0.82)
+  | vcolor(low=(0.52, 0.48, 0.44), high=(1.08, 1.04, 0.98), axis=z, ao=0.66, multiply=true)
+  | rot(-8, 0, 0) | move(-0.18, 0.20, 0.94)
+
+q_bolt_1 = cone(0.022, 0.004, 0.12, segs=5) | mat("forged_steel", color=(0.76, 0.72, 0.66), metallic=0.88, roughness=0.22) | move(-0.20, 0.19, 1.10)
+q_bolt_2 = cone(0.022, 0.004, 0.12, segs=5) | mat("weathered_brass", color=(0.86, 0.70, 0.34), metallic=0.88, roughness=0.22) | move(-0.16, 0.21, 1.11)
+
+# Brass ratchet winch drum & twin side cam wheels
+drum = cyl(0.092, 0.27, segs=14, axis="y")
+  | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(-0.08, 0, 1.07)
+
+# Swept curved laminated steel bow limbs w/ bronze tension cams
+_limb_l = bezier([(0.28, 0.04, 1.05), (0.32, 0.23, 1.06), (0.20, 0.39, 1.07), (0.09, 0.46, 1.08)], segs=12)
+limb_l = sweep(poly(6, 0.046), _limb_l, scale_end=0.45)
+  | mat("forged_steel", color=(0.56, 0.54, 0.52), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.56, 0.54, 0.58), high=(1.12, 1.10, 1.06), axis=z, ao=0.68, multiply=true)
+
+_limb_r = bezier([(0.28, -0.04, 1.05), (0.32, -0.23, 1.06), (0.20, -0.39, 1.07), (0.09, -0.46, 1.08)], segs=12)
+limb_r = sweep(poly(6, 0.046), _limb_r, scale_end=0.45)
+  | mat("forged_steel", color=(0.56, 0.54, 0.52), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.56, 0.54, 0.58), high=(1.12, 1.10, 1.06), axis=z, ao=0.68, multiply=true)
+
+cam_l = cyl(0.042, 0.056, segs=10) | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20) | move(0.09, 0.46, 1.08)
+cam_r = cyl(0.042, 0.056, segs=10) | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20) | move(0.09, -0.46, 1.08)
+
+str_l = tube([(0.09, 0.45, 1.08), (-0.08, 0.03, 1.08)], r=0.012, segs=6) | mat("forged_steel", color=(0.82, 0.78, 0.72), metallic=0.86, roughness=0.24)
+str_r = tube([(0.09, -0.45, 1.08), (-0.08, -0.03, 1.08)], r=0.012, segs=6) | mat("forged_steel", color=(0.82, 0.78, 0.72), metallic=0.86, roughness=0.24)
+
+# Loaded forged-iron bolt with recessed molten-ember tip (no flat yellow sticker!)
+bolt_shaft = cyl(0.022, 0.38, segs=8, axis="x")
+  | mat("forged_steel", color=(0.64, 0.60, 0.56), metallic=0.88, roughness=0.22)
+  | rot(0, -6, 0) | move(0.22, 0, 1.09)
+
+bolt_head = revolve([(0.0, 0.0), (0.056, 0.0), (0.032, 0.08), (0.008, 0.22), (0.0, 0.23)], segs=6)
+  | mat("ember_bolt", color=(0.92, 0.44, 0.14), metallic=0.48, roughness=0.16, emissive=(0.95, 0.38, 0.10))
+  | vcolor(low=(0.70, 0.56, 0.48), high=(1.12, 0.96, 0.80), axis=z, ao=0.66, multiply=true)
+  | rot(0, 84, 0) | move(0.39, 0, 1.11)
+
+bolt_l = cone(0.025, 0.005, 0.20, segs=6) | mat("forged_steel", color=(0.76, 0.72, 0.66), metallic=0.88, roughness=0.22) | rot(0, 84, 0) | move(0.41, 0.075, 1.075)
+bolt_r = cone(0.025, 0.005, 0.20, segs=6) | mat("forged_steel", color=(0.76, 0.72, 0.66), metallic=0.88, roughness=0.22) | rot(0, 84, 0) | move(0.41, -0.075, 1.075)
+
+# Ornate brass sight spire mounted flush on rear stock
+sight = revolve([(0.0, 0.0), (0.042, 0.0), (0.028, 0.09), (0.038, 0.12), (0.008, 0.21), (0.0, 0.22)], segs=8)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.60, 0.52, 0.42), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(-0.18, 0, 1.08)

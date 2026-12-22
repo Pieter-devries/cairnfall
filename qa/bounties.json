@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "season": 1,
+  "scoring": {
+    "severity": {
+      "S0": 1000,
+      "S1": 500,
+      "S2": 200,
+      "S3": 50
+    },
+    "bonuses": {
+      "first-blood": 100,
+      "poc-test": 150,
+      "lockstep-diff": 200,
+      "cross-dept": 100
+    },
+    "penalties": {
+      "invalid": -50,
+      "scope-violation": -200
+    }
+  },
+  "bounties": [
+    {
+      "id": "BUG-001",
+      "hunter": "qa-render-breaker",
+      "severity": "S1",
+      "status": "fixed",
+      "title": "Desktop 1440x900 clips bottom rows and half of Ice Sanctum",
+      "target": "src/art/renderer.js",
+      "repro": "Open http://127.0.0.1:4173 at 1440x900, select Stormforge, observe bottom edge of snow plateau & Ice Sanctum clipped below y=900.",
+      "tags": [
+        "first-blood"
+      ],
+      "points": 600,
+      "createdAt": "2026-12-22T03:11:50.404Z",
+      "triagedAt": "2026-12-22T05:11:19.713Z",
+      "notes": "Verified fixed in headless Chrome WebGL2 re-audit"
+    },
+    {
+      "id": "BUG-002",
+      "hunter": "qa-render-breaker",
+      "severity": "S2",
+      "status": "fixed",
+      "title": "Canvas backing buffer exceeds CSS layout height by 52 CSS px",
+      "target": "src/main.js",
+      "repro": "At 390x844 DPR 2: backing 780x1396 (390x698 CSS eq) vs CSS 390x646 (+52px vertical squash, glAspect 0.5587 vs cssAspect 0.6037).",
+      "tags": [
+        "cross-dept"
+      ],
+      "points": 300,
+      "createdAt": "2026-12-22T03:11:50.597Z",
+      "triagedAt": "2026-12-22T05:11:19.806Z",
+      "notes": "Verified fixed in headless Chrome WebGL2 re-audit"
+    },
+    {
+      "id": "BUG-003",
+      "hunter": "qa-render-breaker",
+      "severity": "S2",
+      "status": "fixed",
+      "title": "Missing /favicon.ico causes HTTP 404 console error on load",
+      "target": "index.html",
+      "repro": "Load http://127.0.0.1:4173 and inspect DevTools Network/Console: GET /favicon.ico returns 404.",
+      "tags": [],
+      "points": 200,
+      "createdAt": "2026-12-22T03:11:50.768Z",
+      "triagedAt": "2026-12-22T05:11:19.896Z",
+      "notes": "Verified fixed in headless Chrome WebGL2 re-audit"
+    },
+    {
+      "id": "BUG-004",
+      "hunter": "qa-mobile-chaos",
+      "severity": "S3",
+      "status": "fixed",
+      "title": "Mobile 390x844 crops bottom corner tiles and side glacier rocks",
+      "target": "src/art/renderer.js",
+      "repro": "Emulate 390x844, select a faction, observe far-left/right bottom tiles & glacier rocks cropped past viewport edges.",
+      "tags": [
+        "first-blood"
+      ],
+      "points": 150,
+      "createdAt": "2026-12-22T03:11:50.943Z",
+      "triagedAt": "2026-12-22T05:11:19.983Z",
+      "notes": "Verified fixed in headless Chrome WebGL2 re-audit"
+    },
+    {
+      "id": "BUG-005",
+      "hunter": "qa-mobile-chaos",
+      "severity": "S3",
+      "status": "fixed",
+      "title": "Mobile badge wrap and desktop 5-tower grid orphan button",
+      "target": "styles/main.css",
+      "repro": "On 390x844 badges wrap onto 2 lines; on 1440x900 2-column dock leaves signature tower as an orphan in row 3.",
+      "tags": [],
+      "points": 50,
+      "createdAt": "2026-12-22T03:11:51.124Z",
+      "triagedAt": "2026-12-22T05:11:20.077Z",
+      "notes": "Verified fixed in headless Chrome WebGL2 re-audit"
+    }
+  ]
+}

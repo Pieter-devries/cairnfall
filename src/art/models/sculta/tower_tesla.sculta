@@ -1,0 +1,74 @@
+# Cairnfall WC3/WotLK Hero Fort - Arc-Crown (Arc-Saints Double-Coil Lightning Spire)
+# Wave 2 Polish: Full vcolor AO, double-coil helical copper cage, verdigris flying buttresses, caged plasma orb
+units("m")
+smooth(44)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Stepped square-chamfered basalt plinth w/ iron rim
+plinth = loft([
+    (0.0, poly(8, 0.45, 22.5)),
+    (0.11, poly(8, 0.42, 22.5)),
+    (0.18, poly(8, 0.34, 22.5)),
+    (0.24, poly(8, 0.30, 22.5)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.30, 0.29, 0.35), metallic=0.14, roughness=0.76)
+  | vcolor(low=(0.46, 0.44, 0.50), high=(1.12, 1.08, 1.04), axis=z, ao=0.62, multiply=true)
+
+# Four sweeping curved gothic verdigris flying buttresses w/ full vcolor gradient
+_fb = bezier([(0.34, 0.0, 0.14), (0.36, 0.0, 0.48), (0.25, 0.0, 0.86), (0.14, 0.0, 1.18)], segs=14)
+butt_a = sweep(poly(6, 0.044), _fb, scale_end=0.58) | mat("verdigris_bronze", color=(0.30, 0.52, 0.45), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.12,1.10,1.04), axis=z, ao=0.62, multiply=true) | rot(0, 0, 45)
+butt_b = sweep(poly(6, 0.044), _fb, scale_end=0.58) | mat("verdigris_bronze", color=(0.30, 0.52, 0.45), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.12,1.10,1.04), axis=z, ao=0.62, multiply=true) | rot(0, 0, 135)
+butt_c = sweep(poly(6, 0.044), _fb, scale_end=0.58) | mat("verdigris_bronze", color=(0.30, 0.52, 0.45), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.12,1.10,1.04), axis=z, ao=0.62, multiply=true) | rot(0, 0, 225)
+butt_d = sweep(poly(6, 0.044), _fb, scale_end=0.58) | mat("verdigris_bronze", color=(0.30, 0.52, 0.45), metallic=0.72, roughness=0.34) | vcolor(low=(0.48,0.56,0.54), high=(1.12,1.10,1.04), axis=z, ao=0.62, multiply=true) | rot(0, 0, 315)
+
+grod_a = cone(0.034, 0.008, 0.30, segs=6) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.56,0.48,0.40), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(0.29, 0.29, 0.23)
+grod_b = cone(0.034, 0.008, 0.30, segs=6) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.56,0.48,0.40), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(-0.29, 0.29, 0.23)
+grod_c = cone(0.034, 0.008, 0.30, segs=6) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.56,0.48,0.40), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(-0.29, -0.29, 0.23)
+grod_d = cone(0.034, 0.008, 0.30, segs=6) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.56,0.48,0.40), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(0.29, -0.29, 0.23)
+
+# Central oxidized-copper conduction mast w/ stepped ceramic insulator core
+core_mast = revolve([
+    (0.0, 0.20), (0.075, 0.20), (0.056, 0.72), (0.048, 1.24), (0.0, 1.24)
+  ], segs=12)
+  | mat("oxidized_copper", color=(0.68, 0.42, 0.26), metallic=0.84, roughness=0.26)
+  | vcolor(low=(0.54, 0.46, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+
+# Primary helical copper induction coil winding up the core
+coil_helix = thread(0.068, 0.106, 0.088, 5)
+  | mat("oxidized_copper", color=(0.80, 0.50, 0.28), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.46, 0.40), high=(1.14, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.42)
+
+# Three concentric copper & brass resonance rings bracing the flying buttresses
+ring_1 = torus(0.26, 0.025, segs=22, rings=8) | mat("oxidized_copper", color=(0.74, 0.44, 0.26), metallic=0.86, roughness=0.26) | vcolor(low=(0.56,0.48,0.42), high=(1.10,1.04,0.98), axis=z, ao=0.66, multiply=true) | move(0, 0, 0.50)
+ring_2 = torus(0.208, 0.026, segs=22, rings=8) | mat("oxidized_copper", color=(0.80, 0.52, 0.28), metallic=0.88, roughness=0.22) | vcolor(low=(0.58,0.50,0.42), high=(1.12,1.06,0.98), axis=z, ao=0.66, multiply=true) | move(0, 0, 0.80)
+ring_3 = torus(0.168, 0.028, segs=22, rings=8) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | vcolor(low=(0.60,0.52,0.44), high=(1.14,1.08,1.00), axis=z, ao=0.66, multiply=true) | move(0, 0, 1.06)
+
+# Lathe-turned riveted brass collector dish crowning the mast
+collector = revolve([
+    (0.0, 1.20), (0.14, 1.20), (0.27, 1.26), (0.28, 1.32),
+    (0.21, 1.34), (0.12, 1.28), (0.0, 1.28)
+  ], segs=18)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.90, roughness=0.20)
+  | vcolor(low=(0.58, 0.50, 0.42), high=(1.14, 1.08, 1.00), axis=z, ao=0.64, multiply=true)
+
+# Swept twin-prong galvanic discharge cage horns + tilted copper electrode ring
+_hn = bezier([(0.16, 0.0, 1.28), (0.25, 0.0, 1.44), (0.19, 0.0, 1.62), (0.10, 0.0, 1.72)], segs=10)
+horn_l = sweep(poly(6, 0.030), _hn, scale_end=0.35) | mat("verdigris_bronze", color=(0.36, 0.58, 0.50), metallic=0.76, roughness=0.30) | vcolor(low=(0.54,0.60,0.58), high=(1.12,1.10,1.06), axis=z, ao=0.66, multiply=true) | rot(0, 0, 90)
+horn_r = sweep(poly(6, 0.030), _hn, scale_end=0.35) | mat("verdigris_bronze", color=(0.36, 0.58, 0.50), metallic=0.76, roughness=0.30) | vcolor(low=(0.54,0.60,0.58), high=(1.12,1.10,1.06), axis=z, ao=0.66, multiply=true) | rot(0, 0, -90)
+
+crown_cage = torus(0.19, 0.018, segs=20, rings=6)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.88, roughness=0.22)
+  | rot(18, -12, 0) | move(0, 0, 1.48)
+
+# Refined glowing pale-cyan galvanic plasma orb & needle spire
+crown_orb = sphere(0.118, segs=14, rings=10)
+  | mat("arc_core", color=(0.62, 0.94, 0.98), metallic=0.18, roughness=0.06, emissive=(0.38, 0.90, 1.00))
+  | vcolor(low=(0.62, 0.80, 0.88), high=(1.16, 1.18, 1.20), axis=z, ao=0.68, multiply=true)
+  | move(0, 0, 1.49)
+
+spire = cone(0.030, 0.005, 0.24, segs=6)
+  | mat("arc_halo", color=(0.48, 0.88, 0.96), metallic=0.35, roughness=0.10, emissive=(0.28, 0.82, 0.96))
+  | move(0, 0, 1.65)

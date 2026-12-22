@@ -1,0 +1,161 @@
+# Act III - Vaporwing (V10 P0: Basalt manta-drake w/ BOLD billowing sculpted flame/smoke
+# plume trail rising off wings/back + longer spiked whip tail!)
+# Faces +X, Z-up, soaring cleanly above z=0 (z~0.16..1.18).
+units("m")
+
+def oct_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 45 * pi / 180), dy + ry * sin(k * 45 * pi / 180))
+  for k in range(8)
+]
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+
+# Sleek broad diamond basalt manta torso hovering mid-air
+body = loft([
+  (0.00, oct_ring(0.075, 0.11)),
+  (0.22, oct_ring(0.14, 0.24)),
+  (0.46, oct_ring(0.16, 0.29)),
+  (0.66, oct_ring(0.13, 0.21)),
+  (0.78, oct_ring(0.075, 0.11))
+])
+  | rot(0, 88, 0)
+  | move(-0.34, 0.0, 0.50)
+  | smooth(42, weighted=true)
+  | mat("basalt_hide", color=(0.30, 0.28, 0.31), metallic=0.22, roughness=0.58)
+  | vcolor(low=(0.56, 0.52, 0.54), high=(1.14, 1.08, 1.06), axis=z, ao=0.76, multiply=true)
+
+# Wide diamond-swept curved basalt pectoral wings sweeping sharply up at wingtips!
+_manta_pts = [
+  (0.32, 0.04), (0.29, 0.36), (0.15, 0.72), (-0.06, 1.04),
+  (-0.20, 0.76), (-0.30, 0.40), (-0.28, 0.06)
+]
+_wing_l = extrude2d(_manta_pts, -0.028, 0.028)
+  | deform("bend", axis=x, angle=46, subdivs=5)
+  | rot(10, -4, 0)
+  | move(0.04, 0.12, 0.48)
+wings = (_wing_l | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("basalt_hide", color=(0.31, 0.29, 0.32), metallic=0.22, roughness=0.56)
+  | vcolor(low=(0.56, 0.52, 0.54), high=(1.14, 1.08, 1.06), axis=z, ao=0.74, multiply=true)
+
+_lead_l = sweep(hex_ring(0.044, 0.034), bezier([
+  (0.34, 0.16, 0.48),
+  (0.31, 0.46, 0.55),
+  (0.17, 0.78, 0.70),
+  (-0.04, 1.06, 0.94)
+], segs=14), scale_end=0.28)
+leading_edges = (_lead_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("basalt_ridge", color=(0.39, 0.35, 0.35), metallic=0.28, roughness=0.48)
+  | vcolor(low=(0.60, 0.54, 0.52), high=(1.16, 1.10, 1.06), axis=z, ao=0.70, multiply=true)
+
+# Bright glowing magma crack veins tracing across both manta wings!
+_lvein_l = sweep(hex_ring(0.017, 0.012), bezier([
+  (0.18, 0.22, 0.56),
+  (0.12, 0.50, 0.62),
+  (-0.02, 0.84, 0.79)
+], segs=10), scale_end=0.45)
+_lvein2_l = sweep(hex_ring(0.015, 0.011), bezier([
+  (0.04, 0.26, 0.55),
+  (-0.08, 0.48, 0.60),
+  (-0.15, 0.74, 0.71)
+], segs=10), scale_end=0.45)
+wing_veins = ((_lvein_l | add(_lvein2_l)) | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("magma_glow", color=(1.00, 0.48, 0.12), metallic=0.12, roughness=0.16, emissive=(0.98, 0.40, 0.08))
+  | vcolor(low=(0.84, 0.60, 0.44), high=(1.14, 1.04, 0.88), axis=z, ao=0.35, multiply=true)
+
+# Fierce horned draconic head integrated smoothly into broad manta chest
+head = extrude2d([(-0.10, -0.14), (0.08, -0.12), (0.24, -0.055), (0.27, 0.0), (0.24, 0.055), (0.08, 0.12), (-0.10, 0.14)], -0.068, 0.068)
+  | bevel("all", 0.012, segs=1)
+  | rot(0, 8, 0)
+  | move(0.42, 0.0, 0.49)
+  | smooth(38, weighted=true)
+  | mat("basalt_ridge", color=(0.37, 0.34, 0.34), metallic=0.24, roughness=0.52)
+  | vcolor(low=(0.58, 0.54, 0.52), high=(1.16, 1.10, 1.04), axis=z, ao=0.72, multiply=true)
+
+jaw = extrude2d([(-0.08, -0.10), (0.08, -0.085), (0.20, -0.036), (0.22, 0.0), (0.20, 0.036), (0.08, 0.085), (-0.08, 0.10)], -0.030, 0.030)
+  | bevel("all", 0.006, segs=1)
+  | rot(0, 22, 0)
+  | move(0.40, 0.0, 0.41)
+  | smooth(38, weighted=true)
+  | mat("basalt_hide", color=(0.29, 0.27, 0.29), metallic=0.22, roughness=0.58)
+  | vcolor(low=(0.56, 0.52, 0.52), high=(1.12, 1.06, 1.02), axis=z, ao=0.76, multiply=true)
+
+_horn_l = sweep(hex_ring(0.030, 0.023), bezier([
+  (0.42, 0.11, 0.56),
+  (0.32, 0.17, 0.63),
+  (0.20, 0.19, 0.69)
+], segs=8), scale_end=0.18)
+horns = (_horn_l | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("basalt_ridge", color=(0.44, 0.39, 0.36), metallic=0.28, roughness=0.46)
+  | vcolor(low=(0.62, 0.56, 0.52), high=(1.16, 1.10, 1.04), axis=z, ao=0.68, multiply=true)
+
+_eye_l = box(0.048, 0.026, 0.024) | bevel("all", 0.003, segs=1) | rot(0, 8, -22) | move(0.56, 0.088, 0.52)
+eyes = (_eye_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("magma_glow", color=(1.00, 0.58, 0.14), metallic=0.12, roughness=0.14, emissive=(0.98, 0.48, 0.08))
+  | vcolor(low=(0.86, 0.68, 0.48), high=(1.14, 1.04, 0.88), axis=z, ao=0.34, multiply=true)
+
+# 4 Glowing volcanic cheek/neck gill slits per side!
+_g1 = box(0.020, 0.038, 0.086) | rot(0, 18, 0) | move(0.32, 0.21, 0.44)
+_g2 = box(0.020, 0.038, 0.094) | rot(0, 18, 0) | move(0.26, 0.23, 0.44)
+_g3 = box(0.020, 0.038, 0.092) | rot(0, 18, 0) | move(0.20, 0.24, 0.45)
+_g4 = box(0.020, 0.038, 0.080) | rot(0, 18, 0) | move(0.14, 0.24, 0.46)
+cheek_gills = ((_g1 | add(_g2) | add(_g3) | add(_g4)) | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("magma_glow", color=(1.00, 0.48, 0.10), metallic=0.14, roughness=0.16, emissive=(0.96, 0.38, 0.06))
+  | vcolor(low=(0.84, 0.60, 0.44), high=(1.14, 1.04, 0.88), axis=z, ao=0.36, multiply=true)
+
+# SIGNATURE BOLD SWEEPING FLAME/SMOKE RIBBONS surging off the dorsal ridge (NO egg kebab!)
+def ribbon_path(y0, z0, dy, lift, xend) = [
+  (0.22 - i * (0.22 - xend) / 10,
+   y0 + dy * sin(i * 1.4 * pi / 10),
+   z0 + lift * (i / 10) + 0.07 * sin(i * 2.2 * pi / 10))
+  for i in range(11)
+]
+plume_center = sweep(hex_ring(0.115, 0.056), ribbon_path(0.0, 0.62, 0.08, 0.44, -1.06), scale_end=0.18)
+  | smooth(52, weighted=true)
+  | mat("plume_fire", color=(1.00, 0.56, 0.16), metallic=0.04, roughness=0.28, emissive=(0.94, 0.42, 0.08))
+  | vcolor(low=(0.84, 0.56, 0.38), high=(1.16, 1.06, 0.88), axis=z, ao=0.32, multiply=true)
+
+plume_upper = sweep(hex_ring(0.082, 0.042), ribbon_path(0.04, 0.66, -0.10, 0.56, -0.92), scale_end=0.16)
+  | smooth(52, weighted=true)
+  | mat("plume_smoke", color=(0.92, 0.58, 0.28), metallic=0.04, roughness=0.44, emissive=(0.64, 0.26, 0.06))
+  | vcolor(low=(0.74, 0.56, 0.44), high=(1.14, 1.04, 0.92), axis=z, ao=0.42, multiply=true)
+
+_pw_l = sweep(hex_ring(0.064, 0.036), ribbon_path(0.20, 0.58, 0.14, 0.36, -0.84), scale_end=0.16)
+plume_wisps = (_pw_l | mirror(y))
+  | smooth(52, weighted=true)
+  | mat("plume_fire", color=(0.98, 0.48, 0.14), metallic=0.04, roughness=0.32, emissive=(0.84, 0.34, 0.06))
+  | vcolor(low=(0.82, 0.56, 0.40), high=(1.14, 1.04, 0.90), axis=z, ao=0.38, multiply=true)
+
+# Longer dramatic arching barbed whip tail w/ spines seated directly on tail centerline!
+tail = sweep(hex_ring(0.080, 0.068), bezier([
+  (-0.30, 0.0, 0.48),
+  (-0.76, 0.0, 0.38),
+  (-0.96, 0.0, 0.20),
+  (-0.62, 0.0, 0.16),
+  (-0.20, 0.0, 0.22)
+], segs=12), scale_end=0.22)
+  | smooth(48, weighted=true)
+  | mat("basalt_hide", color=(0.30, 0.28, 0.31), metallic=0.24, roughness=0.56)
+  | vcolor(low=(0.56, 0.52, 0.54), high=(1.14, 1.08, 1.06), axis=z, ao=0.74, multiply=true)
+
+_ts1 = extrude2d([(-0.04, 0.0), (0.04, 0.0), (-0.06, 0.09)], -0.012, 0.012) | bevel("all", 0.003, segs=1) | rot(90, 0, 0) | move(-0.54, 0.0, 0.41)
+_ts2 = extrude2d([(-0.04, 0.0), (0.04, 0.0), (-0.06, 0.09)], -0.012, 0.012) | bevel("all", 0.003, segs=1) | rot(90, -24, 0) | move(-0.70, 0.0, 0.34)
+tail_spines = (_ts1 | add(_ts2))
+  | smooth(38, weighted=true)
+  | mat("basalt_ridge", color=(0.39, 0.35, 0.35), metallic=0.28, roughness=0.48)
+  | vcolor(low=(0.60, 0.54, 0.52), high=(1.14, 1.08, 1.04), axis=z, ao=0.70, multiply=true)
+
+tail_blade = extrude2d([(-0.20, 0.0), (0.04, -0.11), (0.24, 0.0), (0.04, 0.11)], -0.016, 0.016)
+  | bevel("all", 0.004, segs=1)
+  | rot(0, -14, 0)
+  | move(-0.14, 0.0, 0.24)
+  | smooth(38, weighted=true)
+  | mat("basalt_ridge", color=(0.40, 0.36, 0.35), metallic=0.28, roughness=0.48)
+  | vcolor(low=(0.60, 0.54, 0.52), high=(1.14, 1.08, 1.04), axis=z, ao=0.70, multiply=true)

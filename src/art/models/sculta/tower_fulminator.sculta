@@ -1,0 +1,77 @@
+# Cairnfall WC3/WotLK Hero Fort - Fulminator (Arc-Saints Pierce Rail Accelerator)
+# Long angled dual-rail magnetic accelerator cannon, glowing copper windings, heavy side flywheel
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Heavy chamfered basalt & iron pedestal pad (stationary base <= 0.36)
+pad = loft([
+    (0.0, poly(8, 0.45, 22.5)),
+    (0.10, poly(8, 0.43, 22.5)),
+    (0.18, poly(8, 0.37, 22.5)),
+  ])
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("basalt_mid", color=(0.28, 0.27, 0.33), metallic=0.14, roughness=0.76)
+  | vcolor(low=(0.46, 0.44, 0.50), high=(1.10, 1.06, 1.02), axis=z, ao=0.62, multiply=true)
+
+turntable = revolve([(0.0, 0.18), (0.34, 0.18), (0.33, 0.26), (0.28, 0.30), (0.0, 0.30)], segs=20)
+  | mat("cast_iron", color=(0.30, 0.28, 0.32), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.52, 0.50, 0.56), high=(1.10, 1.08, 1.04), axis=z, ao=0.66, multiply=true)
+
+# Twin sturdy turret yoke cheeks supporting the rail pivot
+yoke_l = box(0.36, 0.095, 0.38)
+  | bevel("all", 0.016, segs=1)
+  | mat("cast_iron", color=(0.30, 0.29, 0.33), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.50, 0.48, 0.54), high=(1.12, 1.08, 1.04), axis=z, ao=0.64, multiply=true)
+  | move(-0.08, 0.185, 0.46)
+
+yoke_r = box(0.36, 0.095, 0.38)
+  | bevel("all", 0.016, segs=1)
+  | mat("cast_iron", color=(0.30, 0.29, 0.33), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.50, 0.48, 0.54), high=(1.12, 1.08, 1.04), axis=z, ao=0.64, multiply=true)
+  | move(-0.08, -0.185, 0.46)
+
+# Prominent spoked cast-iron & brass dynamo flywheel mounted on the left side
+wheel_rim = torus(0.18, 0.028, segs=22, rings=8)
+  | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | rot(90, 0, 0) | move(-0.08, 0.285, 0.50)
+wheel_sp1 = box(0.34, 0.032, 0.038) | mat("cast_iron", color=(0.30, 0.28, 0.32), metallic=0.84, roughness=0.30) | move(-0.08, 0.285, 0.50)
+wheel_sp2 = box(0.038, 0.032, 0.34) | mat("cast_iron", color=(0.30, 0.28, 0.32), metallic=0.84, roughness=0.30) | move(-0.08, 0.285, 0.50)
+wheel_hub = cyl(0.056, 0.08, segs=10, axis="y") | mat("oxidized_copper", color=(0.80, 0.50, 0.28), metallic=0.88, roughness=0.22) | move(-0.08, 0.295, 0.50)
+
+# Heavy breech housing at rear
+breech = box(0.34, 0.28, 0.24)
+  | bevel("all", 0.020, segs=1)
+  | mat("cast_iron", color=(0.28, 0.27, 0.32), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.50, 0.48, 0.54), high=(1.12, 1.08, 1.04), axis=z, ao=0.64, multiply=true)
+  | rot(0, -18, 0) | move(-0.22, 0, 0.64)
+
+# Long angled dual-rail magnetic accelerator barrels pointing +X & skyward
+rail_top = box(0.96, 0.085, 0.068)
+  | bevel("all", 0.012, segs=1)
+  | mat("forged_steel", color=(0.54, 0.54, 0.58), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.54, 0.60), high=(1.14, 1.12, 1.08), axis=z, ao=0.66, multiply=true)
+  | rot(0, -18, 0) | move(0.24, 0, 0.87)
+
+rail_bot = box(0.96, 0.085, 0.068)
+  | bevel("all", 0.012, segs=1)
+  | mat("forged_steel", color=(0.54, 0.54, 0.58), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.54, 0.60), high=(1.14, 1.12, 1.08), axis=z, ao=0.66, multiply=true)
+  | rot(0, -18, 0) | move(0.29, 0, 0.72)
+
+# Focused cyan-amber plasma accelerator channel sandwiched between the twin rails
+rail_core = box(0.84, 0.032, 0.032)
+  | mat("arc_core", color=(0.54, 0.94, 1.00), metallic=0.14, roughness=0.05, emissive=(0.34, 0.88, 1.00))
+  | rot(0, -18, 0) | move(0.24, 0, 0.79)
+
+# Four angled copper induction coils wrapping both rails
+ind_1 = torus(0.118, 0.022, segs=18, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 72, 0) | move(-0.02, 0, 0.705)
+ind_2 = torus(0.118, 0.022, segs=18, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 72, 0) | move(0.18, 0, 0.77)
+ind_3 = torus(0.118, 0.022, segs=18, rings=6) | mat("weathered_brass", color=(0.86, 0.68, 0.30), metallic=0.90, roughness=0.20) | rot(0, 72, 0) | move(0.38, 0, 0.835)
+ind_4 = torus(0.108, 0.022, segs=18, rings=6) | mat("oxidized_copper", color=(0.82, 0.52, 0.28), metallic=0.88, roughness=0.20) | rot(0, 72, 0) | move(0.56, 0, 0.895)
+
+# Rear amber ceramic insulator capacitors feeding the breech
+cap_l = cyl(0.048, 0.19, segs=10) | mat("ceramic_amber", color=(0.82, 0.50, 0.24), metallic=0.22, roughness=0.24, emissive=(0.56, 0.28, 0.08)) | rot(0, -18, 0) | move(-0.34, 0.09, 0.74)
+cap_r = cyl(0.048, 0.19, segs=10) | mat("ceramic_amber", color=(0.82, 0.50, 0.24), metallic=0.22, roughness=0.24, emissive=(0.56, 0.28, 0.08)) | rot(0, -18, 0) | move(-0.34, -0.09, 0.74)

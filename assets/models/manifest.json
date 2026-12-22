@@ -1,0 +1,206 @@
+{
+  "compiler": "sculta",
+  "count": 40,
+  "models": {
+    "creep_beetle": {
+      "file": "assets/models/creep_beetle.glb",
+      "bytes": 145700,
+      "compiler": "sculta"
+    },
+    "creep_berserker": {
+      "file": "assets/models/creep_berserker.glb",
+      "bytes": 134536,
+      "compiler": "sculta"
+    },
+    "creep_broodmother": {
+      "file": "assets/models/creep_broodmother.glb",
+      "bytes": 143452,
+      "compiler": "sculta"
+    },
+    "creep_brute": {
+      "file": "assets/models/creep_brute.glb",
+      "bytes": 140668,
+      "compiler": "sculta"
+    },
+    "creep_dreadnought": {
+      "file": "assets/models/creep_dreadnought.glb",
+      "bytes": 230600,
+      "compiler": "sculta"
+    },
+    "creep_golem": {
+      "file": "assets/models/creep_golem.glb",
+      "bytes": 142280,
+      "compiler": "sculta"
+    },
+    "creep_hawk": {
+      "file": "assets/models/creep_hawk.glb",
+      "bytes": 168484,
+      "compiler": "sculta"
+    },
+    "creep_lich": {
+      "file": "assets/models/creep_lich.glb",
+      "bytes": 97736,
+      "compiler": "sculta"
+    },
+    "creep_overlord": {
+      "file": "assets/models/creep_overlord.glb",
+      "bytes": 259052,
+      "compiler": "sculta"
+    },
+    "creep_scout": {
+      "file": "assets/models/creep_scout.glb",
+      "bytes": 164272,
+      "compiler": "sculta"
+    },
+    "creep_seraph": {
+      "file": "assets/models/creep_seraph.glb",
+      "bytes": 64364,
+      "compiler": "sculta"
+    },
+    "creep_shaman": {
+      "file": "assets/models/creep_shaman.glb",
+      "bytes": 106892,
+      "compiler": "sculta"
+    },
+    "creep_shieldbearer": {
+      "file": "assets/models/creep_shieldbearer.glb",
+      "bytes": 188852,
+      "compiler": "sculta"
+    },
+    "creep_troll": {
+      "file": "assets/models/creep_troll.glb",
+      "bytes": 220816,
+      "compiler": "sculta"
+    },
+    "creep_wolf": {
+      "file": "assets/models/creep_wolf.glb",
+      "bytes": 159288,
+      "compiler": "sculta"
+    },
+    "creep_wyvern": {
+      "file": "assets/models/creep_wyvern.glb",
+      "bytes": 126264,
+      "compiler": "sculta"
+    },
+    "prop_frost_pine": {
+      "file": "assets/models/prop_frost_pine.glb",
+      "bytes": 46612,
+      "compiler": "sculta"
+    },
+    "prop_glacier_rock": {
+      "file": "assets/models/prop_glacier_rock.glb",
+      "bytes": 39680,
+      "compiler": "sculta"
+    },
+    "prop_ice_sanctum": {
+      "file": "assets/models/prop_ice_sanctum.glb",
+      "bytes": 74380,
+      "compiler": "sculta"
+    },
+    "prop_spawn_rift": {
+      "file": "assets/models/prop_spawn_rift.glb",
+      "bytes": 55532,
+      "compiler": "sculta"
+    },
+    "tower_arcane": {
+      "file": "assets/models/tower_arcane.glb",
+      "bytes": 88864,
+      "compiler": "sculta"
+    },
+    "tower_arrow": {
+      "file": "assets/models/tower_arrow.glb",
+      "bytes": 119616,
+      "compiler": "sculta"
+    },
+    "tower_ballista": {
+      "file": "assets/models/tower_ballista.glb",
+      "bytes": 162500,
+      "compiler": "sculta"
+    },
+    "tower_basalt_lobber": {
+      "file": "assets/models/tower_basalt_lobber.glb",
+      "bytes": 88924,
+      "compiler": "sculta"
+    },
+    "tower_cannon": {
+      "file": "assets/models/tower_cannon.glb",
+      "bytes": 125432,
+      "compiler": "sculta"
+    },
+    "tower_depth_mortar": {
+      "file": "assets/models/tower_depth_mortar.glb",
+      "bytes": 127964,
+      "compiler": "sculta"
+    },
+    "tower_frost": {
+      "file": "assets/models/tower_frost.glb",
+      "bytes": 119772,
+      "compiler": "sculta"
+    },
+    "tower_fulminator": {
+      "file": "assets/models/tower_fulminator.glb",
+      "bytes": 69288,
+      "compiler": "sculta"
+    },
+    "tower_glacier": {
+      "file": "assets/models/tower_glacier.glb",
+      "bytes": 115868,
+      "compiler": "sculta"
+    },
+    "tower_harpoon": {
+      "file": "assets/models/tower_harpoon.glb",
+      "bytes": 119264,
+      "compiler": "sculta"
+    },
+    "tower_needle_bough": {
+      "file": "assets/models/tower_needle_bough.glb",
+      "bytes": 101096,
+      "compiler": "sculta"
+    },
+    "tower_obelisk": {
+      "file": "assets/models/tower_obelisk.glb",
+      "bytes": 69456,
+      "compiler": "sculta"
+    },
+    "tower_rime_lens": {
+      "file": "assets/models/tower_rime_lens.glb",
+      "bytes": 83604,
+      "compiler": "sculta"
+    },
+    "tower_root_catapult": {
+      "file": "assets/models/tower_root_catapult.glb",
+      "bytes": 190444,
+      "compiler": "sculta"
+    },
+    "tower_siphon_spire": {
+      "file": "assets/models/tower_siphon_spire.glb",
+      "bytes": 102944,
+      "compiler": "sculta"
+    },
+    "tower_spark_repeater": {
+      "file": "assets/models/tower_spark_repeater.glb",
+      "bytes": 68420,
+      "compiler": "sculta"
+    },
+    "tower_splinter_prism": {
+      "file": "assets/models/tower_splinter_prism.glb",
+      "bytes": 73152,
+      "compiler": "sculta"
+    },
+    "tower_spore_censer": {
+      "file": "assets/models/tower_spore_censer.glb",
+      "bytes": 134568,
+      "compiler": "sculta"
+    },
+    "tower_static_pylon": {
+      "file": "assets/models/tower_static_pylon.glb",
+      "bytes": 88892,
+      "compiler": "sculta"
+    },
+    "tower_tesla": {
+      "file": "assets/models/tower_tesla.glb",
+      "bytes": 183832,
+      "compiler": "sculta"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+# Act III - Gargolith (EXACT Critter Crucible face-torso monolith colossus!)
+# Faces +X, Z-up, grounded cleanly at z=0. Monumental blocky face-torso (chin forms
+# lower chest, tall vertical nose bridge, overhanging brow, recessed cyan slit eyes!),
+# twin riveted cuffs per thick forearm, rocky fists, 4-toed wide stone feet!
+units("m")
+
+def oct_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 45 * pi / 180), dy + ry * sin(k * 45 * pi / 180))
+  for k in range(8)
+]
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+
+# Grounded wide 4-toed rocky monolith feet + stout legs at z=0
+_foot_l = extrude2d([(-0.18, -0.15), (0.14, -0.15), (0.24, -0.12), (0.24, 0.12), (0.14, 0.15), (-0.18, 0.15)], 0.0, 0.10)
+  | bevel("top_rim", 0.012, segs=1)
+  | move(0.02, 0.25, 0.0)
+_t1 = box(0.09, 0.056, 0.075) | bevel("all", 0.008, segs=1) | move(0.24, 0.17, 0.038)
+_t2 = box(0.10, 0.056, 0.078) | bevel("all", 0.008, segs=1) | move(0.26, 0.25, 0.039)
+_t3 = box(0.09, 0.056, 0.075) | bevel("all", 0.008, segs=1) | move(0.24, 0.33, 0.038)
+_leg_l = loft([
+  (0.08, oct_ring(0.14, 0.13, 0.0, 0.0)),
+  (0.32, oct_ring(0.155, 0.14, -0.01, 0.0))
+])
+  | bevel("all", 0.010, segs=1)
+  | move(0.0, 0.25, 0.0)
+_knee_l = box(0.11, 0.14, 0.12) | bevel("all", 0.014, segs=1) | move(0.12, 0.25, 0.22)
+legs = ((_foot_l | add(_t1) | add(_t2) | add(_t3) | add(_leg_l) | add(_knee_l)) | mirror(y))
+  | smooth(32, weighted=true)
+  | mat("moss_stone", color=(0.45, 0.43, 0.33), metallic=0.10, roughness=0.78)
+  | vcolor(low=(0.60, 0.58, 0.48), high=(1.12, 1.08, 0.98), axis=z, ao=0.78, multiply=true)
+
+# MONUMENTAL BLOCKY FACE-TORSO (NO necked head on a barrel!)
+# Cranium-chest monolith block tapering down to heavy overhanging chin-chest
+torso_face = loft([
+  (0.28, [(-0.22, -0.26), (0.20, -0.24), (0.26, -0.14), (0.26, 0.14), (0.20, 0.24), (-0.22, 0.26)]),
+  (0.56, [(-0.28, -0.34), (0.26, -0.31), (0.31, -0.18), (0.31, 0.18), (0.26, 0.31), (-0.28, 0.34)]),
+  (0.88, [(-0.30, -0.36), (0.26, -0.33), (0.30, -0.20), (0.30, 0.20), (0.26, 0.33), (-0.30, 0.36)]),
+  (1.06, [(-0.24, -0.30), (0.22, -0.26), (0.26, -0.14), (0.26, 0.14), (0.22, 0.26), (-0.24, 0.30)])
+])
+  | bevel("sharp", 0.014, segs=1)
+  | smooth(30, weighted=true)
+  | mat("moss_stone", color=(0.46, 0.44, 0.34), metallic=0.08, roughness=0.78)
+  | vcolor(low=(0.58, 0.56, 0.46), high=(1.14, 1.10, 1.00), axis=z, ao=0.78, multiply=true)
+
+# Heavy jutting angular chin / lower jaw ledge forming lower chest!
+chin_block = box(0.20, 0.38, 0.20)
+  | bevel("all", 0.022, segs=1)
+  | rot(0, -10, 0)
+  | move(0.32, 0.0, 0.40)
+  | smooth(30, weighted=true)
+  | mat("moss_stone_hi", color=(0.49, 0.47, 0.36), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.60, 0.58, 0.48), high=(1.14, 1.10, 1.00), axis=z, ao=0.76, multiply=true)
+
+# Tall strong vertical stone nose bridge running from crown down past eyes!
+nose_bridge = loft([
+  (0.58, [(-0.08, -0.075), (0.10, -0.06), (0.10, 0.06), (-0.08, 0.075)]),
+  (0.84, [(-0.08, -0.062), (0.10, -0.048), (0.10, 0.048), (-0.08, 0.062)]),
+  (1.06, [(-0.08, -0.078), (0.07, -0.064), (0.07, 0.064), (-0.08, 0.078)])
+])
+  | bevel("all", 0.012, segs=1)
+  | move(0.31, 0.0, 0.0)
+  | smooth(30, weighted=true)
+  | mat("moss_stone_hi", color=(0.50, 0.48, 0.37), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.62, 0.60, 0.50), high=(1.16, 1.12, 1.02), axis=z, ao=0.74, multiply=true)
+
+# Deep overhanging angular stone brow ledges framing the recessed cyan slit eyes!
+_brow_l = box(0.14, 0.22, 0.10)
+  | bevel("all", 0.014, segs=1)
+  | rot(-12, 0, -8)
+  | move(0.31, 0.15, 0.84)
+brows = (_brow_l | mirror(y))
+  | smooth(30, weighted=true)
+  | mat("moss_stone_hi", color=(0.50, 0.48, 0.37), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.62, 0.60, 0.50), high=(1.16, 1.12, 1.02), axis=z, ao=0.76, multiply=true)
+
+# Recessed dark eye sockets + blazing cyan-white slit eyes!
+_sock_l = box(0.06, 0.18, 0.11) | move(0.29, 0.15, 0.74)
+eye_sockets = (_sock_l | mirror(y))
+  | smooth(30, weighted=true)
+  | mat("socket_dark", color=(0.14, 0.18, 0.18), metallic=0.12, roughness=0.80)
+  | vcolor(low=(0.62, 0.62, 0.62), high=(0.94, 0.94, 0.94), axis=z, ao=0.80, multiply=true)
+
+_eye_l = extrude2d([(-0.02, -0.072), (0.036, -0.056), (0.044, 0.0), (0.036, 0.056), (-0.02, 0.072)], -0.028, 0.028)
+  | bevel("all", 0.004, segs=1)
+  | rot(-8, 0, -8)
+  | move(0.315, 0.15, 0.74)
+eyes = (_eye_l | mirror(y))
+  | smooth(42, weighted=true)
+  | mat("cyan_eye", color=(0.62, 0.98, 1.00), metallic=0.08, roughness=0.10, emissive=(0.48, 0.94, 1.00))
+  | vcolor(low=(0.82, 0.96, 1.00), high=(1.14, 1.14, 1.14), axis=z, ao=0.28, multiply=true)
+
+# Glowing thin cyan rune crack lines inlaid across chest/chin & brow
+_crack_l = box(0.022, 0.018, 0.16) | rot(26, 0, 0) | move(0.33, 0.22, 0.94)
+_crack_chin = box(0.024, 0.018, 0.14) | rot(-10, -10, 0) | move(0.415, -0.06, 0.39)
+rune_cracks = (_crack_l | mirror(y) | add(_crack_chin))
+  | smooth(38, weighted=true)
+  | mat("cyan_rune", color=(0.30, 0.88, 0.94), metallic=0.16, roughness=0.18, emissive=(0.24, 0.76, 0.86))
+  | vcolor(low=(0.76, 0.90, 0.94), high=(1.10, 1.12, 1.14), axis=z, ao=0.35, multiply=true)
+
+# Massive faceted stone shoulder pauldrons centered BEFORE rot!
+_pauld_l = loft([
+  (-0.18, oct_ring(0.20, 0.17)),
+  (0.00,  oct_ring(0.24, 0.20)),
+  (0.18,  oct_ring(0.18, 0.15))
+])
+  | bevel("all", 0.016, segs=1)
+  | rot(20, 6, 0)
+  | move(-0.02, 0.44, 0.86)
+pauldrons = (_pauld_l | mirror(y))
+  | smooth(30, weighted=true)
+  | mat("moss_stone_hi", color=(0.48, 0.46, 0.35), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.60, 0.58, 0.48), high=(1.16, 1.12, 1.02), axis=z, ao=0.76, multiply=true)
+
+# Thick heavy stone forearms & colossal clenched rocky fists
+_arm_l = sweep(oct_ring(0.155, 0.14), bezier([
+  (-0.02, 0.44, 0.76),
+  (0.02, 0.56, 0.56),
+  (0.10, 0.58, 0.34),
+  (0.18, 0.54, 0.18)
+], segs=10), scale_end=1.16)
+arms = (_arm_l | mirror(y))
+  | smooth(32, weighted=true)
+  | mat("moss_stone", color=(0.45, 0.43, 0.33), metallic=0.08, roughness=0.78)
+  | vcolor(low=(0.60, 0.58, 0.48), high=(1.12, 1.08, 0.98), axis=z, ao=0.76, multiply=true)
+
+# TWIN RIVETED BRONZE/IRON CUFFS on EACH thick forearm (signature Gargolith detail!)
+_cuff1_l = torus(0.178, 0.032, segs=14, rings=6) | rot(8, 22, 0) | move(0.06, 0.56, 0.48)
+_cuff2_l = torus(0.186, 0.032, segs=14, rings=6) | rot(8, 22, 0) | move(0.13, 0.57, 0.32)
+cuffs = ((_cuff1_l | add(_cuff2_l)) | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("rusted_iron", color=(0.40, 0.31, 0.25), metallic=0.78, roughness=0.38)
+  | vcolor(low=(0.60, 0.54, 0.48), high=(1.12, 1.04, 0.94), axis=z, ao=0.72, multiply=true)
+
+_fist_l = loft([
+  (0.00, oct_ring(0.17, 0.15)),
+  (0.12, oct_ring(0.21, 0.18)),
+  (0.24, oct_ring(0.18, 0.16))
+])
+  | bevel("all", 0.014, segs=1)
+  | rot(8, 18, 0)
+  | move(0.22, 0.54, 0.06)
+fists = (_fist_l | mirror(y))
+  | smooth(30, weighted=true)
+  | mat("moss_stone_hi", color=(0.48, 0.46, 0.35), metallic=0.08, roughness=0.76)
+  | vcolor(low=(0.60, 0.58, 0.48), high=(1.14, 1.10, 1.00), axis=z, ao=0.76, multiply=true)

@@ -1,0 +1,112 @@
+# Cairnfall WC3/WotLK Hero Fort - Harpoon Rail (Drowned Oath Fast Anti-Air Ballista)
+# Wet limestone drum base (z<=0.40), riveted brass harpoon turret, barbed trident bolt, coiled pressure hoses
+units("m")
+smooth(42)
+
+def poly(n, r, rot_deg=0) = [(r*cos((i*360/n + rot_deg)*pi/180), r*sin((i*360/n + rot_deg)*pi/180)) for i in range(n)]
+
+# Stepped wet ash-limestone harbor drum (stationary base <= 0.40)
+drum_base = revolve([
+    (0.0, 0.0), (0.45, 0.0), (0.45, 0.08), (0.41, 0.14),
+    (0.39, 0.28), (0.42, 0.34), (0.38, 0.40), (0.0, 0.40)
+  ], segs=20)
+  | mat("wet_limestone", color=(0.50, 0.50, 0.47), metallic=0.06, roughness=0.78)
+  | vcolor(low=(0.44, 0.46, 0.48), high=(1.10, 1.08, 1.02), axis=z, ao=0.62, multiply=true)
+
+base_hoop = torus(0.412, 0.025, segs=22, rings=8)
+  | mat("verdigris_bronze", color=(0.30, 0.50, 0.44), metallic=0.74, roughness=0.34)
+  | vcolor(low=(0.50, 0.56, 0.54), high=(1.10, 1.08, 1.02), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.18)
+
+rim_hoop = torus(0.416, 0.024, segs=22, rings=8)
+  | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | move(0, 0, 0.34)
+
+# Turret swivel collar & pressurized brine tank cradle (rotates above z=0.40)
+swivel = revolve([
+    (0.0, 0.40), (0.28, 0.40), (0.27, 0.48), (0.22, 0.54),
+    (0.24, 0.60), (0.18, 0.65), (0.0, 0.65)
+  ], segs=18)
+  | mat("verdigris_bronze", color=(0.28, 0.48, 0.43), metallic=0.76, roughness=0.32)
+  | vcolor(low=(0.48, 0.56, 0.54), high=(1.12, 1.10, 1.04), axis=z, ao=0.64, multiply=true)
+
+# Twin riveted brass pressure cheek plates flanking the rail
+cheek_l = box(0.44, 0.075, 0.26)
+  | bevel("all", 0.014, segs=1)
+  | mat("weathered_brass", color=(0.80, 0.62, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(-0.04, 0.145, 0.68)
+
+cheek_r = box(0.44, 0.075, 0.26)
+  | bevel("all", 0.014, segs=1)
+  | mat("weathered_brass", color=(0.80, 0.62, 0.28), metallic=0.88, roughness=0.24)
+  | vcolor(low=(0.54, 0.48, 0.40), high=(1.12, 1.06, 0.98), axis=z, ao=0.64, multiply=true)
+  | move(-0.04, -0.145, 0.68)
+
+# Long angled brass-and-iron harpoon launching trough aiming +X
+rail_body = box(0.84, 0.16, 0.11)
+  | bevel("all", 0.015, segs=1)
+  | mat("cast_iron", color=(0.30, 0.30, 0.33), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.52, 0.52, 0.56), high=(1.12, 1.08, 1.04), axis=z, ao=0.64, multiply=true)
+  | rot(0, -14, 0) | move(0.10, 0, 0.78)
+
+rail_trim = box(0.76, 0.19, 0.036)
+  | bevel("top_rim", 0.008, segs=1)
+  | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22)
+  | vcolor(low=(0.56, 0.50, 0.42), high=(1.12, 1.06, 0.98), axis=z, ao=0.66, multiply=true)
+  | rot(0, -14, 0) | move(0.10, 0, 0.75)
+
+# Rear pressurized turquoise brine cylinder feeding the launcher
+tank_cap_a = cyl(0.115, 0.045, segs=14, axis="y") | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(-0.28, 0.12, 0.72)
+tank_cap_b = cyl(0.115, 0.045, segs=14, axis="y") | mat("weathered_brass", color=(0.82, 0.64, 0.28), metallic=0.88, roughness=0.22) | move(-0.28, -0.12, 0.72)
+brine_tank = cyl(0.098, 0.22, segs=14, axis="y")
+  | mat("brine_glass", color=(0.18, 0.78, 0.84), metallic=0.18, roughness=0.10, emissive=(0.14, 0.68, 0.78))
+  | vcolor(low=(0.52, 0.66, 0.70), high=(1.12, 1.12, 1.10), axis=z, ao=0.66, multiply=true)
+  | move(-0.28, 0, 0.72)
+
+# Twin coiled copper-brass pressure hoses curving from tank to side torsion arms
+_hose_l = bezier([(-0.28, 0.14, 0.72), (-0.34, 0.34, 0.62), (-0.08, 0.38, 0.66), (0.20, 0.25, 0.76)], segs=14)
+hose_l = sweep(poly(8, 0.032), _hose_l, scale_end=0.88)
+  | mat("oxidized_copper", color=(0.74, 0.48, 0.28), metallic=0.82, roughness=0.28)
+  | vcolor(low=(0.52, 0.46, 0.42), high=(1.10, 1.04, 0.98), axis=z, ao=0.64, multiply=true)
+
+_hose_r = bezier([(-0.28, -0.14, 0.72), (-0.34, -0.34, 0.62), (-0.08, -0.38, 0.66), (0.20, -0.25, 0.76)], segs=14)
+hose_r = sweep(poly(8, 0.032), _hose_r, scale_end=0.88)
+  | mat("oxidized_copper", color=(0.74, 0.48, 0.28), metallic=0.82, roughness=0.28)
+  | vcolor(low=(0.52, 0.46, 0.42), high=(1.10, 1.04, 0.98), axis=z, ao=0.64, multiply=true)
+
+# Swept verdigris-brass crossbow prod arms
+_arm_l = bezier([(0.24, 0.11, 0.80), (0.26, 0.30, 0.83), (0.14, 0.46, 0.86), (0.04, 0.50, 0.87)], segs=12)
+arm_l = sweep(poly(6, 0.044), _arm_l, scale_end=0.48)
+  | mat("verdigris_bronze", color=(0.30, 0.52, 0.46), metallic=0.76, roughness=0.30)
+  | vcolor(low=(0.50, 0.58, 0.56), high=(1.12, 1.10, 1.04), axis=z, ao=0.64, multiply=true)
+
+_arm_r = bezier([(0.24, -0.11, 0.80), (0.26, -0.30, 0.83), (0.14, -0.46, 0.86), (0.04, -0.50, 0.87)], segs=12)
+arm_r = sweep(poly(6, 0.044), _arm_r, scale_end=0.48)
+  | mat("verdigris_bronze", color=(0.30, 0.52, 0.46), metallic=0.76, roughness=0.30)
+  | vcolor(low=(0.50, 0.58, 0.56), high=(1.12, 1.10, 1.04), axis=z, ao=0.64, multiply=true)
+
+str_l = tube([(0.05, 0.49, 0.87), (-0.16, 0.02, 0.78)], r=0.012, segs=6) | mat("forged_steel", color=(0.76, 0.76, 0.72), metallic=0.86, roughness=0.26)
+str_r = tube([(0.05, -0.49, 0.87), (-0.16, -0.02, 0.78)], r=0.012, segs=6) | mat("forged_steel", color=(0.76, 0.76, 0.72), metallic=0.86, roughness=0.26)
+
+# Barbed trident harpoon bolt tipped with glowing turquoise brine edge
+bolt_shaft = cyl(0.025, 0.66, segs=8, axis="x")
+  | mat("forged_steel", color=(0.54, 0.56, 0.58), metallic=0.88, roughness=0.22)
+  | rot(0, -14, 0) | move(0.14, 0, 0.88)
+
+trident_center = revolve([(0.0, 0.0), (0.052, 0.0), (0.032, 0.14), (0.008, 0.30), (0.0, 0.32)], segs=6)
+  | mat("brine_tip", color=(0.32, 0.90, 0.94), metallic=0.34, roughness=0.12, emissive=(0.20, 0.82, 0.92))
+  | vcolor(low=(0.56, 0.72, 0.76), high=(1.14, 1.14, 1.12), axis=z, ao=0.66, multiply=true)
+  | rot(0, 76, 0) | move(0.42, 0, 0.95)
+
+_prong_l = bezier([(0.40, 0.02, 0.94), (0.43, 0.10, 0.95), (0.56, 0.09, 0.98)], segs=8)
+prong_l = sweep(poly(5, 0.024), _prong_l, scale_end=0.28)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.90, roughness=0.20)
+
+_prong_r = bezier([(0.40, -0.02, 0.94), (0.43, -0.10, 0.95), (0.56, -0.09, 0.98)], segs=8)
+prong_r = sweep(poly(5, 0.024), _prong_r, scale_end=0.28)
+  | mat("weathered_brass", color=(0.86, 0.68, 0.32), metallic=0.90, roughness=0.20)
+
+# Coiled brass pressure cap atop rear frame
+cap_finial = cone(0.068, 0.016, 0.13, segs=8) | mat("weathered_brass", color=(0.84, 0.66, 0.30), metallic=0.88, roughness=0.22) | move(-0.28, 0, 0.86)

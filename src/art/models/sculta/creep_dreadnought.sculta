@@ -1,0 +1,187 @@
+# Act IV - Calciner (EXACT Critter Crucible riveted cast-iron war-bull!)
+# Faces +X, Z-up, grounded cleanly at z=0. 4 heavy armored hooved legs, massive domed
+# riveted boiler back, twin thick angled rear smokestacks, glowing vertical shoulder &
+# belly furnace rib grilles, horned bull head w/ lower tusks, spiked mechanical tail!
+units("m")
+
+def oct_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 45 * pi / 180), dy + ry * sin(k * 45 * pi / 180))
+  for k in range(8)
+]
+def hex_ring(rx, ry, dx=0, dy=0) = [
+  (dx + rx * cos(k * 60 * pi / 180), dy + ry * sin(k * 60 * pi / 180))
+  for k in range(6)
+]
+
+# 4 Heavy armored hooved mechanical bull legs grounded cleanly at z=0!
+def make_bull_leg(x, y, h_top) = (
+  loft([
+    (0.00, [(-0.10, -0.09), (0.12, -0.09), (0.16, -0.04), (0.16, 0.04), (0.12, 0.09), (-0.10, 0.09)]),
+    (0.09, oct_ring(0.11, 0.095)),
+    (0.28, oct_ring(0.115, 0.105, -0.02, 0.0)),
+    (h_top, oct_ring(0.135, 0.12, 0.0, 0.0))
+  ])
+  | bevel("all", 0.006, segs=1)
+  | move(x, y, 0.0)
+)
+legs = (
+  make_bull_leg(0.32, 0.28, 0.56)
+  | add(make_bull_leg(0.32, -0.28, 0.56))
+  | add(make_bull_leg(-0.40, 0.25, 0.50))
+  | add(make_bull_leg(-0.40, -0.25, 0.50))
+)
+  | smooth(36, weighted=true)
+  | mat("iron_hull", color=(0.35, 0.32, 0.35), metallic=0.84, roughness=0.34)
+  | vcolor(low=(0.56, 0.52, 0.54), high=(1.12, 1.06, 1.02), axis=z, ao=0.78, multiply=true)
+
+# Massive domed riveted cast-iron boiler torso arching along +X
+boiler_body = loft([
+  (0.00, oct_ring(0.22, 0.24)),
+  (0.24, oct_ring(0.34, 0.36)),
+  (0.58, oct_ring(0.42, 0.44)),
+  (0.88, oct_ring(0.40, 0.42)),
+  (1.06, oct_ring(0.26, 0.28))
+])
+  | rot(0, 82, 0)
+  | move(-0.56, 0.0, 0.56)
+  | smooth(42, weighted=true)
+  | mat("iron_hull", color=(0.38, 0.35, 0.37), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.58, 0.54, 0.56), high=(1.14, 1.08, 1.04), axis=z, ao=0.76, multiply=true)
+
+# Raised bronze boiler seam bands wrapping the bull's torso
+_band_f = torus(0.425, 0.022, segs=18, rings=6) | rot(0, 82, 0) | move(0.18, 0.0, 0.66)
+_band_b = torus(0.395, 0.022, segs=18, rings=6) | rot(0, 82, 0) | move(-0.18, 0.0, 0.61)
+boiler_bands = (_band_f | add(_band_b))
+  | smooth(42, weighted=true)
+  | mat("forged_bronze", color=(0.58, 0.42, 0.24), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.62, 0.54, 0.46), high=(1.12, 1.04, 0.94), axis=z, ao=0.70, multiply=true)
+
+# Twin thick angled rear exhaust smokestacks + inner glowing flue fires!
+_stack_l = revolve([
+  (0.0, 0.0), (0.105, 0.0), (0.095, 0.36), (0.125, 0.42),
+  (0.125, 0.48), (0.105, 0.50), (0.068, 0.50), (0.068, 0.28), (0.0, 0.28)
+], segs=12)
+  | rot(10, -18, 0)
+  | move(-0.12, 0.24, 0.92)
+smokestacks = (_stack_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("iron_hull", color=(0.30, 0.28, 0.30), metallic=0.86, roughness=0.32)
+  | vcolor(low=(0.58, 0.54, 0.56), high=(1.12, 1.06, 1.02), axis=z, ao=0.74, multiply=true)
+
+_sember_l = sphere(0.056, segs=8, rings=5)
+  | move(0.0, 0.0, 0.38)
+  | rot(10, -18, 0)
+  | move(-0.12, 0.24, 0.92)
+stack_embers = (_sember_l | mirror(y))
+  | smooth(45, weighted=true)
+  | mat("furnace_amber", color=(0.94, 0.44, 0.10), metallic=0.16, roughness=0.18, emissive=(0.86, 0.32, 0.06))
+  | vcolor(low=(0.76, 0.56, 0.42), high=(1.12, 1.02, 0.88), axis=z, ao=0.45, multiply=true)
+
+# Heavy curved iron shoulder shields with glowing vertical furnace rib grilles!
+_sh_l = extrude2d([(-0.20, -0.14), (0.20, -0.14), (0.24, 0.06), (0.14, 0.18), (-0.14, 0.18), (-0.24, 0.06)], -0.042, 0.042)
+  | bevel("all", 0.008, segs=1)
+  | deform("bend", axis=x, angle=38, subdivs=4)
+  | rot(82, 0, -6)
+  | move(0.24, 0.39, 0.72)
+shoulder_shields = (_sh_l | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("iron_hull", color=(0.34, 0.31, 0.33), metallic=0.86, roughness=0.30)
+  | vcolor(low=(0.60, 0.56, 0.56), high=(1.12, 1.06, 1.02), axis=z, ao=0.74, multiply=true)
+
+_sgrill_l = box(0.26, 0.036, 0.15)
+  | rot(10, 0, -6)
+  | move(0.24, 0.415, 0.72)
+shoulder_glow = (_sgrill_l | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("furnace_amber", color=(0.98, 0.54, 0.12), metallic=0.14, roughness=0.16, emissive=(0.94, 0.42, 0.08))
+  | vcolor(low=(0.82, 0.64, 0.46), high=(1.12, 1.04, 0.88), axis=z, ao=0.38, multiply=true)
+
+# Vertical iron grate ribs across shoulder grilles
+_r1 = box(0.026, 0.044, 0.18) | rot(10, 0, -6) | move(0.16, 0.422, 0.72)
+_r2 = box(0.026, 0.044, 0.18) | rot(10, 0, -6) | move(0.24, 0.422, 0.72)
+_r3 = box(0.026, 0.044, 0.18) | rot(10, 0, -6) | move(0.32, 0.422, 0.72)
+shoulder_bars = ((_r1 | add(_r2) | add(_r3)) | mirror(y))
+  | smooth(38, weighted=true)
+  | mat("forged_bronze", color=(0.56, 0.40, 0.24), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.60, 0.54, 0.46), high=(1.12, 1.04, 0.94), axis=z, ao=0.70, multiply=true)
+
+# Lower chest glowing furnace belly grille tucked between forelegs!
+belly_glow = box(0.18, 0.30, 0.19)
+  | rot(0, 18, 0)
+  | move(0.42, 0.0, 0.44)
+  | smooth(38, weighted=true)
+  | mat("furnace_amber", color=(0.98, 0.54, 0.12), metallic=0.14, roughness=0.16, emissive=(0.94, 0.42, 0.08))
+  | vcolor(low=(0.82, 0.64, 0.46), high=(1.12, 1.04, 0.88), axis=z, ao=0.38, multiply=true)
+
+_bb1 = box(0.032, 0.026, 0.22) | rot(0, 18, 0) | move(0.50, -0.09, 0.44)
+_bb2 = box(0.032, 0.026, 0.22) | rot(0, 18, 0) | move(0.50, 0.0, 0.44)
+_bb3 = box(0.032, 0.026, 0.22) | rot(0, 18, 0) | move(0.50, 0.09, 0.44)
+belly_bars = (_bb1 | add(_bb2) | add(_bb3))
+  | smooth(38, weighted=true)
+  | mat("forged_bronze", color=(0.56, 0.40, 0.24), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.60, 0.54, 0.46), high=(1.12, 1.04, 0.94), axis=z, ao=0.70, multiply=true)
+
+# Fierce lowered horned iron bull head facing +X!
+bull_head = loft([
+  (0.00, oct_ring(0.22, 0.20)),
+  (0.20, oct_ring(0.19, 0.17)),
+  (0.38, oct_ring(0.125, 0.115))
+])
+  | bevel("all", 0.012, segs=1)
+  | rot(0, 112, 0)
+  | move(0.42, 0.0, 0.72)
+  | smooth(36, weighted=true)
+  | mat("iron_hull", color=(0.32, 0.29, 0.31), metallic=0.84, roughness=0.32)
+  | vcolor(low=(0.58, 0.54, 0.56), high=(1.12, 1.06, 1.02), axis=z, ao=0.76, multiply=true)
+
+# Glowing amber bull eyes
+_eye_l = box(0.056, 0.040, 0.032) | bevel("all", 0.004, segs=1) | rot(0, 18, -16) | move(0.64, 0.132, 0.675)
+eyes = (_eye_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("furnace_amber", color=(1.00, 0.58, 0.12), metallic=0.12, roughness=0.14, emissive=(0.98, 0.48, 0.08))
+  | vcolor(low=(0.86, 0.68, 0.48), high=(1.14, 1.04, 0.88), axis=z, ao=0.34, multiply=true)
+
+# Sweeping upturned heavy iron bull horns!
+_horn_l = sweep(hex_ring(0.056, 0.048), bezier([
+  (0.50, 0.16, 0.78),
+  (0.48, 0.34, 0.82),
+  (0.58, 0.44, 0.94),
+  (0.70, 0.36, 1.08)
+], segs=14), scale_end=0.16)
+upper_horns = (_horn_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("forged_bronze", color=(0.58, 0.42, 0.24), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.60, 0.52, 0.46), high=(1.12, 1.04, 0.94), axis=z, ao=0.70, multiply=true)
+
+# Curved forward-jutting lower iron tusks!
+_tusk_l = sweep(hex_ring(0.036, 0.030), bezier([
+  (0.58, 0.16, 0.56),
+  (0.66, 0.22, 0.44),
+  (0.78, 0.18, 0.42),
+  (0.86, 0.12, 0.48)
+], segs=12), scale_end=0.18)
+lower_tusks = (_tusk_l | mirror(y))
+  | smooth(40, weighted=true)
+  | mat("forged_bronze", color=(0.60, 0.44, 0.26), metallic=0.84, roughness=0.30)
+  | vcolor(low=(0.62, 0.54, 0.46), high=(1.12, 1.04, 0.94), axis=z, ao=0.70, multiply=true)
+
+# Arched segmented mechanical bull tail ending in spiked iron mace-ball!
+tail = sweep(hex_ring(0.056, 0.048), bezier([
+  (-0.54, 0.0, 0.52),
+  (-0.80, 0.0, 0.48),
+  (-0.92, 0.0, 0.62),
+  (-0.82, 0.0, 0.78)
+], segs=14), scale_end=0.58)
+  | smooth(42, weighted=true)
+  | mat("iron_hull", color=(0.30, 0.28, 0.30), metallic=0.84, roughness=0.34)
+  | vcolor(low=(0.58, 0.54, 0.56), high=(1.12, 1.06, 1.02), axis=z, ao=0.74, multiply=true)
+
+tail_mace = icosphere(0.088, subdiv=1) | move(-0.80, 0.0, 0.80)
+_ts1 = cone(0.026, 0.005, 0.09, segs=5) | rot(0, -90, 0) | move(-0.88, 0.0, 0.80)
+_ts2 = cone(0.026, 0.005, 0.09, segs=5) | rot(0, 0, 0)   | move(-0.80, 0.0, 0.88)
+_ts3 = cone(0.026, 0.005, 0.09, segs=5) | rot(90, 0, 0)  | move(-0.80, 0.08, 0.80)
+_ts4 = cone(0.026, 0.005, 0.09, segs=5) | rot(-90, 0, 0) | move(-0.80, -0.08, 0.80)
+tail_head = (tail_mace | add(_ts1) | add(_ts2) | add(_ts3) | add(_ts4))
+  | smooth(36, weighted=true)
+  | mat("forged_bronze", color=(0.56, 0.40, 0.24), metallic=0.86, roughness=0.30)
+  | vcolor(low=(0.60, 0.54, 0.46), high=(1.12, 1.04, 0.94), axis=z, ao=0.70, multiply=true)
