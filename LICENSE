@@ -1,0 +1,69 @@
+Copyright (c) 2026 Pieter deVries. All Rights Reserved.
+
+PROPRIETARY LICENSE — SOURCE-VISIBLE ONLY (NO LICENSE GRANTED)
+
+This repository and all of its contents ("the Work") are the exclusive
+intellectual property of Pieter deVries.
+
+1. Source-Visible Only
+Public visibility of this repository on GitHub (or in any authorized mirror or
+archive) is provided solely for viewing and evaluation, and for GitHub-native
+forking strictly as required by the GitHub Terms of Service. Public
+availability does NOT constitute open-source licensing or release into the
+public domain.
+
+2. All Rights Reserved
+Except where explicitly permitted by mandatory applicable law or by separate
+prior written agreement signed by Pieter deVries, NO license or right—express
+or implied, by estoppel or otherwise—is granted to:
+  - Copy, reproduce, distribute, publish, display, or sublicense the Work, in
+    whole or in part, in source or compiled/binary form;
+  - Modify, adapt, translate, port, or create derivative works based on the
+    Work;
+  - Host, deploy, mirror, or operate the Work as a public or commercial game,
+    service, or product;
+  - Sell, rent, lease, or otherwise commercially exploit the Work;
+  - Extract, scrape, ingest, or use the Work (including source code, assets,
+    designs, or text) to train, fine-tune, evaluate, or build machine-learning
+    or artificial-intelligence models or datasets.
+
+3. Covered Works
+Unless expressly identified as third-party material in the NOTICE file, this
+License applies to every component of this repository, including without
+limitation:
+  - Source code (Rust simulation engine and tools, WebAssembly builds,
+    TypeScript code, shaders, build scripts, and test suites);
+  - 3D models and declarative geometry scripts (.sculta, .glb);
+  - Textures, artwork, banners, renders, icons, and visual effects;
+  - Audio assets and procedural sound definitions;
+  - User interface layouts, styling, and trade dress;
+  - Game design documents, wave definitions, balance data, and mechanics
+    specifications;
+  - Original names, lore, and worldbuilding text.
+
+4. Shared Universe Intellectual Property
+Cairnfall is set in the Planet Caldera / Critter Crucible universe. All shared
+or derived creatures, factions, orders, characters, locations, terminology, and
+worldbuilding remain the exclusive intellectual property of Pieter deVries.
+
+5. Trademarks
+No right, title, or interest in any trademark, service mark, logo, title, or
+brand name of Pieter deVries is granted under this License. See TRADEMARKS.md
+for trademark terms and permitted nominative uses.
+
+6. Third-Party Components
+Third-party open-source libraries and dependencies referenced by this
+repository are listed in the NOTICE file and remain governed solely by their
+respective licenses.
+
+7. No Warranty; Limitation of Liability
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL PIETER DEVRIES OR
+ANY COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR
+IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+8. Licensing Inquiries
+For commercial licensing, collaboration, or written permission requests, reach
+out via the official repository: https://github.com/Pieter-devries/cairnfall

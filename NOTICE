@@ -1,0 +1,56 @@
+Cairnfall (Planet Caldera 3D Mazing Tower Defense)
+Copyright (c) 2026 Pieter deVries. All Rights Reserved.
+
+================================================================================
+PROPRIETARY & UNIVERSE OWNERSHIP NOTICE
+================================================================================
+
+This repository contains proprietary, source-visible software, artwork, 3D
+models, textures, audio definitions, game design data, and worldbuilding owned
+exclusively by Pieter deVries. See LICENSE for governing terms.
+
+Cairnfall is set in the Planet Caldera / Critter Crucible universe. All rights
+in the titles, universe setting, factions, creatures, characters, locations,
+logos, and visual trade dress associated with Cairnfall, Planet Caldera, and
+Critter Crucible are reserved by Pieter deVries. See TRADEMARKS.md for brand
+and trademark terms.
+
+================================================================================
+FIRST-PARTY RUST CRATES
+================================================================================
+
+The following crates are zero-dependency first-party works owned exclusively by
+Pieter deVries and governed by LICENSE:
+  - crates/cairnfall-sim   (Rust/WASM game simulation engine)
+  - crates/cairnfall-forge (Pure-Rust declarative Sculta-to-glTF compiler)
+
+================================================================================
+THIRD-PARTY DEPENDENCIES
+================================================================================
+
+Third-party packages are NOT committed to this repository; they are fetched
+from npm during installation and remain subject to their own licenses:
+
+Runtime dependency:
+  - three (Three.js, ^0.188.0)
+    License: MIT License
+    Source:  https://github.com/mrdoob/three.js
+
+Development-only dependencies:
+  - typescript (^7.1.2)
+    License: Apache-2.0 License
+    Source:  https://github.com/microsoft/TypeScript
+  - @types/node (^26.6.12)
+    License: MIT License
+    Source:  https://github.com/DefinitelyTyped/DefinitelyTyped
+  - @types/three (^0.188.0)
+    License: MIT License
+    Source:  https://github.com/DefinitelyTyped/DefinitelyTyped
+
+================================================================================
+LICENSING INQUIRIES
+================================================================================
+
+Official repository: https://github.com/Pieter-devries/cairnfall
+For licensing, distribution, or permission requests, contact Pieter deVries
+via the official repository.

@@ -8,7 +8,7 @@
       "tier": "executive",
       "reportsTo": null,
       "manages": ["art-manager", "coding-manager", "doc-manager", "research-manager", "qa-manager", "critic-manager"],
-      "owns": ["package.json", "package-lock.json", "tsconfig.json", "tsconfig.build.json", "Cargo.toml", "Cargo.lock", ".agents/**", ".gitignore"],
+      "owns": ["package.json", "package-lock.json", "tsconfig.json", "tsconfig.build.json", "Cargo.toml", "Cargo.lock", ".agents/**", ".gitignore", "LICENSE", "NOTICE", "TRADEMARKS.md"],
       "allowedImports": [],
       "responsibilities": [
         "Approves cross-department interface changes",

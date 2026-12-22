@@ -7,6 +7,9 @@
 /Cargo.lock                                  @studio-director
 /.agents/                                    @studio-director
 /.gitignore                                  @studio-director
+/LICENSE                                     @studio-director
+/NOTICE                                      @studio-director
+/TRADEMARKS.md                               @studio-director
 
 # Art Department (@art-manager)
 /src/art/renderer.js                         @art-manager
